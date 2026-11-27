@@ -45,7 +45,7 @@ data format is one the app will keep reading. The gate comes from
 **Decide: do, drop, or defer past 1.0.0** (record the reason in research.md)
 
 - [ ] F010 Warn about thin, faint line art that vanishes at 16 px.
-- [ ] F011 Let the image picker accept `.icns`.
+- [x] F011 The image picker accepts `.icns` (after 0.3.1).
 - [ ] F012 Warn about busy art whose detail blends away at 16 px.
 - [ ] F018 Does Refresh Finder's polite quit work from the hardened app, or always fall back to
       SIGTERM after 5 s? Does it leave an Automation privacy record?

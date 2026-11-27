@@ -24,12 +24,12 @@ enum AddMappingFlow {
     static func chooseImage(for folderName: String) -> URL? {
         let panel = NSOpenPanel()
         panel.title = "Choose an icon for \(folderName)"
-        panel.message = "Choose a PDF, PNG or SVG image. Sidebar Icons keeps its own copy."
+        panel.message = "Choose a PDF, PNG, SVG or ICNS image. Sidebar Icons keeps its own copy."
         panel.prompt = "Choose Icon"
         panel.canChooseDirectories = false
         panel.canChooseFiles = true
         panel.allowsMultipleSelection = false
-        panel.allowedContentTypes = [.pdf, .png, .svg]
+        panel.allowedContentTypes = [.pdf, .png, .svg, .icns]
         return panel.runModal() == .OK ? panel.url : nil
     }
 }

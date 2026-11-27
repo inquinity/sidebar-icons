@@ -61,7 +61,7 @@ public enum ManagerError: Error, Sendable, Equatable {
         case .notAFolder(let path):
             "\(PathStandardizer.abbreviatingHome(path)) is not a folder."
         case .imageUnreadable(let name):
-            "\(name) could not be read as an image (PDF, PNG or SVG). Nothing was saved."
+            "\(name) could not be read as an image (PDF, PNG, SVG or ICNS). Nothing was saved."
         case .favoritesUnavailable:
             SidebarIconError.favoritesUnavailable.message
         case .readOnly:

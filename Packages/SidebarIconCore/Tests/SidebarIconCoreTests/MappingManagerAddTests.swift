@@ -87,6 +87,19 @@ import Testing
         #expect(try fixture.snapshot() == before)
     }
 
+    /// 1.0.0 gate F011: an `.icns` file is accepted as the image.
+    @Test func anIcnsFileIsAcceptedAsTheImage() async throws {
+        let fixture = try ManagerFixture()
+        let manager = try await fixture.manager()
+        let icns = fixture.dir.url.appending(path: "art.icns")
+        try ICNSConverter.convert(fixture.png, to: icns)
+
+        let result = try await manager.add(folder: URL(fileURLWithPath: fixture.dev), image: icns)
+
+        #expect(result.rows.count == 1)
+        #expect(try ConfigStore(container: fixture.container).load().assets.first?.sourceFormat == .icns)
+    }
+
     @Test func aFileIsNotAFolder() async throws {
         let fixture = try ManagerFixture()
         let manager = try await fixture.manager()
