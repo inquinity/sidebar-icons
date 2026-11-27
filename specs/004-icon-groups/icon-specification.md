@@ -34,13 +34,15 @@ One SVG file, for example `glyph.svg`.
 | Holes | Use even-odd fill (`fill-rule="evenodd"`) or separate inner paths | Rings, outlines and cut-outs |
 | Canvas | A `viewBox`, ideally **square** (for example `0 0 100 100`), art filling it with a little padding | The art is scaled to the glyph box by the `viewBox` height |
 | Proportions | Width up to about 1.25 × height | Wider art draws smaller in the sidebar's square slot |
-| Line weight | Outlines and gaps at least **8 % of the canvas height** (8 units on a 100-unit canvas) | The glyph is drawn at about 16–20 points; thinner lines blur or vanish |
-| Detail | Few, bold shapes; no fine text or texture | Same reason |
+| Line weight | Draw outlines and interior strokes **about 5–8 % of the canvas height** (6–7 units on a 100-unit canvas is typical), and gaps between strokes at least as wide. Keep the outline within about 1.5 × the interior strokes | The system's own glyphs measure 5–8 % at the thin end of their strokes (60 symbols measured). At 16–20 points a heavier outline leaves the interior marks a pixel or two wide and the gaps fill in; under about 5 % lines blur. The wizard warns when the thin end is above 9 % of the glyph's height |
+| Detail | Few, bold shapes; no fine text or texture. A small interior mark (a symbol inside a folder, say) works best when its strokes match the outline's | Same reason |
 | Weights | One drawing is enough | The app uses the same geometry for the light, regular and heavy weights (at least `Regular-M` is required) |
 | Should match | The outline counterpart of the folder art (3) | So the sidebar and Finder windows read as the same icon |
 
 Tip: Apple's free **SF Symbols** app is a good reference for line weight and size, and can show
-whether a glyph sits well next to the system symbols.
+whether a glyph sits well next to the system symbols. The wizard's Preview step shows your drawing
+and the system folder at the sidebar's real pixel size, enlarged, so clogged details are visible
+before you build.
 
 ## 2. Glyph name (Workflow 1)
 

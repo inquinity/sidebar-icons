@@ -3,6 +3,23 @@
 All notable changes to Sidebar Icons. Versions follow [Semantic Versioning](https://semver.org/);
 before 1.0.0, any release may change how the app stores its data.
 
+## [Unreleased]
+
+### Added
+
+- The image picker accepts `.icns` files.
+- The glyph wizard warns when a drawing's strokes are heavier than most system glyphs, and its
+  preview shows the drawing and the system folder at the sidebar's real pixel size, enlarged.
+
+### Changed
+
+- The drawing guidance in `icon-specification.md` gives line weights that match the system's
+  (about 5–8 % of the canvas height); it previously set a minimum of 8 %, which led to
+  drawings that were too heavy.
+- Add Folder checks the folder as soon as it is picked; Refresh Finder is faster (one registry
+  lookup per action) and retries a leftover icon removal; the registry no longer declares icons
+  that were removed.
+
 ## [0.3.1] - 2026-11-24
 
 ### Changed

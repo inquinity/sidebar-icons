@@ -40,6 +40,8 @@ struct GlyphWizard: View {
     /// The bytes that were read and previewed; Build uses exactly these (review finding 4).
     @State private var drawingData: Data?
     @State private var preview: NSImage?
+    /// How heavy the drawing is next to system glyphs (GlyphWeight); a warning, never a block.
+    @State private var weightWarning: String?
     @State private var reading = false
     @State private var building = false
     @State private var folderArt: URL?
@@ -191,7 +193,7 @@ struct GlyphWizard: View {
                       systemImage: "checkmark.circle.fill")
                     .font(.callout)
                     .foregroundStyle(.green)
-                ForEach(shapes.warnings, id: \.self) { warning in
+                ForEach(shapes.warnings + [weightWarning].compactMap { $0 }, id: \.self) { warning in
                     Label(warning, systemImage: "exclamationmark.triangle")
                         .font(.caption)
                         .foregroundStyle(.orange)
@@ -273,6 +275,7 @@ struct GlyphWizard: View {
                         .accessibilityLabel(dark ? "Preview on a dark sidebar" : "Preview on a light sidebar")
                     }
                 }
+                TrueSizePreview(glyph: image)
             }
         }
     }
@@ -318,6 +321,7 @@ struct GlyphWizard: View {
         drawing = nil
         drawingData = nil
         preview = nil
+        weightWarning = nil
         reading = true
         Task {
             let outcome = await Task.detached { () -> Result<(Data, SVGShapes), SVGReadError> in
@@ -338,6 +342,7 @@ struct GlyphWizard: View {
                 drawingData = data
                 drawing = .success(shapes)
                 preview = Self.previewImage(for: shapes)
+                weightWarning = GlyphWeight.measure(shapes).flatMap(GlyphWeight.warning)
             case .failure(let error):
                 drawing = .failure(error)
             }
@@ -380,6 +385,59 @@ struct GlyphWizard: View {
               let image = NSImage(data: Data(svg.utf8)) else { return nil }
         image.isTemplate = true
         return image
+    }
+}
+
+/// The glyph and the system folder at the sidebar's real pixel size (16 pt on a retina screen is
+/// 32 px), each enlarged without smoothing, so details that clog show here before they are built.
+private struct TrueSizePreview: View {
+    let glyph: NSImage?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            Text("At sidebar size, enlarged").font(.caption).foregroundStyle(.secondary)
+            HStack(spacing: 16) {
+                tile(Self.pixels(glyph), label: "Your drawing")
+                tile(Self.pixels(NSImage(systemSymbolName: "folder", accessibilityDescription: nil)), label: "System folder")
+            }
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("Your drawing and the system folder glyph at sidebar size, enlarged")
+    }
+
+    private func tile(_ image: NSImage?, label: String) -> some View {
+        VStack(spacing: 2) {
+            Group {
+                if let image {
+                    Image(nsImage: image).resizable().interpolation(.none).renderingMode(.template).foregroundStyle(.primary)
+                } else {
+                    Image(systemName: "questionmark.square.dashed").resizable().foregroundStyle(.secondary)
+                }
+            }
+            .frame(width: 96, height: 96)
+            .padding(6)
+            .background(RoundedRectangle(cornerRadius: 6).fill(.background.secondary))
+            Text(label).font(.caption2).foregroundStyle(.secondary)
+        }
+    }
+
+    /// The image fitted into 32 x 32 pixels, as a bitmap, so it can be enlarged pixel by pixel.
+    static func pixels(_ image: NSImage?) -> NSImage? {
+        guard let image, image.size.width > 0, image.size.height > 0,
+              let context = CGContext(data: nil, width: 32, height: 32, bitsPerComponent: 8, bytesPerRow: 0,
+                                      space: CGColorSpaceCreateDeviceRGB(),
+                                      bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)
+        else { return nil }
+        let box: CGFloat = 28
+        let scale = min(box / image.size.width, box / image.size.height)
+        let width = image.size.width * scale
+        let height = image.size.height * scale
+        NSGraphicsContext.saveGraphicsState()
+        NSGraphicsContext.current = NSGraphicsContext(cgContext: context, flipped: false)
+        image.draw(in: NSRect(x: (32 - width) / 2, y: (32 - height) / 2, width: width, height: height))
+        NSGraphicsContext.restoreGraphicsState()
+        guard let cgImage = context.makeImage() else { return nil }
+        return NSImage(cgImage: cgImage, size: NSSize(width: 32, height: 32))
     }
 }
 

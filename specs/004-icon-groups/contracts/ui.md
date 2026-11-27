@@ -56,9 +56,9 @@ with a **Close** button, and nothing opens.
 | Step | Content |
 |------|---------|
 | 1 Name | Field; lowercase letters, digits, dots and hyphens; uniqueness checked as you type |
-| 2 Drawing | **Choose Drawing…** / **Change Drawing…** (one SVG per glyph). Refusals show the element and the guidance; warnings (proportions, detail) don't block |
+| 2 Drawing | **Choose Drawing…** / **Change Drawing…** (one SVG per glyph). Refusals show the element and the guidance; warnings (proportions, detail, weight) don't block. The weight warning compares the thin end of the strokes with the system glyphs (`GlyphWeight`, above 9 % of the glyph's height) |
 | 3 Folder art | Only from the style picker. **Choose Art…** / **Change Art…** (the master, with Clear); the footer shows **Skip** until art is chosen, then **Continue**. Set after the picker applies the glyph; a folder with a custom icon opens the opt-in sheet with the art chosen and the replace warning. Folder Icon… adds small sizes |
-| 4 Preview | Tinted glyph at 16/20 pt, light and dark, next to a system glyph for size comparison |
+| 4 Preview | Tinted glyph at 16/20 pt, light and dark, next to a system glyph for size comparison; below that, "At sidebar size, enlarged": the drawing and the system folder at 32 px, enlarged without smoothing |
 | 5 Build | Progress; the glyph is saved once the build succeeds. From the style picker it is applied to the folder |
 
 New Drawing… shows only Drawing, Preview and Build.

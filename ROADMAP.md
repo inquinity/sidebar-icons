@@ -44,9 +44,9 @@ data format is one the app will keep reading. The gate comes from
 
 **Decide: do, drop, or defer past 1.0.0** (record the reason in research.md)
 
-- [ ] F010 Warn about thin, faint line art that vanishes at 16 px.
+- [x] F010 Glyph drawings: the wizard warns about heavy strokes and shows the glyph at sidebar size (after 0.3.1). Full-colour images: no check built, because thin-feature measures flag system glyphs too.
 - [x] F011 The image picker accepts `.icns` (after 0.3.1).
-- [ ] F012 Warn about busy art whose detail blends away at 16 px.
+- [x] F012 Decided: the 64-colour rule stays until a case it misses turns up.
 - [ ] F018 Does Refresh Finder's polite quit work from the hardened app, or always fall back to
       SIGTERM after 5 s? Does it leave an Automation privacy record?
 - [ ] F019 Do the open panels add chosen items to Recent Items, and can an SVG or PDF make the
