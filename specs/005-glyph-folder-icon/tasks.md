@@ -204,7 +204,7 @@ row.
   0.3.0 and 0.4.0); no change to the stored data of 0.4.0.
 - [x] T026 Run the whole package test suite and a Debug build of the app (`xcodebuild -project
   app/sidebar-icons.xcodeproj -scheme sidebar-icons -configuration Debug build`); both must pass.
-- [ ] T027 (live) Run quickstart.md's manual checks 1–9 on the Mac, announcing the use of live
+- [x] T027 (live) Run quickstart.md's manual checks 1–9 on the Mac, announcing the use of live
   control with `say` first, and record the result and macOS build in `quickstart.md`.
 - [x] T028 Independent review of the diff (findings first, then open questions, then a summary):
   a reviewer who did not write the change checks FR-001 to FR-010, the file-name rules (a stored
