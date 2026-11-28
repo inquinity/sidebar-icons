@@ -49,8 +49,8 @@ data format is one the app will keep reading. The gate comes from
 - [x] F012 Decided: the 64-colour rule stays until a case it misses turns up.
 - [x] F018 Decided: Refresh Finder sends SIGTERM at once. Finder ignores the polite quit, and the
       Apple Event path leaves no Automation record.
-- [ ] F019 Do the open panels add chosen items to Recent Items, and can an SVG or PDF make the
-      renderer fetch remote resources?
+- [x] F019 Checked on macOS 27: the open panels add nothing to Recent Items and set no
+      `lastuseddate` attribute, and SVG and PDF files with remote references trigger no fetch.
 - [ ] F020 Show a conflict when another Finder extension watches the same folder, if detectable.
 
 **Release checklist for 1.0.0**

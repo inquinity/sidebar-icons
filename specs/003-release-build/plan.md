@@ -72,6 +72,12 @@ SIGTERM before Finder came back (13 s in all). Finder restarts correctly; the po
 to be allowed. Decision (F018): drop the polite quit. Finder ignores it, no Automation record is
 created, and `FinderRestarter` now sends SIGTERM directly.
 
+Finding for F019 (macOS 27, this Mac): the open panels add nothing to Finder's recent folders and set
+no `com.apple.lastuseddate#PS` or Spotlight last-used date on a picked folder or image. A loopback
+listener saw 0 requests while SVG files (image href, stylesheet, CSS `url()`, external entity,
+`foreignObject`) and a PDF (URI actions) loaded through `NSImage` and `CGImageSource`. The app has no
+sandbox, so Principle I rests on the renderer's behaviour; re-run the check on each new macOS build.
+
 ## Rollback
 
 Nothing outside the repository changes except the notarization upload and the test install. On any
