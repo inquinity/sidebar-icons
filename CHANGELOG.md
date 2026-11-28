@@ -5,6 +5,8 @@ before 1.0.0, any release may change how the app stores its data.
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-11-28
+
 ### Added
 
 - A glyph can keep a folder icon. Choose art at the folder-art step of **New Glyph…** in the Glyph
