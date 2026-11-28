@@ -210,7 +210,7 @@ row.
   a reviewer who did not write the change checks FR-001 to FR-010, the file-name rules (a stored
   name can't reach other files), that no folder changes without the tick, and the 0.4.0 config
   case; fix what it finds.
-- [ ] T029 Write the rollback note in `plan.md`: removing the feature means restoring 0.4.0;
+- [x] T029 Write the rollback note in `plan.md`: removing the feature means restoring 0.4.0;
   a 0.5.0 configuration opens in 0.4.0, which drops the field on its next save and leaves one
   unreferenced file per glyph in `Glyphs/` that Reset All removes (research D2).
 
