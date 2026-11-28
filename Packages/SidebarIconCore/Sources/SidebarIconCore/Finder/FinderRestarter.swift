@@ -14,12 +14,13 @@ public enum FinderRestarter {
     /// `com.apple.finder` could answer.
     static let finderURL = URL(fileURLWithPath: "/System/Library/CoreServices/Finder.app")
 
-    /// Asks Finder to quit, then sends SIGTERM (what `killall Finder` sends) if it is still running
-    /// after `quitTimeout`. It never sends SIGKILL. Waits for Finder to come back and launches it if
-    /// it does not come back by itself. Returns the time from the request to the new Finder
-    /// process finishing launch.
+    /// Sends Finder SIGTERM (what `killall Finder` sends) and waits up to `exitTimeout` for it to
+    /// exit. Finder ignores a polite quit request, so none is made, and no Apple Event is sent, so
+    /// the app needs no Automation access. It never sends SIGKILL. Waits for Finder to come back and
+    /// launches it if it does not come back by itself. Returns the time from the request to the new
+    /// Finder process finishing launch.
     public static func restart(
-        quitTimeout: Duration = .seconds(5),
+        exitTimeout: Duration = .seconds(5),
         relaunchTimeout: Duration = .seconds(20)
     ) async throws -> Duration {
         let clock = ContinuousClock()
@@ -29,12 +30,9 @@ public enum FinderRestarter {
             .filter { $0.bundleURL?.standardizedFileURL.path == finderURL.path }
         let oldPIDs = Set(old.map(\.processIdentifier))
 
-        for app in old { app.terminate() }
-        if !(await waitUntil(timeout: quitTimeout) { old.allSatisfy(\.isTerminated) }) {
-            for app in old where !app.isTerminated { kill(app.processIdentifier, SIGTERM) }
-            guard await waitUntil(timeout: quitTimeout, { old.allSatisfy(\.isTerminated) }) else {
-                throw FinderRestartError.finderDidNotQuit
-            }
+        for app in old where !app.isTerminated { kill(app.processIdentifier, SIGTERM) }
+        guard await waitUntil(timeout: exitTimeout, { old.allSatisfy(\.isTerminated) }) else {
+            throw FinderRestartError.finderDidNotQuit
         }
 
         func newFinder() -> NSRunningApplication? {

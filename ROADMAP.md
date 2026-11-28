@@ -47,8 +47,8 @@ data format is one the app will keep reading. The gate comes from
 - [x] F010 Glyph drawings: the wizard warns about heavy strokes and shows the glyph at sidebar size (after 0.3.1). Full-colour images: no check built, because thin-feature measures flag system glyphs too.
 - [x] F011 The image picker accepts `.icns` (after 0.3.1).
 - [x] F012 Decided: the 64-colour rule stays until a case it misses turns up.
-- [ ] F018 Does Refresh Finder's polite quit work from the hardened app, or always fall back to
-      SIGTERM after 5 s? Does it leave an Automation privacy record?
+- [x] F018 Decided: Refresh Finder sends SIGTERM at once. Finder ignores the polite quit, and the
+      Apple Event path leaves no Automation record.
 - [ ] F019 Do the open panels add chosen items to Recent Items, and can an SVG or PDF make the
       renderer fetch remote resources?
 - [ ] F020 Show a conflict when another Finder extension watches the same folder, if detectable.

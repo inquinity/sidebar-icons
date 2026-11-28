@@ -14,8 +14,10 @@ before 1.0.0, any release may change how the app stores its data.
 ### Changed
 
 - The drawing guidance in `icon-specification.md` gives line weights that match the system's
-  (about 5–8 % of the canvas height); it previously set a minimum of 8 %, which led to
+  (about 5–8 % of the drawing's own height); it previously set a minimum of 8 %, which led to
   drawings that were too heavy.
+- Refresh Finder restarts Finder at once; it no longer waits 5 seconds for a quit request that
+  Finder ignores, and it sends no Apple Event, so no Automation access is involved.
 - Add Folder checks the folder as soon as it is picked; Refresh Finder is faster (one registry
   lookup per action) and retries a leftover icon removal; the registry no longer declares icons
   that were removed.

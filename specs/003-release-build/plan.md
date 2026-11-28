@@ -69,7 +69,8 @@ again rather than resumed (rare; `notarytool wait <id>` by hand).
 Finding for F018: from the hardened release app, Refresh Finder's polite quit went through an Apple
 Events privacy check (TCC) with no prompt on screen, and the restart took the 5-second fallback to
 SIGTERM before Finder came back (13 s in all). Finder restarts correctly; the polite quit appears not
-to be allowed. Decide in F018 whether to drop the polite quit or request Automation access.
+to be allowed. Decision (F018): drop the polite quit. Finder ignores it, no Automation record is
+created, and `FinderRestarter` now sends SIGTERM directly.
 
 ## Rollback
 
