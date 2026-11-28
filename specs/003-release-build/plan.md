@@ -87,6 +87,15 @@ on Dropbox's servers or on another device. Decision (F020): dropped. Finder Sync
 items, Locations icons come from File Provider domains, and the conflicts that can happen are already
 reported.
 
+Reset All audit (0.4.0, the notarized Developer ID build, macOS 27.2.1 26B131): with a custom glyph, a
+system glyph, a full-colour image and a folder icon all set, Reset All left: no mappings, an empty Glyph
+Library, 0 `IconRegistry`/`sidebaricons.icon` entries in `lsregister -dump` (20 before the test with
+the owner's own mappings, 32 with all styles set), no `Icon\r` and no custom-icon flag on the folder,
+and every Favorite on its stock icon after Refresh Finder (about one second). Left behind: the
+`com.apple.provenance` attribute macOS adds to a folder an app writes into, and the app's window-state
+preferences file (removed by README "Undoing everything" step 3). Not checked from the shell: the
+container's contents (protected from the shell by macOS); the app's own views were empty.
+
 ## Rollback
 
 Nothing outside the repository changes except the notarization upload and the test install. On any
