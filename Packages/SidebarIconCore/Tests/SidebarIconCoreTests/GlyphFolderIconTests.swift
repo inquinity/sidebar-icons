@@ -342,4 +342,67 @@ import Testing
         #expect(!FileManager.default.fileExists(atPath: setup.container.configURL.path))
         #expect(FileManager.default.fileExists(atPath: drawing.path))
     }
+
+    // MARK: - Review fixes
+
+    @Test func aLinkedArtFileIsStoredAsARealFileWithItsContent() async throws {
+        let setup = try ManagerFixture()
+        let manager = try await manager(setup)
+        _ = try await manager.createGlyph(name: "layers", svg: try fixture("layers-filled.svg"))
+        let glyph = try #require(await manager.glyphs().first)
+        let real = try png(setup, "real.png")
+        let link = setup.dir.url.appending(path: "link.png")
+        try FileManager.default.createSymbolicLink(at: link, withDestinationURL: real)
+
+        _ = try await manager.setGlyphFolderIcon(glyph.id, art: link)
+
+        let stored = glyphFile(setup, artName(glyph, "png"))
+        #expect(!container(setup).isSymbolicLink(stored))
+        #expect(try Data(contentsOf: stored) == Data(contentsOf: real))
+    }
+
+    @Test func aNewTypeIsInstalledBeforeTheSaveSoTheOldIconIsNeverLostFirst() async throws {
+        let setup = try ManagerFixture()
+        let manager = try await manager(setup)
+        _ = try await manager.createGlyph(name: "layers", svg: try fixture("layers-filled.svg"), folderArt: try png(setup))
+        let glyph = try #require(await manager.glyphs().first)
+
+        _ = try await manager.setGlyphFolderIcon(glyph.id, art: try svg(setup))
+
+        // After the call both the config and the file agree, and the old file is gone.
+        let now = try #require(await manager.glyphs().first)
+        #expect(now.folderArtFileName == artName(glyph, "svg"))
+        #expect(FileManager.default.fileExists(atPath: glyphFile(setup, artName(glyph, "svg")).path))
+        #expect(!FileManager.default.fileExists(atPath: glyphFile(setup, artName(glyph, "png")).path))
+        #expect(manager.glyphFolderIconURL(for: now) != nil)
+    }
+
+    @Test func staleStagingFilesAreCleanedUp() async throws {
+        let setup = try ManagerFixture()
+        let manager = try await manager(setup)
+        _ = try await manager.createGlyph(name: "layers", svg: try fixture("layers-filled.svg"))
+        let glyph = try #require(await manager.glyphs().first)
+        let stale = glyphFile(setup, artName(glyph, "png") + ".new")
+        try Data("left behind".utf8).write(to: stale)
+
+        _ = try await manager.setGlyphFolderIcon(glyph.id, art: try png(setup))
+
+        #expect(!FileManager.default.fileExists(atPath: stale.path))
+    }
+
+    @Test func resetAllStillRemovesALinkedGlyphsFolder() async throws {
+        let setup = try ManagerFixture()
+        let elsewhere = setup.dir.url.appending(path: "elsewhere", directoryHint: .isDirectory)
+        try FileManager.default.createDirectory(at: elsewhere, withIntermediateDirectories: true)
+        try FileManager.default.createDirectory(at: setup.container.root, withIntermediateDirectories: true)
+        try FileManager.default.createSymbolicLink(at: setup.container.glyphsDirectory, withDestinationURL: elsewhere)
+        let manager = try await manager(setup)
+
+        _ = try await manager.resetAll()
+
+        #expect(!FileManager.default.fileExists(atPath: setup.container.glyphsDirectory.path))
+        #expect(FileManager.default.fileExists(atPath: elsewhere.path))
+    }
+
+    private func container(_ setup: ManagerFixture) -> ContainerLocator { setup.container }
 }

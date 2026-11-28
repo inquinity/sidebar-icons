@@ -459,15 +459,25 @@ public actor MappingManager {
         // The folder icon is copied under a temporary name and moved into place only after the save,
         // so a failed save never replaces an earlier icon of the same name.
         let artStaging = art.flatMap { source in glyph.folderArtFileName.map { glyphArtStaging(source, finalName: $0) } }
+        // A new file name (a first icon, or another type) is installed before the save, so a crash between
+        // the two leaves an orphan, never a lost icon; the same name is replaced after the save.
+        let artEarly = artStaging != nil && config.glyph(glyph.id)?.folderArtFileName != glyph.folderArtFileName
         let removeWritten = {
             for (url, _) in written { try? FileManager.default.removeItem(at: url) }
-            if let artStaging { try? FileManager.default.removeItem(at: artStaging.staged) }
+            if let artStaging {
+                try? FileManager.default.removeItem(at: artStaging.staged)
+                if artEarly { try? FileManager.default.removeItem(at: artStaging.final) }
+            }
         }
         let staged: StagedCar
         do {
             try FileManager.default.createDirectory(at: container.glyphsDirectory, withIntermediateDirectories: true)
+            removeStaleArtStaging()
             for (url, data) in written { try data.write(to: url) }
-            if let artStaging { try FileManager.default.copyItem(at: artStaging.source.url, to: artStaging.staged) }
+            if let artStaging {
+                try stageArtCopy(artStaging)
+                if artEarly, installArt(artStaging) != nil { throw ManagerError.saveFailed("the folder icon couldn't be stored.") }
+            }
             staged = try stageCar(for: next.glyphs)
         } catch {
             removeWritten()
@@ -481,7 +491,7 @@ public actor MappingManager {
             throw Self.managerError(error)
         }
         var installNote: String?
-        if let artStaging, let note = installArt(artStaging) { installNote = note }
+        if let artStaging, !artEarly, let note = installArt(artStaging) { installNote = note }
         do {
             try installCar(staged)
         } catch {
@@ -528,6 +538,38 @@ public actor MappingManager {
                    final: container.glyphsDirectory.appending(path: finalName))
     }
 
+    /// Copies the chosen art's bytes into the staging file (a link is followed, never copied as a link),
+    /// then checks the staged copy itself, so what is stored is what was checked (no swap between the
+    /// check and the copy). The file type must be the one the glyph's icon name was made for.
+    private func stageArtCopy(_ staging: ArtStaging) throws {
+        let fileManager = FileManager.default
+        try? fileManager.removeItem(at: staging.staged)
+        do {
+            let data = try Data(contentsOf: staging.source.url, options: .mappedIfSafe)
+            guard data.count <= FolderArtBuilder.maximumFileSize else {
+                throw ManagerError.folderArtRefused(.masterTooLarge(name: staging.source.url.lastPathComponent))
+            }
+            try data.write(to: staging.staged)
+            // checkMaster reads the type from the content, and the name's extension must agree.
+            let again = try checkArt(staging.staged)
+            guard again.ext == staging.source.ext else {
+                throw ManagerError.folderArtRefused(.unsupportedMaster(staging.source.url.lastPathComponent))
+            }
+        } catch {
+            try? fileManager.removeItem(at: staging.staged)
+            throw error
+        }
+    }
+
+    /// Removes staging files an interrupted action left in `Glyphs/` (they are never listed anywhere).
+    private func removeStaleArtStaging() {
+        guard !container.isSymbolicLink(container.glyphsDirectory),
+              let names = try? FileManager.default.contentsOfDirectory(atPath: container.glyphsDirectory.path) else { return }
+        for name in names where name.range(of: #"\.folder-art\.(png|pdf|svg)\.new$"#, options: .regularExpression) != nil {
+            try? FileManager.default.removeItem(at: container.glyphsDirectory.appending(path: name))
+        }
+    }
+
     /// Moves the staged copy into place after the config naming it was saved. A failure leaves the
     /// glyph without a usable icon (it reads as none, research D7) and is reported, not thrown.
     private func installArt(_ staging: ArtStaging) -> String? {
@@ -567,22 +609,28 @@ public actor MappingManager {
         glyph.folderArtFileName = name
         next.glyphs[index] = glyph
         let staging = glyphArtStaging(source, finalName: name)
+        let early = config.glyph(id)?.folderArtFileName != name
         do {
             try FileManager.default.createDirectory(at: container.glyphsDirectory, withIntermediateDirectories: true)
-            try? FileManager.default.removeItem(at: staging.staged)
-            try FileManager.default.copyItem(at: art, to: staging.staged)
+            removeStaleArtStaging()
+            try stageArtCopy(staging)
+        } catch let error as ManagerError {
+            throw error
         } catch {
-            try? FileManager.default.removeItem(at: staging.staged)
             throw ManagerError.imageUnreadable(art.lastPathComponent)
         }
+        // A new file name is installed before the save (a crash leaves an orphan, not a lost icon);
+        // the same name is replaced after it, so a failed save never changes the earlier icon.
+        if early, installArt(staging) != nil { throw ManagerError.saveFailed("the folder icon couldn't be stored.") }
         do {
             config = try store.save(next)
         } catch {
             try? FileManager.default.removeItem(at: staging.staged)
+            if early { try? FileManager.default.removeItem(at: staging.final) }
             throw Self.managerError(error)
         }
         var messages = ["Saved the folder icon of the glyph \(glyph.name)."]
-        if let note = installArt(staging) { messages = [note] }
+        if !early, let note = installArt(staging) { messages = [note] }
         return ActionResult(rows: await rows(), messages: messages)
     }
 
@@ -1186,6 +1234,15 @@ public actor MappingManager {
                     try FileManager.default.removeItem(at: folder)
                 } catch {
                     messages.append("\(folder.lastPathComponent) could not be deleted: \(error.localizedDescription)")
+                }
+            }
+            // The library is kept, but a Glyphs/ that is a link is not a library: remove the link itself,
+            // as Reset All always did, so a refused (linked) data folder can be cleared.
+            if container.isSymbolicLink(container.glyphsDirectory) {
+                do {
+                    try FileManager.default.removeItem(at: container.glyphsDirectory)
+                } catch {
+                    messages.append("Glyphs could not be deleted: \(error.localizedDescription)")
                 }
             }
             readOnlyReason = nil

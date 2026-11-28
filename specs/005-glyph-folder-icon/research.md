@@ -97,3 +97,30 @@ but leaves the "unreadable configuration" banner after a reset.
 **Side effects to handle**: the test `resetAllRemovesGlyphsAndBuild` in `ImportGlyphTests.swift`
 and the texts in `SidebarIconsApp.swift` (confirmation), `README.md` ("Undoing everything") and
 `AboutView.swift` change with it.
+
+## Review log (T028, independent review of the diff)
+
+Fixed after the review:
+
+- **Stale pending art**: `applyStyle` keeps the pending folder art only when it is the chosen glyph's
+  own stored icon, and opening Add Folder or Change Icon… clears it, so a tick left over from a
+  closed picker can't reach another glyph or folder.
+- **Replacing with another file type** installed the new file after the save and deleted the old
+  one in the save, so a failure in between lost the icon. A new file name is now installed before
+  the save (a crash leaves an orphan), and the same name after it.
+- **Staging files** (`*.folder-art.<ext>.new`) left by an interrupted action are removed at the next
+  glyph action.
+- **Art copy**: the chosen file's bytes are copied (a link is followed, never copied as a link) and
+  the stored copy is checked again, so what is stored is what was checked.
+- **Reset All** removes a `Glyphs/` that is a symbolic link (the link only), as it always did, so a
+  refused linked folder can still be cleared.
+
+Not changed, by decision:
+
+- Reset All throwing when saving the kept configuration fails, after the ledger was undone, has the
+  same shape as the old `store.remove()` failure and is not a regression.
+- A 0.5.0 configuration opened by 0.4.0 loses the icon reference on its next save and leaves one
+  unreferenced file (see the rollback note in plan.md).
+- A glyph whose icon file is missing keeps showing "Folder icon missing" until the owner replaces or
+  removes it; it is not silently cleared.
+- `setFolderIcon` re-checks the stored art with `checkMaster` (004), which bounds a swapped file.

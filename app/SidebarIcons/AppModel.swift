@@ -91,6 +91,7 @@ final class AppModel {
     }
 
     func changeIcon(for row: MappingRow) {
+        pendingFolderArt = nil
         styleRequest = StyleRequest(purpose: .change(row))
     }
 
@@ -102,6 +103,7 @@ final class AppModel {
         Task {
             do {
                 try await manager.checkNewFolder(folder)
+                pendingFolderArt = nil
                 styleRequest = StyleRequest(purpose: .add(folder: folder))
             } catch {
                 alert = Alert(title: "Sidebar Icons", message: Self.message(for: error))
@@ -114,9 +116,15 @@ final class AppModel {
         styleRequest = nil
         // Only a glyph style takes the pending art along: it comes from the wizard or from a glyph's own
         // folder icon (005), so another style never applies it.
+        // It is kept only when it is the chosen glyph's own stored icon (ticked, or built in the wizard):
+        // a tick left over from a closed picker must never reach another glyph or folder.
         var folderArt = pendingFolderArt
         pendingFolderArt = nil
-        if case .customGlyph = choice {} else { folderArt = nil }
+        if case .customGlyph(let id) = choice, let art = folderArt,
+           let glyph = glyphs.first(where: { $0.id == id }), glyphFolderIconURL(for: glyph) == art {
+        } else {
+            folderArt = nil
+        }
         let folderPath: String = switch request.purpose {
         case .add(let folder): PathStandardizer.standardize(folder.path)
         case .change(let row): row.folderPath

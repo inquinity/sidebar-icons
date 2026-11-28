@@ -206,7 +206,7 @@ row.
   app/sidebar-icons.xcodeproj -scheme sidebar-icons -configuration Debug build`); both must pass.
 - [ ] T027 (live) Run quickstart.md's manual checks 1–9 on the Mac, announcing the use of live
   control with `say` first, and record the result and macOS build in `quickstart.md`.
-- [ ] T028 Independent review of the diff (findings first, then open questions, then a summary):
+- [x] T028 Independent review of the diff (findings first, then open questions, then a summary):
   a reviewer who did not write the change checks FR-001 to FR-010, the file-name rules (a stored
   name can't reach other files), that no folder changes without the tick, and the 0.4.0 config
   case; fix what it finds.
