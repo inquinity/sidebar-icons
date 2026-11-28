@@ -133,6 +133,8 @@ struct GlyphWizard: View {
         }
         .padding(20)
         .frame(width: 480)
+        // A new drawing keeps the glyph's name, so it starts at the drawing step.
+        .onAppear { if updating != nil, step == .name { step = .drawing } }
     }
 
     // MARK: - Steps
