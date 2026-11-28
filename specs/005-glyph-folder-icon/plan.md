@@ -13,6 +13,9 @@ folder-icon path (`pendingFolderArt` → `startFolderIcon` → `setFolderIcon`),
 replace confirmation, recording and restoration are not re-implemented. No schema bump: the field
 is optional on `CustomGlyph`.
 
+The same change fixes the library's separation from applied folders: Reset All no longer deletes
+the Glyph Library (research D8, spec Story 4, amending 004 FR-017).
+
 ## Technical Context
 
 **Language/Version**: Swift 6, SwiftUI and AppKit (macOS 27); the core in the local package
@@ -42,9 +45,9 @@ the folder-icon box is ticked (004 FR-011 to FR-015).
 |-----------|--------|
 | I. Inspectable and Boring | Pass. No new dependency or tool. The one new file kind, `Glyphs/<glyph id>.folder-art.<png\|pdf\|svg>`, is added to the list of files the app writes (README and quickstart). |
 | II. Public API first | Pass. No private API is touched; the private adapter is unchanged. |
-| III. User data never modified | Pass. The folder icon is still set only by the existing opt-in path; the stored copy is in the app's container, and the owner's original file is never changed or needed again. |
+| III. User data never modified | Pass (and improved: Reset All no longer destroys the owner's drawings). The folder icon is still set only by the existing opt-in path; the stored copy is in the app's container, and the owner's original file is never changed or needed again. |
 | IV. Prove before building | Pass. Nothing here depends on unproven Finder behaviour; the folder-icon mechanics were proven in 004. |
-| V. Explicit, reversible effects | Pass. Setting a folder icon from a glyph's art is the same explicit, recorded, undoable action as 004; Delete and Reset All remove the stored copy. |
+| V. Explicit, reversible effects | Pass. Setting a folder icon from a glyph's art is the same explicit, recorded, undoable action as 004. Reset All still undoes every applied change, as the principle requires, and keeps the library. Delete… removes a glyph and its stored copy. |
 | VI. Private API publicly documented | Pass. `PRIVATE_API.md` needs no entry. |
 
 Re-checked after design: unchanged.
@@ -72,11 +75,14 @@ Packages/SidebarIconCore/Sources/SidebarIconCore/
 ├── Model/CustomGlyph.swift          # + folderArtFileName, folderArtURL helpers
 ├── Config/AppConfiguration.swift    # problems: validate the new file name
 ├── Config/ConfigStore.swift         # save: keep or delete the art file with the glyph
-└── Manager/MappingManager.swift     # createGlyph / importGlyph take art; new setGlyphFolderIcon
+└── Manager/MappingManager.swift     # createGlyph / importGlyph take art; setGlyphFolderIcon;
+                                     # performResetAll keeps glyphs and Glyphs/ (D8)
 app/SidebarIcons/
 ├── AppModel.swift                   # glyph-icon actions; Add Folder tick feeds pendingFolderArt
 ├── GlyphLibraryView.swift           # row badge, Folder Icon… button and menu item
 ├── GlyphWizard.swift                # art step also from the library; pass art to createGlyph
+├── SidebarIconsApp.swift            # Reset All confirmation says the library is kept
+├── AboutView.swift                  # Reset All wording
 └── CustomGlyphTab.swift             # "Also use <glyph>'s folder icon" tick
 Packages/SidebarIconCore/Tests/SidebarIconCoreTests/
 └── GlyphFolderIconTests.swift       # new
@@ -87,3 +93,8 @@ Packages/SidebarIconCore/Tests/SidebarIconCoreTests/
 ## Complexity Tracking
 
 None. Each deviation from the simplest path is in [research.md](research.md).
+
+## Open question for the owner
+
+When the configuration is unreadable, should Reset All remove it (default, as today) or leave it
+(keeps any glyphs in it recoverable, keeps the banner)? See research D8.

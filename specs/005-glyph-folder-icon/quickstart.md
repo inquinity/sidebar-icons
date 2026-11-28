@@ -26,7 +26,10 @@ Use the sample pairs in [`folder-icon/`](../../folder-icon/README.md).
    earlier icon returns.
 6. **Delete**: delete the glyph (after choosing a replacement style). `Glyphs/` has no
    `.folder-art.` file left, and the folder that already had the icon still shows it.
-7. **Reset All**: no `.folder-art.` file remains.
+7. **Reset All keeps the library**: with two glyphs (one with an icon) in use by mapped folders,
+   click Reset All. The confirmation says the library is kept. Afterwards the folders and
+   Favorites are back to normal, the Glyph Library still lists both glyphs, the icon is still
+   attached, and mapping a folder to one of them works again.
 8. **0.4.0 config**: copy a 0.4.0 `config.json` with glyphs in; the app opens with every glyph
    and no prompts.
 9. **Refusal**: choose a PNG smaller than 1024 px as art; the app says why and changes nothing.

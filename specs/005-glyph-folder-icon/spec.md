@@ -15,6 +15,12 @@ art onto the glyph. No configuration schema bump."
 Background: [spec 004](../004-icon-groups/spec.md) (FR-010 to FR-015 govern the folder icon and
 are unchanged) and [`folder-icon/`](../../folder-icon/README.md), three sample glyph and icon pairs.
 
+**Owner decision (2026-11-28), amends 004 FR-017**: the Glyph Library and the applied folders are
+separate. Reset All undoes what the app *applied* (sidebar icons, mappings, folder icons, copied
+images, registrations) and MUST NOT delete the library: glyphs, their drawings and their folder
+icons. Deleting library items is a separate step, one glyph at a time (Delete…). 0.3.0 and 0.4.0
+deleted the library on Reset All; this feature changes that.
+
 **Why this exists**: Importing a sample's `glyph.svg` through the library left its `icon.png`
 behind, because the Glyph Library takes a drawing only. The owner chose to attach the icon to the
 glyph rather than to the folder mapping, because the point of the app is to make each Favorite look
@@ -98,11 +104,41 @@ the glyph row show a folder icon.
 
 ---
 
+### User Story 4 - Reset All leaves the Glyph Library alone (Priority: P2)
+
+The owner clicks Reset All to put every Favorite and folder back as it was. The Glyph Library,
+with every glyph, its drawing and its folder icon, is still there afterwards, ready to be used
+again. Removing a glyph from the library is a separate, deliberate step (Delete…, one at a time).
+
+**Why this priority**: Reset All is the "undo what you applied" button; losing hand-made drawings
+to it is data loss, and it makes Stories 1 to 3 pointless (the icon would not survive the reset).
+
+**Independent Test**: Create two glyphs (one with an icon), map folders to them, click Reset All;
+the folders and Favorites are back to normal and both glyphs, with the icon, are still in the
+library and can be applied again.
+
+**Acceptance Scenarios**:
+
+1. **Given** glyphs in the library and folders using them, **When** the owner confirms Reset All,
+   **Then** every mapping, sidebar override, folder icon and copied image is undone, and every
+   glyph remains with its drawing and folder icon.
+2. **Given** Reset All has run, **When** the owner maps a folder to a kept glyph, **Then** it
+   works as before and, if the glyph has an icon, the folder-icon tick is offered again.
+3. **Given** Reset All has run, **When** the owner deletes a glyph with Delete…, **Then** that
+   glyph and its icon are removed and the others are untouched.
+4. **Given** the Reset All confirmation, **When** it is shown, **Then** it says that the Glyph
+   Library is kept.
+
+---
+
 ### Edge Cases
 
 - Deleting a glyph removes its stored icon. A folder that already shows the icon keeps showing it
   until its own folder-icon setting is turned off or removed (004 FR-014 then applies).
-- Reset All removes every stored glyph icon along with everything else the app owns.
+- Reset All keeps every glyph, drawing and folder icon (Story 4). If the configuration can't be
+  read at all (an unsupported schema), the library can't be read either; Reset All then still
+  undoes what the ledger recorded and leaves the `Glyphs/` files alone. [Default chosen; the owner
+  may prefer that an unreadable configuration is kept as well, see the plan's open question.]
 - Replacing a glyph's icon does not change folders that already use the old one; they keep what
   they have until the owner turns their folder icon off and on again.
 - A glyph icon whose stored copy has gone missing is treated as no icon, and the row says so
@@ -125,11 +161,16 @@ the glyph row show a folder icon.
   restoration, fingerprint) MUST hold unchanged.
 - **FR-006**: Art the app can't use MUST be refused with a reason, leaving the glyph and any
   earlier icon unchanged.
-- **FR-007**: Deleting a glyph and Reset All MUST remove the stored icon; neither MUST change a
-  folder's icon except through 004 FR-014.
+- **FR-007**: Deleting a glyph MUST remove its stored icon; it MUST NOT change a folder's icon
+  except through 004 FR-014.
 - **FR-008**: The Add Folder art step MUST also save its art onto the glyph it builds.
 - **FR-009**: A configuration written by 0.4.0 MUST load without a prompt or Reset All, every
   glyph having no icon; the configuration schema version MUST NOT change.
+- **FR-011**: Reset All MUST keep the Glyph Library: every glyph, its drawing, its built symbol and
+  its folder icon, so the glyphs can be applied again. It MUST still undo everything applied
+  (004 FR-017: sidebar overrides, registered icon definitions, folder icons, mappings, copied
+  images). This replaces 004 FR-017's "delete the stored drawings, art and built glyphs".
+- **FR-012**: The Reset All confirmation MUST say that the Glyph Library is kept.
 - **FR-010**: Every file the feature stores MUST be listed in the documentation of what the app
   writes (constitution Principle I).
 
@@ -153,7 +194,8 @@ the glyph row show a folder icon.
   changes (checked on the three samples).
 - **SC-004**: A 0.4.0 configuration with glyphs opens in 0.5.0 with every glyph intact and no
   prompts.
-- **SC-005**: Deleting a glyph or Reset All leaves no stored glyph icon behind.
+- **SC-005**: Deleting a glyph leaves no stored glyph icon behind, and after Reset All every
+  glyph in the library is still present with its drawing and icon.
 
 ## Assumptions
 

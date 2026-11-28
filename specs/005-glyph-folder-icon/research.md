@@ -12,7 +12,7 @@ Principle IV): the folder-icon mechanics were proven in 004.
 id, not its drawing version, means a redraw (which makes a new `versionID` and new file names)
 leaves it alone (FR-004). `ConfigStore.save` already deletes the `Glyphs/` files of removed glyph
 versions by comparing file names; adding the art name to the kept set makes replace, remove and
-delete clean up with no new code path. Reset All already removes the whole `Glyphs/` folder.
+delete clean up with no new code path. (Reset All no longer touches `Glyphs/`; see D8.)
 
 **Alternatives**: an `IconAsset` in `Icons/` referenced from the glyph. It reuses the importer, but
 `ConfigStore.save` prunes assets that no mapping references, so the pruning rule would have to
@@ -71,3 +71,27 @@ throws before anything is written and the glyph is not created.
 having no icon and the library row shows that; nothing throws.
 
 **Rationale**: the container may be edited by hand; the spec requires a clear row, not a failure.
+
+## D8. Reset All keeps the Glyph Library (amends 004 FR-017)
+
+**Decision**: `MappingManager.performResetAll` stops deleting the library. After it undoes the
+ledger (sidebar overrides, registrations, folder icons), it saves a configuration that keeps
+`glyphs` and has no `mappings` and no `assets` (`ConfigStore.save` then prunes the unreferenced
+copied images), instead of `store.remove()` and `config = AppConfiguration()`. It no longer removes
+`Glyphs/` (drawings, templates, folder icons, `Assets.car`, `Assets.key`); it still removes
+`Icons/` (applied art), `Build/` and `FolderIconBackups/`. The confirmation text says the library
+is kept.
+
+**Rationale**: the owner's rule: the library and the applied folders are separate, and library
+items are deleted one at a time with Delete…. The combined car stays valid because it depends only
+on the glyph set, which is unchanged, so the next Add Folder can use it.
+
+**Open question (default chosen)**: when the configuration can't be read (schema newer than 2,
+invalid), `ConfigStore.save` refuses to overwrite it. Reset All then undoes the ledger and removes
+the unreadable `config.json` as today (004 FR-016 relies on this), but leaves `Glyphs/` alone. The
+alternative is to leave an unreadable `config.json` in place too, which keeps glyphs recoverable
+but leaves the "unreadable configuration" banner after a reset.
+
+**Side effects to handle**: the test `resetAllRemovesGlyphsAndBuild` in `ImportGlyphTests.swift`
+and the texts in `SidebarIconsApp.swift` (confirmation), `README.md` ("Undoing everything") and
+`AboutView.swift` change with it.

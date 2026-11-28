@@ -14,7 +14,8 @@ glyphFolderIconURL(for: CustomGlyph) -> URL?           new; nil when none or the
   `ManagerError.folderArtRefused` and changes nothing (the glyph is not created, an earlier icon
   stays).
 - `updateGlyph` keeps `folderArtFileName`.
-- `deleteGlyph` and `resetAll` leave no art file behind.
+- `deleteGlyph` leaves no art file behind. `resetAll` keeps every glyph and every file in
+  `Glyphs/` (D8) and still undoes everything applied.
 - Calls are exclusive and need a writable configuration, like the other glyph actions.
 
 ## UI (contracts/ui.md of 004, additions)
@@ -25,4 +26,5 @@ glyphFolderIconURL(for: CustomGlyph) -> URL?           new; nil when none or the
 | Glyph Library buttons and row menu | **Folder Icon…** (enabled with a selection): choose art, or Remove when one is set. |
 | New Glyph… wizard opened from the library | The art step is shown, optional, and can be skipped. |
 | Add Folder, Custom Glyph tab | When the selected glyph has an icon: a tick "Also use <glyph>'s folder icon", off by default, with the 004 explanation. Ticking sets `pendingFolderArt` to the stored file. |
+| Reset All confirmation | Adds that the Glyph Library is kept; one sentence, in both variants of the text. |
 | Add Folder wizard art step | Unchanged to the owner; the art is also saved on the glyph. |

@@ -15,7 +15,7 @@ behaviour is checked with quickstart.md.
 ## Format: `[ID] [P?] [Story] Description`
 
 - **[P]**: can run in parallel (different files, no dependency on unfinished tasks).
-- **[Story]**: US1–US3 (spec.md).
+- **[Story]**: US1–US4 (spec.md).
 - **(owner)**: needs the owner's approval or hands. **(live)**: needs live control of the Mac
   (ask first, announce with `say`).
 
@@ -145,38 +145,84 @@ row.
 
 ---
 
-## Phase 6: Polish and cross-cutting
+## Phase 6: User Story 4 - Reset All leaves the Glyph Library alone (Priority: P2)
 
-- [ ] T017 [P] Add a row to the "Files the utility writes" table in
+**Goal**: Reset All undoes everything applied and keeps every glyph, drawing and folder icon
+(spec FR-011, FR-012; research D8; amends 004 FR-017).
+
+**Independent Test**: quickstart step 7.
+
+### Tests for User Story 4
+
+- [ ] T017 [P] [US4] In `Tests/SidebarIconCoreTests/ImportGlyphTests.swift`, replace
+  `resetAllRemovesGlyphsAndBuild` with `resetAllKeepsTheLibraryAndRemovesTheBuild`: after Reset All
+  the glyph is still in `manager.glyphs()`, its `Glyphs/` files (template, source, `Assets.car`)
+  still exist, `Build/` and the registry bundles are gone, and the mapping is gone. Also check in
+  `GlyphFolderIconTests.swift` that a glyph's folder icon file survives Reset All, that the glyph
+  can be mapped to a folder again afterwards, and that the folder's own icon was still put back
+  (004 FR-014).
+- [ ] T018 [P] [US4] Check that the other Reset tests (`MappingManagerResetTests`, `ResetTests`,
+  `FolderIconProviderTests`, `ReviewFixTests`) still hold, and add a test for an unreadable
+  configuration (schema 3): Reset All undoes the ledger, removes the unreadable `config.json` as
+  today and leaves `Glyphs/` untouched (research D8 default; change if the owner decides
+  otherwise).
+
+### Implementation for User Story 4
+
+- [ ] T019 [US4] In `Manager/MappingManager.swift` `performResetAll`, replace `store.remove()` and
+  `config = AppConfiguration()` with saving a configuration that keeps `glyphs` and has empty
+  `mappings` and `assets` (when the configuration is readable), keep removing `Icons/`, `Build/`
+  and `FolderIconBackups/`, and no longer remove `Glyphs/`. The registry bundles are removed as
+  before; the next apply rebuilds from `Glyphs/Assets.car`. Update the success message to say the
+  library was kept. For an unreadable configuration use the research D8 default. T017 and T018
+  pass.
+- [ ] T020 [P] [US4] In `app/SidebarIcons/SidebarIconsApp.swift`, add to both variants of the Reset
+  All confirmation that the Glyph Library is kept; in `app/SidebarIcons/AboutView.swift` keep
+  "Reset All removes every change the app made" accurate (for example "...every change it made to
+  your Favorites and folders; the Glyph Library is kept").
+- [ ] T021 [P] [US4] Amend `specs/004-icon-groups/spec.md` FR-017 and SC-005 with a note
+  "amended by 005 FR-011: Reset All keeps the Glyph Library", and the `Glyphs/` rows of the 004
+  `data-model.md` table so "Removed by" reads "glyph delete" only.
+- [ ] T022 [US4] Verify no other code path deletes the library on reset or error:
+  `grep -rn "glyphsDirectory" Packages app` and read each hit.
+
+**Checkpoint**: all four stories work; the library is separate from the applied state.
+
+---
+
+## Phase 7: Polish and cross-cutting
+
+- [ ] T023 [P] Add a row to the "Files the utility writes" table in
   `specs/004-icon-groups/data-model.md`: `Glyphs/<glyph id>.folder-art.<ext>`, "a glyph's folder
-  icon art, copied as it is", removed by "glyph delete, replacing or removing the icon, Reset
-  All" (FR-010; the README links to this list).
-- [ ] T018 [P] Update `README.md` where it describes the Glyph Library (around "Import Glyph…") to
+  icon art, copied as it is", removed by "glyph delete, replacing or removing the icon" (not Reset
+  All, FR-010 and FR-011; the README links to this list).
+- [ ] T024 [P] Update `README.md` where it describes the Glyph Library (around "Import Glyph…") to
   mention Folder Icon…, and `folder-icon/README.md` so its instructions say New Glyph… with the
   drawing and the icon in one pass instead of "import each glyph.svg".
-- [ ] T019 [P] Add the 0.5.0 entry to `CHANGELOG.md` under Unreleased: glyphs can carry a folder
-  icon, offered unticked in Add Folder; no change to stored data of 0.4.0.
-- [ ] T020 Run the whole package test suite and a Debug build of the app (`xcodebuild -project
+- [ ] T025 [P] Add the 0.5.0 entry to `CHANGELOG.md` under Unreleased: glyphs can carry a folder
+  icon, offered unticked in Add Folder; **Reset All now keeps the Glyph Library** (it deleted it in
+  0.3.0 and 0.4.0); no change to the stored data of 0.4.0.
+- [ ] T026 Run the whole package test suite and a Debug build of the app (`xcodebuild -project
   app/sidebar-icons.xcodeproj -scheme sidebar-icons -configuration Debug build`); both must pass.
-- [ ] T021 (live) Run quickstart.md's manual checks 1–9 on the Mac, announcing the use of live
+- [ ] T027 (live) Run quickstart.md's manual checks 1–9 on the Mac, announcing the use of live
   control with `say` first, and record the result and macOS build in `quickstart.md`.
-- [ ] T022 Independent review of the diff (findings first, then open questions, then a summary):
+- [ ] T028 Independent review of the diff (findings first, then open questions, then a summary):
   a reviewer who did not write the change checks FR-001 to FR-010, the file-name rules (a stored
   name can't reach other files), that no folder changes without the tick, and the 0.4.0 config
   case; fix what it finds.
-- [ ] T023 Write the rollback note in `plan.md`: removing the feature means restoring 0.4.0;
+- [ ] T029 Write the rollback note in `plan.md`: removing the feature means restoring 0.4.0;
   a 0.5.0 configuration opens in 0.4.0, which drops the field on its next save and leaves one
   unreferenced file per glyph in `Glyphs/` that Reset All removes (research D2).
 
 ---
 
-## Phase 7: Release 0.5.0 (owner approval required before each outward step)
+## Phase 8: Release 0.5.0 (owner approval required before each outward step)
 
-- [ ] T024 (owner) Approve merging `feat/glyph-folder-icon` into `main`.
-- [ ] T025 (owner) Bump `MARKETING_VERSION` to 0.5.0, date the CHANGELOG entry, and update the
+- [ ] T030 (owner) Approve merging `feat/glyph-folder-icon` into `main`.
+- [ ] T031 (owner) Bump `MARKETING_VERSION` to 0.5.0, date the CHANGELOG entry, and update the
   README status line; commit as `release: prepare 0.5.0`; create the signed annotated tag `v0.5.0`.
-- [ ] T026 Run `scripts/release.sh all` (check, build, notarize, verify).
-- [ ] T027 (owner) Approve publishing: push `main` and `v0.5.0`, create the GitHub release with the
+- [ ] T032 Run `scripts/release.sh all` (check, build, notarize, verify).
+- [ ] T033 (owner) Approve publishing: push `main` and `v0.5.0`, create the GitHub release with the
   zip and checksum, then update the tap's `Casks/sidebar-icons.rb` (version and `sha256`), run
   `brew style`, and push the tap.
 
@@ -185,12 +231,13 @@ row.
 ## Dependencies and order
 
 - Phase 2 blocks everything. US1 needs Phase 2; US2 needs US1 (the stored icon); US3 needs US1's
-  `folderArt:` parameter.
+  `folderArt:` parameter. US4 needs only Phase 2 and can run in parallel with US2 and US3, but its
+  check of a surviving icon (T017) needs US1.
 - Within a story: tests, then core, then app.
-- Parallel: T006 with T010 after T007–T009 exist; T012 with T013; T017, T018, T019 together.
+- Parallel: T006 with T010 after T007–T009 exist; T012 with T013; T023, T024, T025 together.
 
 ## Implementation strategy
 
 - **MVP**: Phases 1–3 (the glyph can carry its icon). Ship nothing until US2 is in, because the
-  icon is useless to a folder without it; the three stories release together as 0.5.0.
-- Stop and ask the owner at T021 (live control) and before every step of Phase 7.
+  icon is useless to a folder without it; the four stories release together as 0.5.0.
+- Stop and ask the owner at T027 (live control) and before every step of Phase 7.
