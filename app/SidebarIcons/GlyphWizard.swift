@@ -132,6 +132,8 @@ struct GlyphWizard: View {
                 }
             }
         }
+        // Take the height the step needs, so a tall step (the preview) never runs under the buttons.
+        .fixedSize(horizontal: false, vertical: true)
         .padding(20)
         .frame(width: 480)
         // A new drawing keeps the glyph's name, so it starts at the drawing step.
