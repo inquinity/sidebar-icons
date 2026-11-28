@@ -97,8 +97,9 @@ Inside the container (`…/45GJWJVQN2.com.altmansoftwaredesign.sidebaricons/Libr
 | `config.json` (+ `.tmp`) | schema 2 | Reset All |
 | `ledger.json` (+ `.tmp`) | change records | emptied by Reset All |
 | `Icons/<id>.<ext>`, `Icons/<id>.icns` (+ `.tmp`) | sidebar art (full colour), folder art master and sizes, built `.icns` | Remove, Reset All |
-| `Glyphs/<versionID>.svg`, `Glyphs/<versionID>.template.svg` | custom glyph sources and templates | glyph delete, Reset All |
-| `Glyphs/Assets.car`, `Glyphs/Assets.key` | the combined car of every glyph (copied into each registry version that uses it) and the sorted version IDs it holds, so it is rebuilt only when the glyph set changes | last glyph deleted, Reset All |
+| `Glyphs/<versionID>.svg`, `Glyphs/<versionID>.template.svg` | custom glyph sources and templates | glyph delete (not Reset All, 005) |
+| `Glyphs/<glyph id>.folder-art.<png\|pdf\|svg>` | a glyph's own folder icon art, copied as it is (005) | glyph delete, replacing or removing the icon (not Reset All) |
+| `Glyphs/Assets.car`, `Glyphs/Assets.key` | the combined car of every glyph (copied into each registry version that uses it) and the sorted version IDs it holds, so it is rebuilt only when the glyph set changes | last glyph deleted (not Reset All, 005) |
 | `Build/` | temporary asset catalogs and `actool` output during a build | deleted after each build; Reset All |
 | `IconRegistry-<hash>.app/` (+ `.…staging-<uuid>/`) | the current registry version (earlier ones removed after a switch) | Reset All |
 | `FolderIconBackups/<id>.icns` | a folder's previous custom icon | used and deleted on restore; Reset All |

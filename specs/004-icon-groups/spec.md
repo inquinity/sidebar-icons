@@ -231,7 +231,9 @@ every size; Remove restores the plain folder icon and leaves nothing behind in t
   nothing, and keep Reset All available, which undoes everything 0.2.0 recorded.
 - **FR-017**: Reset All MUST undo every change 0.3.0 can make: sidebar overrides, all registered
   glyph and icon definitions (including earlier versions), and folder icons, and MUST delete the
-  stored drawings, art and built glyphs.
+  stored drawings, art and built glyphs. *(Amended by [005](../005-glyph-folder-icon/spec.md)
+  FR-011: Reset All keeps the Glyph Library, that is, the drawings, built glyphs and glyph folder
+  icons; it still deletes copied images and everything applied.)*
 - **FR-018**: The app MUST NOT change anything in a folder other than the hidden icon file and the
   folder's icon flag, and only for folders opted in (FR-011).
 - **FR-019**: The documentation MUST list every file the feature writes, inside and outside the
@@ -262,7 +264,8 @@ every size; Remove restores the plain folder icon and leaves nothing behind in t
   Finder, while 20 other custom-glyph mappings keep their glyphs.
 - **SC-005**: After Reset All (and deleting the app and its storage), no sidebar override, no
   registered definition from the app, and no hidden icon file or icon flag set by the app remains
-  on any folder; folders that had their own custom icon before show it again.
+  on any folder; folders that had their own custom icon before show it again. *(005: the Glyph
+  Library is kept by Reset All; deleting the app's storage removes it.)*
 - **SC-006**: Following the directions, the owner turns a prepared drawing into a glyph in the
   sidebar in under 5 minutes.
 - **SC-007**: For folders not opted in to a folder icon, nothing about the folder changes (name,

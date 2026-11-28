@@ -11,14 +11,26 @@ public struct CustomGlyph: Codable, Sendable, Hashable, Identifiable {
     public var sourceFileName: String?
     /// The symbol template compiled into the car (`<versionID>.template.svg` in `Glyphs/`).
     public var templateFileName: String
+    /// The glyph's own folder icon (005): `<id>.folder-art.<ext>` in `Glyphs/`, named by the glyph's id,
+    /// not its version, so a new drawing keeps it. nil when the glyph has none.
+    public var folderArtFileName: String?
 
     public init(id: UUID = UUID(), name: String, versionID: UUID = UUID(), sourceFileName: String? = nil,
-                templateFileName: String? = nil) {
+                templateFileName: String? = nil, folderArtFileName: String? = nil) {
         self.id = id
         self.name = name
         self.versionID = versionID
         self.sourceFileName = sourceFileName
         self.templateFileName = templateFileName ?? "\(versionID.uuidString.lowercased()).template.svg"
+        self.folderArtFileName = folderArtFileName
+    }
+
+    /// The file types a folder icon is kept as (004 FR-012).
+    public static let folderArtExtensions = ["png", "pdf", "svg"]
+
+    /// The name the folder icon of this glyph must have for `ext`.
+    public func folderArtFileName(extension ext: String) -> String {
+        "\(id.uuidString.lowercased()).folder-art.\(ext)"
     }
 
     /// The symbol's name inside `Assets.car` and in the registry's `UTTypeSymbolName`.

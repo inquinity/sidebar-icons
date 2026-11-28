@@ -91,6 +91,7 @@ final class AppModel {
     }
 
     func changeIcon(for row: MappingRow) {
+        pendingFolderArt = nil
         styleRequest = StyleRequest(purpose: .change(row))
     }
 
@@ -102,6 +103,7 @@ final class AppModel {
         Task {
             do {
                 try await manager.checkNewFolder(folder)
+                pendingFolderArt = nil
                 styleRequest = StyleRequest(purpose: .add(folder: folder))
             } catch {
                 alert = Alert(title: "Sidebar Icons", message: Self.message(for: error))
@@ -112,8 +114,17 @@ final class AppModel {
     func applyStyle(_ choice: StyleChoice) {
         guard let request = styleRequest else { return }
         styleRequest = nil
-        let folderArt = pendingFolderArt
+        // Only a glyph style takes the pending art along: it comes from the wizard or from a glyph's own
+        // folder icon (005), so another style never applies it.
+        // It is kept only when it is the chosen glyph's own stored icon (ticked, or built in the wizard):
+        // a tick left over from a closed picker must never reach another glyph or folder.
+        var folderArt = pendingFolderArt
         pendingFolderArt = nil
+        if case .customGlyph(let id) = choice, let art = folderArt,
+           let glyph = glyphs.first(where: { $0.id == id }), glyphFolderIconURL(for: glyph) == art {
+        } else {
+            folderArt = nil
+        }
         let folderPath: String = switch request.purpose {
         case .add(let folder): PathStandardizer.standardize(folder.path)
         case .change(let row): row.folderPath
@@ -210,9 +221,10 @@ final class AppModel {
 
     /// The wizard's build (Story 3). `completion` gets the new glyph's id, or nil on failure
     /// (the error is in `lastError`).
-    func createGlyph(name: String, drawing: Data, completion: @escaping @MainActor (UUID?) -> Void) {
+    /// `folderArt` is kept with the new glyph as its folder icon (005).
+    func createGlyph(name: String, drawing: Data, folderArt: URL? = nil, completion: @escaping @MainActor (UUID?) -> Void) {
         let name = name.trimmingCharacters(in: .whitespaces)
-        run({ try await $0.createGlyph(name: name, drawing: drawing) }, alertOnFailure: false) { [weak self] succeeded in
+        run({ try await $0.createGlyph(name: name, drawing: drawing, folderArt: folderArt) }, alertOnFailure: false) { [weak self] succeeded in
             completion(succeeded ? self?.glyphs.first(where: { $0.name == name })?.id : nil)
         }
     }
@@ -223,6 +235,18 @@ final class AppModel {
         run({ try await $0.updateGlyph(id, drawing: drawing) }, alertOnFailure: false) { succeeded in
             completion(succeeded ? id : nil)
         }
+    }
+
+    /// Adds, replaces or (with nil) removes a glyph's folder icon (005); the library window shows
+    /// `lastError` itself.
+    func setGlyphFolderIcon(_ glyph: CustomGlyph, art: URL?, completion: (@MainActor (Bool) -> Void)? = nil) {
+        let id = glyph.id
+        run({ try await $0.setGlyphFolderIcon(id, art: art) }, alertOnFailure: false, finished: completion)
+    }
+
+    /// The stored folder icon of a glyph, or nil when it has none or the file is gone.
+    func glyphFolderIconURL(for glyph: CustomGlyph) -> URL? {
+        manager?.glyphFolderIconURL(for: glyph)
     }
 
     func clearLastError() {

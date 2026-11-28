@@ -55,6 +55,12 @@ public struct AppConfiguration: Codable, Sendable, Equatable {
                 || (glyph.sourceFileName.map { $0 != "\(version).svg" } ?? false) {
                 problems.append("glyph \"\(glyph.name)\" has unexpected file names")
             }
+            // The folder icon's name is derived from the glyph's id and a known type, so it can never
+            // point at another file in Glyphs/.
+            if let art = glyph.folderArtFileName,
+               !CustomGlyph.folderArtExtensions.contains(where: { art == glyph.folderArtFileName(extension: $0) }) {
+                problems.append("glyph \"\(glyph.name)\" has unexpected file names")
+            }
         }
         return problems
     }

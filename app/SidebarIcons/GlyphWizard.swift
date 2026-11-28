@@ -66,12 +66,13 @@ struct GlyphWizard: View {
         if case .success(let shapes)? = drawing { shapes } else { nil }
     }
 
-    /// A new drawing keeps the glyph's name, and folder art belongs to a folder, not a glyph.
+    /// A new drawing keeps the glyph's name and its folder icon (Folder Icon… in the library changes it),
+    /// so only a new glyph asks for art: for a folder (Add Folder) or to keep with the glyph (library).
     private var steps: [Step] {
         Step.allCases.filter { each in
             switch each {
             case .name: updating == nil
-            case .folderArt: updating == nil && folderName != nil
+            case .folderArt: updating == nil
             default: true
             }
         }
@@ -209,7 +210,9 @@ struct GlyphWizard: View {
 
     private var folderArtStep: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Choose full-colour art to use as \(folderName ?? "the folder")'s own icon in Finder windows, or skip this step. The icon is set after the glyph is built; a folder with a custom icon asks before replacing it. Folder Icon… adds hand-tuned small sizes.")
+            Text(folderName.map {
+                "Choose full-colour art to use as \($0)'s own icon in Finder windows, or skip this step. The icon is set after the glyph is built, and kept with the glyph; a folder with a custom icon asks before replacing it. Folder Icon… adds hand-tuned small sizes."
+            } ?? "Choose full-colour art to keep with this glyph as its folder icon, or skip this step. When you give a folder this glyph, you can choose to use the icon for the folder in Finder windows; it is never applied on its own. Folder Icon… in the Glyph Library changes it later.")
                 .font(.callout).foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             HStack {
@@ -358,14 +361,17 @@ struct GlyphWizard: View {
         let completion: @MainActor (UUID?) -> Void = { id in
             building = false
             guard let id else { return }
-            // Picked up by the picker's Apply, once the mapping exists.
-            if let art, updating == nil { model.pendingFolderArt = art }
+            // From Add Folder only: picked up by the picker's Apply, once the mapping exists. It is
+            // the glyph's own stored copy, so the folder never depends on the chosen file (005).
+            if art != nil, updating == nil, folderName != nil {
+                model.pendingFolderArt = model.glyphs.first { $0.id == id }.flatMap(model.glyphFolderIconURL(for:))
+            }
             finished(id)
         }
         if let updating {
             model.updateGlyph(updating, drawing: drawingData, completion: completion)
         } else {
-            model.createGlyph(name: trimmedName, drawing: drawingData, completion: completion)
+            model.createGlyph(name: trimmedName, drawing: drawingData, folderArt: art, completion: completion)
         }
     }
 

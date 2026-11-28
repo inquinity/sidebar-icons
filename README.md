@@ -94,8 +94,13 @@ Using it:
 window) holds the glyphs you make. **New Glyph…** opens a wizard that asks for a name and an
 outline drawing (an SVG of filled shapes), previews it at sidebar size and builds it; **Import
 Glyph…** takes a symbol template you made yourself; **New Drawing…** and **Delete…** manage
-existing glyphs. On a folder's **Custom glyph** tab you choose a glyph from the library, or make
-one there with **New Custom Glyph…**, which can also take the folder's art. Both need Xcode.
+existing glyphs. A glyph can also keep a **folder icon** (full-colour art for the folder itself in
+Finder windows): choose it as an optional step of **New Glyph…**, or add, replace or remove it
+later with **Folder Icon…** on the glyph's row. It is only offered, never applied on its own: on a
+folder's **Custom glyph** tab, a glyph that has one shows "Also use … folder icon", unticked. On
+that tab you choose a glyph from the library, or make one there with **New Custom Glyph…**, which
+can also take the folder's art. Both need Xcode. **Reset All** undoes what the app applied but
+keeps the Glyph Library; **Delete…** removes a glyph, one at a time.
 [icon-specification.md](specs/004-icon-groups/icon-specification.md) says what to draw and has the
 manual process.
 
@@ -130,8 +135,10 @@ Xcode.
 ## Undoing everything
 
 1. In the app, click **Reset All…** and confirm. Every Favorite goes back to its normal icon,
-   folder icons the app set go back to what they were, and the app's mappings, copied images,
-   glyphs and Launch Services registrations are removed.
+   folder icons the app set go back to what they were, and the app's mappings, copied images
+   and Launch Services registrations are removed. Your Glyph Library (the glyphs, their drawings
+   and folder icons) is kept; delete a glyph with **Delete…** in the Glyph Library, one at a time.
+   Deleting the container in step 2 removes the library too.
 2. Quit the app, delete `sidebar-icons.app` (0.2.0 and earlier: `Sidebar Icons.app`), and delete its container,
    `~/Library/Group Containers/<team>.com.altmansoftwaredesign.sidebaricons`.
 3. Optionally delete what macOS kept for it (no user data):
