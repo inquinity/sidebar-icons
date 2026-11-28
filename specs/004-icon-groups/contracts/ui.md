@@ -90,8 +90,8 @@ Opened from **Folder Icon…** in a row's context menu (or by the wizard's folde
 Every text states what the app does or offers now, or what happened and what to do next. It never
 mentions earlier versions or what the app doesn't do (owner, 2026-11-24).
 
-- Read-only configuration: "This configuration uses an earlier format. Reset All undoes the changes
-  it records and clears it; then add your folders again." The main window says "config.json can't be
+- Read-only configuration: "config.json uses schema 1; Sidebar Icons reads schema 2. Reset All clears
+  it." (an older schema is refused like any other unreadable file; 0.4.0 retired the 0.2.0-specific text) The main window says "config.json can't be
   read, so Sidebar Icons is read-only. Reset All undoes every recorded change and deletes the
   mappings and copied images."
 - Unverified macOS build (banner): "Sidebar Icons is verified on macOS <builds>; this Mac runs

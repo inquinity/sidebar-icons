@@ -17,9 +17,6 @@ public struct ConfigStore: Sendable {
 
     public var url: URL { container.configURL }
 
-    static let schemaOneMessage =
-        "This configuration uses an earlier format. Reset All undoes the changes it records and clears it; then add your folders again."
-
     var tempURL: URL { url.deletingLastPathComponent().appending(path: url.lastPathComponent + ".tmp") }
 
     private struct Header: Decodable {
@@ -39,10 +36,7 @@ public struct ConfigStore: Sendable {
         let config: AppConfiguration
         do {
             let header = try decoder.decode(Header.self, from: data)
-            // 0.2.0's schema is not migrated (004 research D1, owner addendum).
-            guard header.schemaVersion != 1 else {
-                throw ManagerError.configUnreadable(Self.schemaOneMessage)
-            }
+            // Older schemas are not migrated: the file is refused and left alone until Reset All.
             guard header.schemaVersion >= AppConfiguration.currentSchemaVersion else {
                 throw ManagerError.configUnreadable("config.json uses schema \(header.schemaVersion); Sidebar Icons reads schema \(AppConfiguration.currentSchemaVersion). Reset All clears it.")
             }

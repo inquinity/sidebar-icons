@@ -60,8 +60,8 @@ scripts/release.sh build --dry-run
 12. A git repository folder: `git status` shows `Icon\r` while set, clean after Off.
 
 **0.2.0 configuration**
-13. Start 0.3.0 with a 0.2.0 configuration: the window says it was made by 0.2.0 and isn't
-    converted; nothing changes; Reset All undoes 0.2.0's recorded changes.
+13. Start 0.3.0 with a 0.2.0 configuration: the window names schema 1 and says it is
+    read-only until Reset All; nothing changes; Reset All undoes 0.2.0's recorded changes.
 
 **Reset and leftovers (SC-005, SC-007)**
 14. Reset All with every style and folder icons set: no overrides, no `IconRegistry*` in

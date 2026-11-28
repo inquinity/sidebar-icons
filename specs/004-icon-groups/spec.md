@@ -165,7 +165,7 @@ every size; Remove restores the plain folder icon and leaves nothing behind in t
   separate from system names, so the right one is shown.
 - Many custom glyphs (20 or more): they are built together; changing one does not disturb the
   others.
-- A 0.2.0 configuration is found: the app shows that it was made by 0.2.0 and isn't migrated, and
+- A 0.2.0 configuration is found: the app names its schema (1), refuses it without migrating, and
   offers Reset All; nothing else changes.
 - The macOS build is not one the feature was verified on: the existing non-blocking warning banner
   is shown.

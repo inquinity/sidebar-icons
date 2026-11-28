@@ -127,7 +127,7 @@ specs/004-icon-groups/
 Packages/SidebarIconCore/Sources/SidebarIconCore/
 ├── Config/
 │   ├── AppConfiguration.swift        # schema 2: styles, glyphs, folder icons
-│   └── ConfigStore.swift             # schema 2; schema 1 reported as "made by 0.2.0"
+│   └── ConfigStore.swift             # schema 2; schema 1 refused as an older schema
 ├── Glyphs/                           # NEW (also used by scripts/make-symbol-template)
 │   ├── SVGShapeReader.swift          # paths + rect/circle/ellipse/polygon → path data; refuses strokes etc.
 │   ├── SymbolTemplateWriter.swift    # Regular/Ultralight/Black-M, 150-unit box (S2, S2b)

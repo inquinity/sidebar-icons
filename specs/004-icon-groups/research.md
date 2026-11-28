@@ -80,6 +80,7 @@ Each decision: what was chosen, why, and what else was considered.
   optional `folderIcon`, and at the top level a `glyphs` list. **No migration**: a schema 1 file
   (0.2.0) loads as read-only with the message "This configuration was made by Sidebar Icons 0.2.0
   and isn't converted. Use Reset All to start fresh"; Reset All works from the shared ledger.
+  (0.4.0 retired that special message: schema 1 is refused like any older schema, with "uses schema 1".)
 - **Rationale**: the owner is the only user and resets before upgrading; a migration is code that
   would run once.
 - **Alternatives**: in-memory migration with a backup (planned first, dropped by the owner).
