@@ -12,6 +12,9 @@ verified so far.
 
 ### Added
 
+- A new app icon: a folder holding a mini sidebar whose highlighted row has a custom star
+  icon. It replaces the placeholder. This release was re-issued under the same version to carry it,
+  so a 0.4.0 download from before 2026-11-28 shows the old icon.
 - The image picker accepts `.icns` files.
 - The glyph wizard warns when a drawing's strokes are heavier than most system glyphs, and its
   preview shows the drawing and the system folder at the sidebar's real pixel size, enlarged.
