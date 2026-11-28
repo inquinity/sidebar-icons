@@ -115,7 +115,10 @@ sidebar and the system for leftovers.
 - Two mappings use the same image: allowed; each mapping keeps its own copy.
 - A macOS update stops the sidebar mechanism from working: the utility detects this on launch,
   shows a clear "not supported on this macOS build" state, and still allows Reset All.
-- Another Finder extension watches the same folder: show the conflict if it can be detected.
+- Another tool or Finder extension affects the same folder: Finder Sync extensions only badge items and
+  do not touch sidebar overrides. The conflicts that can happen are reported: a Favorite that already
+  has an override set by something else is left unchanged and flagged, a type code claimed by another
+  app's bundle skips that mapping and names the owners, and a folder icon changed elsewhere is kept.
 
 ## Requirements *(mandatory)*
 

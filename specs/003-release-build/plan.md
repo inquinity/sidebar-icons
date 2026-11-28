@@ -78,6 +78,15 @@ listener saw 0 requests while SVG files (image href, stylesheet, CSS `url()`, ex
 `foreignObject`) and a PDF (URI actions) loaded through `NSImage` and `CGImageSource`. The app has no
 sandbox, so Principle I rests on the renderer's behaviour; re-run the check on each new macOS build.
 
+Finding for F020 (macOS 27, this Mac, a throwaway folder inside Dropbox): a synced folder dragged into
+Favorites takes a sidebar glyph, and the Dropbox, OneDrive, Google Drive and iCloud entries in Locations
+are untouched. Folder art wrote the hidden `Icon\r` and the custom-icon flag; Dropbox kept both for over
+a minute, and Remove deleted the file, cleared the flag and restored the stock icon. Setting the folder
+icon made the sidebar glyph fall back to the stock folder until Refresh Finder. Not checked: the file
+on Dropbox's servers or on another device. Decision (F020): dropped. Finder Sync extensions only badge
+items, Locations icons come from File Provider domains, and the conflicts that can happen are already
+reported.
+
 ## Rollback
 
 Nothing outside the repository changes except the notarization upload and the test install. On any

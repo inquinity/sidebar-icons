@@ -51,7 +51,8 @@ data format is one the app will keep reading. The gate comes from
       Apple Event path leaves no Automation record.
 - [x] F019 Checked on macOS 27: the open panels add nothing to Recent Items and set no
       `lastuseddate` attribute, and SVG and PDF files with remote references trigger no fetch.
-- [ ] F020 Show a conflict when another Finder extension watches the same folder, if detectable.
+- [x] F020 Decided: dropped. The sidebar override has no Finder extension conflict, and the
+      conflicts that can happen are already reported (see specs/003-release-build/plan.md).
 
 **Release checklist for 1.0.0**
 
