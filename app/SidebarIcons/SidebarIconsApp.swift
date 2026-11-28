@@ -99,9 +99,9 @@ struct MainView: View {
             Button("Cancel", role: .cancel) {}
         } message: {
             if model.folderIconsRecorded || model.rows.contains(where: \.hasFolderIcon) {
-                Text("Remove all custom sidebar icons and delete this app's mappings and copied images? Folder icons set by this app are put back as they were; the rest of your folders stays as it is.")
+                Text("Remove all custom sidebar icons and delete this app's mappings and copied images? Folder icons set by this app are put back as they were; the rest of your folders stays as it is. Your Glyph Library is kept.")
             } else {
-                Text("Remove all custom sidebar icons and delete this app's mappings and copied images? Your folders stay as they are.")
+                Text("Remove all custom sidebar icons and delete this app's mappings and copied images? Your folders stay as they are. Your Glyph Library is kept.")
             }
         }
         .sheet(item: $model.styleRequest) { request in

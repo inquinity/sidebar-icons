@@ -73,6 +73,7 @@ struct GlyphLibraryView: View {
                     HStack(spacing: 10) {
                         GlyphImage(template: model.templateURL(for: glyph)).frame(width: 20, height: 20)
                         Text(glyph.name)
+                        folderIconLabel(for: glyph)
                         Spacer()
                         let count = model.folderCount(using: glyph)
                         Text(count == 1 ? "1 folder" : "\(count) folders").font(.caption).foregroundStyle(.secondary)
@@ -81,6 +82,11 @@ struct GlyphLibraryView: View {
                     .contextMenu {
                         Group {
                             Button("New Drawing…") { openWizard(updating: glyph) }
+                            Button(glyph.folderArtFileName == nil ? "Add Folder Icon…" : "Replace Folder Icon…") {
+                                chooseFolderIcon(for: glyph)
+                            }
+                            Button("Remove Folder Icon", role: .destructive) { removeFolderIcon(of: glyph) }
+                                .disabled(glyph.folderArtFileName == nil)
                             Button("Delete…", role: .destructive) { pendingDelete = glyph }
                         }
                         .disabled(!model.canChange)
@@ -99,6 +105,15 @@ struct GlyphLibraryView: View {
                 if model.busy { ProgressView().controlSize(.small) }
                 Button("New Drawing…") { if let selected { openWizard(updating: selected) } }
                     .disabled(selected == nil)
+                Menu("Folder Icon…") {
+                    Button(selected?.folderArtFileName == nil ? "Choose Art…" : "Replace Art…") {
+                        if let selected { chooseFolderIcon(for: selected) }
+                    }
+                    Button("Remove Folder Icon") { if let selected { removeFolderIcon(of: selected) } }
+                        .disabled(selected?.folderArtFileName == nil)
+                }
+                .fixedSize()
+                .disabled(selected == nil)
                 Button("Delete…", role: .destructive) { pendingDelete = selected }
                     .disabled(selected == nil)
             }
@@ -147,6 +162,35 @@ struct GlyphLibraryView: View {
                  : "\(count == 1 ? "1 folder uses" : "\(count) folders use") \(glyph.name). Deleting it gives \(count == 1 ? "that folder" : "them") the standard folder glyph.")
         }
         .xcodeNeededAlert($xcodeProblem)
+    }
+
+    /// A small note on a row: the glyph carries a folder icon (005), or its stored file is gone.
+    @ViewBuilder private func folderIconLabel(for glyph: CustomGlyph) -> some View {
+        if glyph.folderArtFileName != nil {
+            if model.glyphFolderIconURL(for: glyph) != nil {
+                Label("Folder icon", systemImage: "folder.fill").font(.caption).foregroundStyle(.secondary)
+            } else {
+                Label("Folder icon missing", systemImage: "exclamationmark.triangle.fill")
+                    .font(.caption).foregroundStyle(.orange)
+            }
+        }
+    }
+
+    private func chooseFolderIcon(for glyph: CustomGlyph) {
+        guard let art = FolderArtOptInView.chooseMaster() else { return }
+        model.clearLastError()
+        deleteError = nil
+        model.setGlyphFolderIcon(glyph, art: art) { succeeded in
+            if !succeeded { deleteError = model.lastError ?? "The folder icon wasn't saved; another action was running. Try again." }
+        }
+    }
+
+    private func removeFolderIcon(of glyph: CustomGlyph) {
+        model.clearLastError()
+        deleteError = nil
+        model.setGlyphFolderIcon(glyph, art: nil) { succeeded in
+            if !succeeded { deleteError = model.lastError ?? "The folder icon wasn't removed; another action was running. Try again." }
+        }
     }
 
     private func openWizard(updating: CustomGlyph?) {

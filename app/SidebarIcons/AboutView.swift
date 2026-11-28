@@ -19,7 +19,7 @@ struct AboutView: View {
                 .frame(width: 96, height: 96)
             Text("Sidebar Icons").font(.title2.bold())
             Text(version).foregroundStyle(.secondary)
-            Text("Sidebar Icons relies on undocumented macOS behavior to show custom icons in Finder's sidebar. Every such use is listed in PRIVATE_API.md in the project's source repository. Reset All removes every change the app made.")
+            Text("Sidebar Icons relies on undocumented macOS behavior to show custom icons in Finder's sidebar. Every such use is listed in PRIVATE_API.md in the project's source repository. Reset All removes every change the app made to your Favorites and folders; your Glyph Library is kept.")
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
             Text("Engine \(SidebarIconCoreInfo.version) · \(SystemInfo.macOSDescription)")

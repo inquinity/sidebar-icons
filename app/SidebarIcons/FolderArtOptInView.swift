@@ -48,7 +48,7 @@ struct FolderArtOptInView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             Text("Use full-colour art as this folder's Finder icon").font(.headline)
-            Text("Sidebar Icons will add a hidden file named Icon to the folder and mark the folder as having a custom icon. The folder's modification date changes. Git shows the file as untracked; sync services copy it. Turning this off, Remove and Reset All put the folder's icon back.")
+            Text(Self.explanation)
                 .font(.callout)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -215,6 +215,9 @@ struct FolderArtOptInView: View {
             overridesProblem = error.localizedDescription
         }
     }
+
+    /// What setting a folder's own icon does (004 FR-011), shown wherever it is offered.
+    static let explanation = "Sidebar Icons will add a hidden file named Icon to the folder and mark the folder as having a custom icon. The folder's modification date changes. Git shows the file as untracked; sync services copy it. Turning this off, Remove and Reset All put the folder's icon back."
 
     static func chooseMaster() -> URL? {
         let panel = NSOpenPanel()

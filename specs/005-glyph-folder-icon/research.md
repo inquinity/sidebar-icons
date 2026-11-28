@@ -82,6 +82,8 @@ copied images), instead of `store.remove()` and `config = AppConfiguration()`. I
 `Icons/` (applied art), `Build/` and `FolderIconBackups/`. The confirmation text says the library
 is kept.
 
+With no glyphs there is nothing to keep, so `config.json` is removed as in 0.4.0.
+
 **Rationale**: the owner's rule: the library and the applied folders are separate, and library
 items are deleted one at a time with Delete…. The combined car stays valid because it depends only
 on the glyph set, which is unchanged, so the next Add Folder can use it.

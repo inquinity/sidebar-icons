@@ -1,6 +1,6 @@
 # Finder icon groups
 
-These are the inputs for the **Xcode available** workflow in [icon-specification.md](icon-specification.md). Import each `glyph.svg` into the sidebar icon wizard, enter its glyph name, and optionally import its `icon.png` as folder art.
+These are the inputs for the **Xcode available** workflow in [icon-specification.md](icon-specification.md). In the Glyph Library, choose **New Glyph…** (not Import Glyph…, which takes symbol templates), enter the glyph name, choose `glyph.svg` as the drawing, and choose its `icon.png` at the folder-art step. The glyph then keeps the icon; give a folder the glyph and tick "Also use … folder icon" to use it. To add the icon to an existing glyph, use **Folder Icon…** on its row.
 
 | Folder | Glyph name | Filled-path sidebar SVG | 1024 px folder master |
 | --- | --- | --- | --- |
