@@ -5,6 +5,11 @@ before 1.0.0, any release may change how the app stores its data.
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-11-28
+
+A pre-release for everyday use before 1.0.0. Verified on macOS 27.2.1 (26B131), the only build
+verified so far.
+
 ### Added
 
 - The image picker accepts `.icns` files.
@@ -13,6 +18,8 @@ before 1.0.0, any release may change how the app stores its data.
 
 ### Changed
 
+- A configuration from 0.2.0 (schema 1) is refused like any other older schema: the app names the
+  schema, changes nothing, and offers Reset All. It no longer has its own message.
 - The drawing guidance in `icon-specification.md` gives line weights that match the system's
   (about 5–8 % of the drawing's own height); it previously set a minimum of 8 %, which led to
   drawings that were too heavy.

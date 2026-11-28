@@ -56,11 +56,10 @@ data format is one the app will keep reading. The gate comes from
 
 **Release checklist for 1.0.0**
 
-- [ ] The 0.2.0-format check no longer matters (the app has not left this machine), so retire the
-      "earlier format" refusal path only if you decide to.
-- [ ] Verify on every macOS build you intend to support; add each to `verifiedBuilds`.
+- [x] The 0.2.0-format message is retired (0.4.0): schema 1 is refused like any older schema.
+- [x] Verify on every macOS build you intend to support: 26B131 is the one build supported, and it is in `verifiedBuilds`.
 - [ ] A full Reset All leftover audit on a Developer ID build (T046 was skipped in 0.3.0).
-- [ ] README, PRIVATE_API.md and CHANGELOG reviewed against the shipped behavior.
+- [x] README, PRIVATE_API.md and CHANGELOG reviewed against the shipped behavior (0.4.0, with an independent review).
 
 ## Candidates after 1.0.0
 
