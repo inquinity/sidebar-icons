@@ -98,3 +98,17 @@ None. Each deviation from the simplest path is in [research.md](research.md).
 
 When the configuration is unreadable, should Reset All remove it (default, as today) or leave it
 (keeps any glyphs in it recoverable, keeps the banner)? See research D8.
+
+## Rollback note (T029)
+
+- **Remove the feature**: install 0.4.0 again (`brew reinstall --cask inquinity/tap/sidebar-icons`
+  at that version, or the 0.4.0 zip). No data migration is needed in either direction: schema 2 is
+  unchanged.
+- **A 0.5.0 configuration opened by 0.4.0** loads (0.4.0 ignores the new key). Its next save drops
+  `folderArtFileName` and leaves one unreferenced `Glyphs/<id>.folder-art.*` per glyph, which is
+  harmless; delete the file or the container to remove it.
+- **Folders that already show a glyph's icon** keep it: setting a folder icon copies the art into
+  `Icons/` and records it in the ledger as in 004, so 0.4.0's Reset All and Remove still put them
+  back. Reset All in 0.4.0 deletes the library again (its old behaviour).
+- **Disable only the new Reset All behaviour**: restore `store.remove()`, `config = AppConfiguration()`
+  and the `Glyphs/` folder in the removal list in `performResetAll`.

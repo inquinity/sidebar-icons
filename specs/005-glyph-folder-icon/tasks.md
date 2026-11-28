@@ -28,24 +28,24 @@ Core: `Packages/SidebarIconCore/Sources/SidebarIconCore/`. Tests:
 
 ## Phase 1: Setup
 
-- [ ] T001 In the worktree, run `swift test --package-path Packages/SidebarIconCore` and record the
+- [x] T001 In the worktree, run `swift test --package-path Packages/SidebarIconCore` and record the
   baseline: every existing test passes before any change.
 
 ## Phase 2: Foundational (blocks every story)
 
-- [ ] T002 Write failing tests in `Tests/SidebarIconCoreTests/GlyphFolderIconTests.swift`: (a) a
+- [x] T002 Write failing tests in `Tests/SidebarIconCoreTests/GlyphFolderIconTests.swift`: (a) a
   schema 2 `config.json` whose glyphs have no `folderArtFileName` still loads, `schemaVersion`
   stays 2, and every glyph's icon is nil (FR-009); (b) `AppConfiguration.problems` rejects a
   `folderArtFileName` that is not exactly `<id lowercase>.folder-art.<ext>` with `<ext>` in `png`,
   `pdf`, `svg`; (c) `ConfigStore.save` keeps the art file while the glyph names it and deletes it
   when the glyph is removed or the name becomes nil.
-- [ ] T003 Add `public var folderArtFileName: String?` to `CustomGlyph` in
+- [x] T003 Add `public var folderArtFileName: String?` to `CustomGlyph` in
   `Model/CustomGlyph.swift` (nil when the glyph has no folder icon; synthesized `Codable`, no
   schema change), with an `init` parameter defaulting to nil.
-- [ ] T004 In `Config/AppConfiguration.swift` `problems`, require `folderArtFileName` to equal
+- [x] T004 In `Config/AppConfiguration.swift` `problems`, require `folderArtFileName` to equal
   `<glyph.id.uuidString.lowercased()>.folder-art.<ext>` with `<ext>` in `png`, `pdf`, `svg`, like
   the existing `templateFileName` rule, so a stored name can't point at another file in `Glyphs/`.
-- [ ] T005 In `Config/ConfigStore.swift` `save`, include each glyph's `folderArtFileName` in
+- [x] T005 In `Config/ConfigStore.swift` `save`, include each glyph's `folderArtFileName` in
   `keptGlyphFiles` and in the per-glyph file lists, so a replaced, removed or deleted icon's file
   is deleted through `deleteGlyphFiles` (plain names only). T002 passes.
 
@@ -62,7 +62,7 @@ row.
 
 ### Tests for User Story 1
 
-- [ ] T006 [P] [US1] In `GlyphFolderIconTests.swift`, with `ManagerFixture` and `FakeActool`: (a)
+- [x] T006 [P] [US1] In `GlyphFolderIconTests.swift`, with `ManagerFixture` and `FakeActool`: (a)
   `createGlyph(name:svg:folderArt:)` stores `Glyphs/<id>.folder-art.png` and sets the name in the
   saved config; (b) art that fails `FolderArtBuilder.checkMaster` (for example a PNG under
   1024 px) throws `ManagerError.folderArtRefused` and creates no glyph and no file; (c)
@@ -73,26 +73,26 @@ row.
 
 ### Implementation for User Story 1
 
-- [ ] T007 [US1] In `Manager/MappingManager.swift`, add `setGlyphFolderIcon(_ id: UUID, art: URL?)`
+- [x] T007 [US1] In `Manager/MappingManager.swift`, add `setGlyphFolderIcon(_ id: UUID, art: URL?)`
   (exclusive, `requireWritable`): check with `FolderArtBuilder.checkMaster`, take the type from
   `AssetImporter.detectFormat(of:)`, write `Glyphs/<id lowercase>.folder-art.<ext>` (refusing a
   linked `Glyphs/` folder as `storeGlyph` does), save the config with the new name, and let
   `ConfigStore.save` remove the old file. Add `glyphFolderIconURL(for:) -> URL?` (nil when none or
   the file is missing).
-- [ ] T008 [US1] In `Manager/MappingManager.swift`, give `createGlyph(name:svg:)`,
+- [x] T008 [US1] In `Manager/MappingManager.swift`, give `createGlyph(name:svg:)`,
   `createGlyph(name:drawing:)` and `importGlyph(name:template:)` an optional `folderArt: URL? = nil`
   that is checked before anything is written and saved in the same config write as the glyph
   (`storeGlyph`); make `performUpdateGlyph` carry `folderArtFileName` over to the new version.
   T006 passes.
-- [ ] T009 [US1] In `app/SidebarIcons/AppModel.swift`, add `setGlyphFolderIcon(_:art:)` (a `run`
+- [x] T009 [US1] In `app/SidebarIcons/AppModel.swift`, add `setGlyphFolderIcon(_:art:)` (a `run`
   wrapper with `alertOnFailure: false`, like the other glyph actions) and
   `glyphFolderIconURL(for:)`.
-- [ ] T010 [P] [US1] In `app/SidebarIcons/GlyphLibraryView.swift`, show a "Folder icon" label with a
+- [x] T010 [P] [US1] In `app/SidebarIcons/GlyphLibraryView.swift`, show a "Folder icon" label with a
   small folder badge on a row whose glyph has an icon ("Folder icon missing" when the file is
   gone), and add **Folder Icon…** to the button bar and the row's context menu: it chooses art with
   `FolderArtOptInView.chooseMaster()` and offers Remove when one is set; refusals show in the
   window's own error area.
-- [ ] T011 [US1] In `app/SidebarIcons/GlyphWizard.swift`, show the optional folder-art step when
+- [x] T011 [US1] In `app/SidebarIcons/GlyphWizard.swift`, show the optional folder-art step when
   the wizard is opened from the Glyph Library for a new glyph (today it needs a `folderName`), and
   pass the chosen art to `createGlyph`; a refused art leaves the glyph uncreated and says why.
 
@@ -108,7 +108,7 @@ row.
 
 ### Tests for User Story 2
 
-- [ ] T012 [P] [US2] In `GlyphFolderIconTests.swift`: (a) `setFolderIcon(FolderArt(master: <glyph's
+- [x] T012 [P] [US2] In `GlyphFolderIconTests.swift`: (a) `setFolderIcon(FolderArt(master: <glyph's
   stored file>), for:)` on a mapped folder copies the art into `Icons/` and sets the folder icon
   as in 004; (b) deleting the glyph afterwards leaves that folder's icon and `Icons/` copy intact;
   (c) a mapping to a glyph with an icon and no folder-icon setting leaves the folder untouched
@@ -116,12 +116,12 @@ row.
 
 ### Implementation for User Story 2
 
-- [ ] T013 [US2] In `app/SidebarIcons/CustomGlyphTab.swift`, when the selected glyph has a folder
+- [x] T013 [US2] In `app/SidebarIcons/CustomGlyphTab.swift`, when the selected glyph has a folder
   icon, show the tick "Also use <glyph>'s folder icon", off by default, with the 004 explanation
   text from `FolderArtOptInView`; when ticked, set `model.pendingFolderArt` to the stored file
   (`glyphFolderIconURL`), and clear it when unticked or when another style is chosen. Nothing is
   offered for a glyph without an icon.
-- [ ] T014 [US2] In `app/SidebarIcons/AppModel.swift`, confirm `applyStyle` and `cancelStyle`
+- [x] T014 [US2] In `app/SidebarIcons/AppModel.swift`, confirm `applyStyle` and `cancelStyle`
   already carry `pendingFolderArt` through `startFolderIcon` (explanation, replace question,
   restore) for a glyph choice in both Add Folder and Change Icon…; fix only what a test shows
   lacking. T012 passes.
@@ -136,10 +136,10 @@ row.
 
 **Independent Test**: quickstart step 1's counterpart from Add Folder.
 
-- [ ] T015 [US3] In `app/SidebarIcons/GlyphWizard.swift`, in the path where `folderName != nil`
+- [x] T015 [US3] In `app/SidebarIcons/GlyphWizard.swift`, in the path where `folderName != nil`
   and `updating == nil`, pass the chosen art to `createGlyph(... folderArt:)` as well as setting
   `model.pendingFolderArt`; with the step skipped, pass nil (spec US3 scenarios 1 and 2).
-- [ ] T016 [P] [US3] In `GlyphFolderIconTests.swift`, add a test that a glyph created with art and
+- [x] T016 [P] [US3] In `GlyphFolderIconTests.swift`, add a test that a glyph created with art and
   then used by a mapping keeps its icon when the mapping is removed (the glyph's icon is the
   glyph's, not the mapping's).
 
@@ -154,14 +154,14 @@ row.
 
 ### Tests for User Story 4
 
-- [ ] T017 [P] [US4] In `Tests/SidebarIconCoreTests/ImportGlyphTests.swift`, replace
+- [x] T017 [P] [US4] In `Tests/SidebarIconCoreTests/ImportGlyphTests.swift`, replace
   `resetAllRemovesGlyphsAndBuild` with `resetAllKeepsTheLibraryAndRemovesTheBuild`: after Reset All
   the glyph is still in `manager.glyphs()`, its `Glyphs/` files (template, source, `Assets.car`)
   still exist, `Build/` and the registry bundles are gone, and the mapping is gone. Also check in
   `GlyphFolderIconTests.swift` that a glyph's folder icon file survives Reset All, that the glyph
   can be mapped to a folder again afterwards, and that the folder's own icon was still put back
   (004 FR-014).
-- [ ] T018 [P] [US4] Check that the other Reset tests (`MappingManagerResetTests`, `ResetTests`,
+- [x] T018 [P] [US4] Check that the other Reset tests (`MappingManagerResetTests`, `ResetTests`,
   `FolderIconProviderTests`, `ReviewFixTests`) still hold, and add a test for an unreadable
   configuration (schema 3): Reset All undoes the ledger, removes the unreadable `config.json` as
   today and leaves `Glyphs/` untouched (research D8 default; change if the owner decides
@@ -169,21 +169,21 @@ row.
 
 ### Implementation for User Story 4
 
-- [ ] T019 [US4] In `Manager/MappingManager.swift` `performResetAll`, replace `store.remove()` and
+- [x] T019 [US4] In `Manager/MappingManager.swift` `performResetAll`, replace `store.remove()` and
   `config = AppConfiguration()` with saving a configuration that keeps `glyphs` and has empty
   `mappings` and `assets` (when the configuration is readable), keep removing `Icons/`, `Build/`
   and `FolderIconBackups/`, and no longer remove `Glyphs/`. The registry bundles are removed as
   before; the next apply rebuilds from `Glyphs/Assets.car`. Update the success message to say the
   library was kept. For an unreadable configuration use the research D8 default. T017 and T018
   pass.
-- [ ] T020 [P] [US4] In `app/SidebarIcons/SidebarIconsApp.swift`, add to both variants of the Reset
+- [x] T020 [P] [US4] In `app/SidebarIcons/SidebarIconsApp.swift`, add to both variants of the Reset
   All confirmation that the Glyph Library is kept; in `app/SidebarIcons/AboutView.swift` keep
   "Reset All removes every change the app made" accurate (for example "...every change it made to
   your Favorites and folders; the Glyph Library is kept").
-- [ ] T021 [P] [US4] Amend `specs/004-icon-groups/spec.md` FR-017 and SC-005 with a note
+- [x] T021 [P] [US4] Amend `specs/004-icon-groups/spec.md` FR-017 and SC-005 with a note
   "amended by 005 FR-011: Reset All keeps the Glyph Library", and the `Glyphs/` rows of the 004
   `data-model.md` table so "Removed by" reads "glyph delete" only.
-- [ ] T022 [US4] Verify no other code path deletes the library on reset or error:
+- [x] T022 [US4] Verify no other code path deletes the library on reset or error:
   `grep -rn "glyphsDirectory" Packages app` and read each hit.
 
 **Checkpoint**: all four stories work; the library is separate from the applied state.
@@ -192,17 +192,17 @@ row.
 
 ## Phase 7: Polish and cross-cutting
 
-- [ ] T023 [P] Add a row to the "Files the utility writes" table in
+- [x] T023 [P] Add a row to the "Files the utility writes" table in
   `specs/004-icon-groups/data-model.md`: `Glyphs/<glyph id>.folder-art.<ext>`, "a glyph's folder
   icon art, copied as it is", removed by "glyph delete, replacing or removing the icon" (not Reset
   All, FR-010 and FR-011; the README links to this list).
-- [ ] T024 [P] Update `README.md` where it describes the Glyph Library (around "Import Glyph…") to
+- [x] T024 [P] Update `README.md` where it describes the Glyph Library (around "Import Glyph…") to
   mention Folder Icon…, and `folder-icon/README.md` so its instructions say New Glyph… with the
   drawing and the icon in one pass instead of "import each glyph.svg".
-- [ ] T025 [P] Add the 0.5.0 entry to `CHANGELOG.md` under Unreleased: glyphs can carry a folder
+- [x] T025 [P] Add the 0.5.0 entry to `CHANGELOG.md` under Unreleased: glyphs can carry a folder
   icon, offered unticked in Add Folder; **Reset All now keeps the Glyph Library** (it deleted it in
   0.3.0 and 0.4.0); no change to the stored data of 0.4.0.
-- [ ] T026 Run the whole package test suite and a Debug build of the app (`xcodebuild -project
+- [x] T026 Run the whole package test suite and a Debug build of the app (`xcodebuild -project
   app/sidebar-icons.xcodeproj -scheme sidebar-icons -configuration Debug build`); both must pass.
 - [ ] T027 (live) Run quickstart.md's manual checks 1–9 on the Mac, announcing the use of live
   control with `say` first, and record the result and macOS build in `quickstart.md`.
