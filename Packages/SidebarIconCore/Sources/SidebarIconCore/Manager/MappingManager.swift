@@ -79,7 +79,7 @@ public actor MappingManager {
 
     private var config = AppConfiguration()
     /// Set when `config.json` can't be read (D3). No method writes the config then, except
-    /// `resetAll`, which deletes it.
+    /// `resetAll`, which deletes it (a readable one is kept with its glyphs, 005).
     public private(set) var readOnlyReason: String?
     /// False when the last read of the Favorites list failed (B1, D8).
     public private(set) var favoritesReadable = true
@@ -329,14 +329,17 @@ public actor MappingManager {
     /// Imports a symbol template under `name` (the manual process, research D4b). A new name adds
     /// a glyph; an existing name gets a new version, so Finder shows the new drawing at once.
     /// The combined car is rebuilt first; if that fails nothing is saved.
-    public func importGlyph(name: String, template: URL) async throws -> ActionResult {
-        try await exclusive { try await self.performImportGlyph(name: name, template: template) }
+    /// `folderArt` is the glyph's optional folder icon (005); an existing glyph keeps its icon when
+    /// none is given.
+    public func importGlyph(name: String, template: URL, folderArt: URL? = nil) async throws -> ActionResult {
+        try await exclusive { try await self.performImportGlyph(name: name, template: template, folderArt: folderArt) }
     }
 
-    private func performImportGlyph(name rawName: String, template: URL) async throws -> ActionResult {
+    private func performImportGlyph(name rawName: String, template: URL, folderArt: URL?) async throws -> ActionResult {
         try requireWritable()
         let name = rawName.trimmingCharacters(in: .whitespaces)
         guard CustomGlyph.isValidName(name) else { throw ManagerError.invalidGlyphName(name) }
+        let art = try folderArt.map(checkArt)
         // A bounded read: a huge, growing or special file is never loaded whole.
         let data: Data
         do {
@@ -354,31 +357,37 @@ public actor MappingManager {
         }
 
         let existing = config.glyphs.first(where: { $0.name == name })
-        let glyph = CustomGlyph(id: existing?.id ?? UUID(), name: name)
-        return try await storeGlyph(glyph, template: data, source: nil, message: "Imported the glyph \(name).")
+        var glyph = CustomGlyph(id: existing?.id ?? UUID(), name: name, folderArtFileName: existing?.folderArtFileName)
+        if let art { glyph.folderArtFileName = glyph.folderArtFileName(extension: art.ext) }
+        return try await storeGlyph(glyph, template: data, source: nil, art: art, message: "Imported the glyph \(name).")
     }
 
     /// The wizard's path (004 US3): reads the owner's plain SVG, writes the symbol template as
     /// `make-symbol-template` would, and builds the glyph. The SVG is kept as
     /// `Glyphs/<versionID>.svg`. A name already in use is refused; `updateGlyph` changes a glyph.
-    public func createGlyph(name: String, svg: URL) async throws -> ActionResult {
-        try await exclusive { try await self.performCreateGlyph(name: name, drawing: { try Self.drawingData(svg) }) }
+    public func createGlyph(name: String, svg: URL, folderArt: URL? = nil) async throws -> ActionResult {
+        try await exclusive {
+            try await self.performCreateGlyph(name: name, folderArt: folderArt, drawing: { try Self.drawingData(svg) })
+        }
     }
 
     /// The same with the drawing's bytes, so the wizard builds exactly what it previewed.
-    public func createGlyph(name: String, drawing: Data) async throws -> ActionResult {
-        try await exclusive { try await self.performCreateGlyph(name: name, drawing: { drawing }) }
+    public func createGlyph(name: String, drawing: Data, folderArt: URL? = nil) async throws -> ActionResult {
+        try await exclusive { try await self.performCreateGlyph(name: name, folderArt: folderArt, drawing: { drawing }) }
     }
 
-    private func performCreateGlyph(name rawName: String, drawing: () throws -> Data) async throws -> ActionResult {
+    private func performCreateGlyph(name rawName: String, folderArt: URL?, drawing: () throws -> Data) async throws -> ActionResult {
         try requireWritable()
         let name = rawName.trimmingCharacters(in: .whitespaces)
         guard CustomGlyph.isValidName(name) else { throw ManagerError.invalidGlyphName(name) }
         guard !config.glyphs.contains(where: { $0.name == name }) else { throw ManagerError.glyphNameTaken(name) }
+        // The art is checked before the drawing is built, so a refusal creates nothing (005 FR-006).
+        let art = try folderArt.map(checkArt)
         let (source, template) = try readDrawing(try drawing())
         let version = UUID()
-        let glyph = CustomGlyph(name: name, versionID: version, sourceFileName: "\(version.uuidString.lowercased()).svg")
-        return try await storeGlyph(glyph, template: template, source: source, message: "Created the glyph \(name).")
+        var glyph = CustomGlyph(name: name, versionID: version, sourceFileName: "\(version.uuidString.lowercased()).svg")
+        if let art { glyph.folderArtFileName = glyph.folderArtFileName(extension: art.ext) }
+        return try await storeGlyph(glyph, template: template, source: source, art: art, message: "Created the glyph \(name).")
     }
 
     /// A new drawing for an existing glyph: a new version, so every folder using the glyph shows
@@ -396,8 +405,10 @@ public actor MappingManager {
         guard let current = config.glyph(id) else { throw ManagerError.unknownGlyph }
         let (source, template) = try readDrawing(try drawing())
         let version = UUID()
+        // The folder icon is named by the glyph's id, so a new drawing keeps it (005 FR-004).
         let glyph = CustomGlyph(id: id, name: current.name, versionID: version,
-                                sourceFileName: "\(version.uuidString.lowercased()).svg")
+                                sourceFileName: "\(version.uuidString.lowercased()).svg",
+                                folderArtFileName: current.folderArtFileName)
         return try await storeGlyph(glyph, template: template, source: source, message: "Updated the glyph \(current.name).")
     }
 
@@ -432,7 +443,8 @@ public actor MappingManager {
     /// the staged car are the only things written before the save; the combined car in Glyphs/
     /// changes only after the save succeeds (review M2). The previous version's files are removed
     /// by the save.
-    private func storeGlyph(_ glyph: CustomGlyph, template: Data, source: Data?, message: String) async throws -> ActionResult {
+    private func storeGlyph(_ glyph: CustomGlyph, template: Data, source: Data?, art: ArtSource? = nil,
+                            message: String) async throws -> ActionResult {
         var next = config
         if let index = next.glyphs.firstIndex(where: { $0.id == glyph.id }) {
             next.glyphs[index] = glyph
@@ -444,11 +456,18 @@ public actor MappingManager {
             (glyph.templateFileName, template),
             glyph.sourceFileName.flatMap { name in source.map { (name, $0) } },
         ].compactMap { $0 }.map { (container.glyphsDirectory.appending(path: $0.0), $0.1) }
-        let removeWritten = { for (url, _) in written { try? FileManager.default.removeItem(at: url) } }
+        // The folder icon is copied under a temporary name and moved into place only after the save,
+        // so a failed save never replaces an earlier icon of the same name.
+        let artStaging = art.flatMap { source in glyph.folderArtFileName.map { glyphArtStaging(source, finalName: $0) } }
+        let removeWritten = {
+            for (url, _) in written { try? FileManager.default.removeItem(at: url) }
+            if let artStaging { try? FileManager.default.removeItem(at: artStaging.staged) }
+        }
         let staged: StagedCar
         do {
             try FileManager.default.createDirectory(at: container.glyphsDirectory, withIntermediateDirectories: true)
             for (url, data) in written { try data.write(to: url) }
+            if let artStaging { try FileManager.default.copyItem(at: artStaging.source.url, to: artStaging.staged) }
             staged = try stageCar(for: next.glyphs)
         } catch {
             removeWritten()
@@ -462,6 +481,7 @@ public actor MappingManager {
             throw Self.managerError(error)
         }
         var installNote: String?
+        if let artStaging, let note = installArt(artStaging) { installNote = note }
         do {
             try installCar(staged)
         } catch {
@@ -471,6 +491,107 @@ public actor MappingManager {
         result.messages.insert(message, at: 0)
         if let installNote { result.messages.insert(installNote, at: 1) }
         return result
+    }
+
+    // MARK: - Glyph folder icons (005)
+
+    /// A folder icon that passed `FolderArtBuilder.checkMaster`, with the file type it is kept as.
+    struct ArtSource {
+        let url: URL
+        let ext: String
+    }
+
+    struct ArtStaging {
+        let source: ArtSource
+        let staged: URL
+        let final: URL
+    }
+
+    /// Checks art before anything is written: a refusal throws and changes nothing (FR-006).
+    private func checkArt(_ url: URL) throws -> ArtSource {
+        do {
+            try FolderArtBuilder.checkMaster(url)
+            let format = try AssetImporter.detectFormat(of: url)
+            guard CustomGlyph.folderArtExtensions.contains(format.rawValue) else {
+                throw FolderArtError.unsupportedMaster(url.lastPathComponent)
+            }
+            return ArtSource(url: url, ext: format.rawValue)
+        } catch let error as FolderArtError {
+            throw ManagerError.folderArtRefused(error)
+        } catch {
+            throw ManagerError.folderArtRefused(.unsupportedMaster(url.lastPathComponent))
+        }
+    }
+
+    private func glyphArtStaging(_ source: ArtSource, finalName: String) -> ArtStaging {
+        ArtStaging(source: source, staged: container.glyphsDirectory.appending(path: "\(finalName).new"),
+                   final: container.glyphsDirectory.appending(path: finalName))
+    }
+
+    /// Moves the staged copy into place after the config naming it was saved. A failure leaves the
+    /// glyph without a usable icon (it reads as none, research D7) and is reported, not thrown.
+    private func installArt(_ staging: ArtStaging) -> String? {
+        do {
+            if FileManager.default.fileExists(atPath: staging.final.path) {
+                _ = try FileManager.default.replaceItemAt(staging.final, withItemAt: staging.staged)
+            } else {
+                try FileManager.default.moveItem(at: staging.staged, to: staging.final)
+            }
+            return nil
+        } catch {
+            try? FileManager.default.removeItem(at: staging.staged)
+            return "The glyph was saved, but its folder icon couldn't be stored (\(error.localizedDescription)). Use Folder Icon… to add it again."
+        }
+    }
+
+    /// Adds, replaces or (with nil) removes the glyph's folder icon without redrawing it.
+    public func setGlyphFolderIcon(_ id: UUID, art: URL?) async throws -> ActionResult {
+        try await exclusive { try await self.performSetGlyphFolderIcon(id, art: art) }
+    }
+
+    private func performSetGlyphFolderIcon(_ id: UUID, art: URL?) async throws -> ActionResult {
+        try requireWritable()
+        guard var glyph = config.glyph(id), let index = config.glyphs.firstIndex(where: { $0.id == id }) else {
+            throw ManagerError.unknownGlyph
+        }
+        var next = config
+        guard let art else {
+            glyph.folderArtFileName = nil
+            next.glyphs[index] = glyph
+            do { config = try store.save(next) } catch { throw Self.managerError(error) }
+            return ActionResult(rows: await rows(), messages: ["Removed the folder icon of the glyph \(glyph.name)."])
+        }
+        let source = try checkArt(art)
+        try refuseLinkedGlyphFolders()
+        let name = glyph.folderArtFileName(extension: source.ext)
+        glyph.folderArtFileName = name
+        next.glyphs[index] = glyph
+        let staging = glyphArtStaging(source, finalName: name)
+        do {
+            try FileManager.default.createDirectory(at: container.glyphsDirectory, withIntermediateDirectories: true)
+            try? FileManager.default.removeItem(at: staging.staged)
+            try FileManager.default.copyItem(at: art, to: staging.staged)
+        } catch {
+            try? FileManager.default.removeItem(at: staging.staged)
+            throw ManagerError.imageUnreadable(art.lastPathComponent)
+        }
+        do {
+            config = try store.save(next)
+        } catch {
+            try? FileManager.default.removeItem(at: staging.staged)
+            throw Self.managerError(error)
+        }
+        var messages = ["Saved the folder icon of the glyph \(glyph.name)."]
+        if let note = installArt(staging) { messages = [note] }
+        return ActionResult(rows: await rows(), messages: messages)
+    }
+
+    /// The stored folder icon of `glyph`, or nil when it has none or the file is gone (research D7).
+    public nonisolated func glyphFolderIconURL(for glyph: CustomGlyph) -> URL? {
+        guard let name = glyph.folderArtFileName, LaunchServicesOverrideProvider.isPlainFileName(name),
+              !container.isSymbolicLink(container.glyphsDirectory) else { return nil }
+        let url = container.glyphsDirectory.appending(path: name)
+        return FileManager.default.fileExists(atPath: url.path) ? url : nil
     }
 
     /// Deletes a glyph. Mappings that use it switch to `replacement` first (FR-010); without
@@ -1036,7 +1157,22 @@ public actor MappingManager {
             where name.hasPrefix(".ledger.json.") && name.hasSuffix(".tmp") {
                 try? FileManager.default.removeItem(at: container.root.appending(path: name))
             }
-            try store.remove()
+            // The Glyph Library is not an applied change, so Reset All keeps it (005 FR-011): the config
+            // is saved with the glyphs and nothing else (which also deletes the copied images), and
+            // Glyphs/ stays. With no glyphs, or a configuration that can't be read, nothing is kept and
+            // config.json is removed as before.
+            if readOnlyReason == nil, !config.glyphs.isEmpty {
+                var kept = AppConfiguration()
+                kept.glyphs = config.glyphs
+                do {
+                    config = try store.save(kept)
+                } catch {
+                    throw Self.managerError(error)
+                }
+            } else {
+                try store.remove()
+                config = AppConfiguration()
+            }
             if FileManager.default.fileExists(atPath: container.iconsDirectory.path) {
                 do {
                     try FileManager.default.removeItem(at: container.iconsDirectory)
@@ -1044,7 +1180,7 @@ public actor MappingManager {
                     messages.append("The copied images could not all be deleted: \(error.localizedDescription)")
                 }
             }
-            for folder in [container.glyphsDirectory, container.buildDirectory, container.folderIconBackupsDirectory]
+            for folder in [container.buildDirectory, container.folderIconBackupsDirectory]
             where FileManager.default.fileExists(atPath: folder.path) || container.isSymbolicLink(folder) {
                 do {
                     try FileManager.default.removeItem(at: folder)
@@ -1052,12 +1188,12 @@ public actor MappingManager {
                     messages.append("\(folder.lastPathComponent) could not be deleted: \(error.localizedDescription)")
                 }
             }
-            config = AppConfiguration()
             readOnlyReason = nil
+            let kept = config.glyphs.isEmpty ? "" : " Your glyph library was kept."
             messages.insert(
-                report.undone.isEmpty && foldersUndone == 0
+                (report.undone.isEmpty && foldersUndone == 0
                     ? "Nothing to reset; your mappings and copied images were removed."
-                    : "Removed every custom sidebar icon, mapping and copied image.",
+                    : "Removed every custom sidebar icon, mapping and copied image.") + kept,
                 at: 0
             )
         } else {

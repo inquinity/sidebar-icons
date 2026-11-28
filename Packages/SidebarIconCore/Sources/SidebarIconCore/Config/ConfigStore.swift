@@ -72,9 +72,11 @@ public struct ConfigStore: Sendable {
         pruned.assets = config.assets.filter { referenced.contains($0.id) }
         let removed = (config.assets + previous.assets).filter { !referenced.contains($0.id) }
         // Glyph versions no longer listed lose their files.
-        let keptGlyphFiles = Set(config.glyphs.flatMap { [$0.templateFileName, $0.sourceFileName].compactMap { $0 } })
-        let removedGlyphFiles = previous.glyphs.flatMap { [$0.templateFileName, $0.sourceFileName].compactMap { $0 } }
-            .filter { !keptGlyphFiles.contains($0) }
+        func files(of glyph: CustomGlyph) -> [String] {
+            [glyph.templateFileName, glyph.sourceFileName, glyph.folderArtFileName].compactMap { $0 }
+        }
+        let keptGlyphFiles = Set(config.glyphs.flatMap(files(of:)))
+        let removedGlyphFiles = previous.glyphs.flatMap(files(of:)).filter { !keptGlyphFiles.contains($0) }
 
         let fileManager = FileManager.default
         do {

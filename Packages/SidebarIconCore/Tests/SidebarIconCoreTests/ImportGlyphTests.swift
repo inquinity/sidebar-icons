@@ -137,19 +137,21 @@ import Testing
         #expect(try !info(setup).contains(glyph.symbolName))
     }
 
-    @Test func resetAllRemovesGlyphsAndBuild() async throws {
+    /// 005 FR-011: Reset All undoes what was applied and keeps the Glyph Library.
+    @Test func resetAllKeepsTheLibraryAndRemovesTheBuild() async throws {
         let setup = try ManagerFixture()
         let manager = try await manager(setup, FakeActool())
         _ = try await manager.importGlyph(name: "git", template: try fixture("template-regular-m.svg"))
         let glyph = try #require(await manager.glyphs().first)
         _ = try await manager.add(folder: URL(fileURLWithPath: setup.dev), style: .customGlyph(glyphID: glyph.id))
 
-        _ = try await manager.resetAll()
+        let result = try await manager.resetAll()
 
-        #expect(!FileManager.default.fileExists(atPath: setup.container.glyphsDirectory.path))
+        #expect(result.rows.isEmpty)
+        #expect(await manager.glyphs() == [glyph])
+        #expect(FileManager.default.fileExists(atPath: setup.container.glyphsDirectory.appending(path: glyph.templateFileName).path))
         #expect(!FileManager.default.fileExists(atPath: setup.container.buildDirectory.path))
         #expect(try registryBundlesOnDisk(setup.container).isEmpty)
-        #expect(await manager.glyphs().isEmpty)
     }
 
     /// Review question 2: a 0.2.0 configuration and ledger, reset from 0.3.0.
