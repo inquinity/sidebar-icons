@@ -5,6 +5,13 @@ before 1.0.0, any release may change how the app stores its data.
 
 ## [Unreleased]
 
+## [0.5.1] - 2026-11-28
+
+### Fixed
+
+- The glyph wizard no longer lets the preview step run under the Cancel, Back and Continue
+  buttons: the window now takes the height each step needs.
+
 ## [0.5.0] - 2026-11-28
 
 ### Added
