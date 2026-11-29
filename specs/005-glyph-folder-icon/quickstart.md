@@ -18,8 +18,8 @@ Use the sample pairs in [`folder-icon/`](../../folder-icon/README.md).
 2. **Replace and remove**: select the row → Folder Icon… → choose another PNG; then Remove. The
    row's badge follows; the glyph's drawing does not change.
 3. **Redraw keeps it**: add the icon again, then New Drawing… with the same SVG. The badge stays.
-4. **Offered, unticked**: Add Folder for `~/dev`, Custom Glyph tab, choose `dev.folder`. The tick
-   "Also use dev.folder's folder icon" is unticked. Apply with it unticked: the folder is
+4. **Offered, ticked (0.5.2; unticked before)**: Add Folder for `~/dev`, Custom Glyph tab, choose `dev.folder`. The tick
+   "Also use dev.folder's folder icon" is ticked. Untick it and Apply: the folder is
    unchanged (no `Icon\r`, modification date the same).
 5. **Ticked**: repeat with the tick on. The 004 explanation and, for a folder with a custom icon,
    the replace question appear; the folder then shows the icon. Turn the folder icon off: the

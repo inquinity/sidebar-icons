@@ -45,7 +45,7 @@ struct CustomGlyphTab: View {
                 if let glyph = model.glyphs.first(where: { $0.id == selection }) {
                     GlyphPreviewPair(template: model.templateURL(for: glyph), name: folderName)
                     if iconURL != nil {
-                        // 005: the glyph's own folder icon is offered, never applied unless ticked.
+                        // 005: the glyph's own folder icon, ticked when the glyph is chosen; untick to skip.
                         Toggle("Also use \(glyph.name)'s folder icon", isOn: useIcon)
                         Text(FolderArtOptInView.explanation)
                             .font(.caption).foregroundStyle(.secondary)
@@ -83,9 +83,10 @@ struct CustomGlyphTab: View {
                         })
         }
         .xcodeNeededAlert($xcodeProblem)
-        // Another glyph never inherits the tick: the pending art is kept only while it is this glyph's.
+        // Choosing a glyph that has folder art ticks the option for it (0.5.2), with the explanation
+        // beside it; another glyph never inherits the tick, and a glyph without art clears it.
         .onChange(of: selection) { _, _ in
-            if model.pendingFolderArt != iconURL { model.pendingFolderArt = nil }
+            model.pendingFolderArt = iconURL
         }
     }
 
@@ -94,7 +95,7 @@ struct CustomGlyphTab: View {
         model.glyphs.first(where: { $0.id == selection }).flatMap(model.glyphFolderIconURL(for:))
     }
 
-    /// Ticked while the art waiting for the folder is this glyph's own icon (off by default).
+    /// Ticked while the art waiting for the folder is this glyph's own icon.
     private var useIcon: Binding<Bool> {
         Binding(get: { iconURL != nil && model.pendingFolderArt == iconURL },
                 set: { model.pendingFolderArt = $0 ? iconURL : nil })

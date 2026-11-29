@@ -214,7 +214,7 @@ struct GlyphWizard: View {
         VStack(alignment: .leading, spacing: 8) {
             Text(folderName.map {
                 "Choose full-colour art to use as \($0)'s own icon in Finder windows, or skip this step. The icon is set after the glyph is built, and kept with the glyph; a folder with a custom icon asks before replacing it. Folder Icon… adds hand-tuned small sizes."
-            } ?? "Choose full-colour art to keep with this glyph as its folder icon, or skip this step. When you give a folder this glyph, you can choose to use the icon for the folder in Finder windows; it is never applied on its own. Folder Icon… in the Glyph Library changes it later.")
+            } ?? "Choose full-colour art to keep with this glyph as its folder icon, or skip this step. When you give a folder this glyph, the option to use the icon for the folder in Finder windows is ticked, and you can untick it; it is never applied without that option. Folder Icon… in the Glyph Library changes it later.")
                 .font(.callout).foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             HStack {

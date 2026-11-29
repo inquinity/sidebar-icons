@@ -5,6 +5,15 @@ before 1.0.0, any release may change how the app stores its data.
 
 ## [Unreleased]
 
+## [0.5.2] - 2026-11-28
+
+### Changed
+
+- Choosing a glyph that has a folder icon in Add Folder (or Change Icon…) now ticks "Also use …
+  folder icon", with its explanation beside it, so the art you picked for the glyph is applied to the
+  folder unless you untick it. It was unticked in 0.5.0 and 0.5.1, and the icon was easy to miss. A
+  folder with a custom icon still asks before it is replaced.
+
 ## [0.5.1] - 2026-11-28
 
 ### Fixed

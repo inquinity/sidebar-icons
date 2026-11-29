@@ -206,3 +206,13 @@ library and can be applied again.
   icon changes (see Edge Cases); doing so would change folders without a fresh opt-in.
 - Out of scope: attaching icons to system glyphs or full-colour styles, sharing one icon among
   several glyphs, and importing a glyph and icon together from one file.
+
+## Amendment (0.5.2): ticked by default
+
+The owner expected the art picked for a glyph to be applied when the glyph is used in Add Folder.
+Choosing a glyph that has a folder icon now **ticks** "Also use <glyph>'s folder icon", with the
+explanation beside it; unticking skips it. This replaces "unticked / off by default" in Story 2, FR
+and SC-003 above: with the option unticked by the user, no folder's contents, icon or modification
+date change. Everything else (the 004 explanation, the replace question, recording, restore) is
+unchanged. Constitution principle III was clarified to 1.2.1 to say a visible, explained, pre-ticked
+option is the opt-in.

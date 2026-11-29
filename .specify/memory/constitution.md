@@ -1,6 +1,7 @@
 <!--
 Sync Impact Report
-- Version change: 1.1.0 → 1.2.0 (MINOR: materially expanded guidance in two principles)
+- Version change: 1.2.0 → 1.2.1 (PATCH: clarified that a visible, pre-ticked, explained option is the opt-in)
+- Earlier: 1.1.0 → 1.2.0 (MINOR: materially expanded guidance in two principles)
 - Modified principles:
   - I. Inspectable and Boring: optional Apple developer tools (for example Xcode's actool) allowed
     on an explicit user action, with the utility working without them.
@@ -57,7 +58,9 @@ configuration and assets, and undo its own changes. Icon files chosen by the use
 into the utility's own container; originals MUST NOT be modified or required afterwards.
 
 A folder's own Finder icon MAY be set only when the user opts that folder in through a separate,
-clearly labeled action that explains the effect first. Such an icon MUST be recorded before it is
+clearly labeled action that explains the effect first. A labeled option shown with its explanation,
+ticked by default when the user has already chosen art for that glyph and able to be unticked before
+anything is applied, is that action. Such an icon MUST be recorded before it is
 set; MUST be undone (on Remove, on turning it off, and on reset) only while it is still the icon the
 utility set; MUST keep and restore any custom icon the folder had before; and MUST NOT change
 anything in the folder other than the hidden icon file and the folder's custom-icon flag.
@@ -146,4 +149,4 @@ for a new principle or materially expanded guidance, PATCH for clarifications. R
 and pull request MUST check compliance; any deviation MUST appear in Complexity Tracking with the
 simpler alternative that was rejected and why.
 
-**Version**: 1.2.0 | **Ratified**: 2026-11-17 | **Last Amended**: 2026-11-23
+**Version**: 1.2.1 | **Ratified**: 2026-11-17 | **Last Amended**: 2026-11-28

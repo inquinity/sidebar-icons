@@ -98,8 +98,9 @@ outline drawing (an SVG of filled shapes), previews it at sidebar size and build
 Glyph…** takes a symbol template you made yourself; **New Drawing…** and **Delete…** manage
 existing glyphs. A glyph can also keep a **folder icon** (full-colour art for the folder itself in
 Finder windows): choose it as an optional step of **New Glyph…**, or add, replace or remove it
-later with **Folder Icon…** on the glyph's row. It is only offered, never applied on its own: on a
-folder's **Custom glyph** tab, a glyph that has one shows "Also use … folder icon", unticked. On
+later with **Folder Icon…** on the glyph's row. It is never applied without the option: on a
+folder's **Custom glyph** tab, a glyph that has one shows "Also use … folder icon" with its
+explanation, ticked when you choose the glyph; untick it to leave the folder alone. On
 that tab you choose a glyph from the library, or make one there with **New Custom Glyph…**, which
 can also take the folder's art. Both need Xcode. **Reset All** undoes what the app applied but
 keeps the Glyph Library; **Delete…** removes a glyph, one at a time.
