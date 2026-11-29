@@ -5,6 +5,14 @@ before 1.0.0, any release may change how the app stores its data.
 
 ## [Unreleased]
 
+## [0.5.3] - 2026-11-28
+
+### Changed
+
+- The Glyph Library window is wide enough that "New Glyph…" is no longer cut off.
+- The style picker opens on **Custom glyph**, now its first tab, and **New Custom Glyph…** sits on the
+  same row as Cancel and Apply.
+
 ## [0.5.2] - 2026-11-28
 
 ### Changed

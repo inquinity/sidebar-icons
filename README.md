@@ -18,11 +18,11 @@ windows. One app can manage any number of folders.
 
 ## Status
 
-**Version 0.5.2, a pre-release**: system and custom glyphs and opt-in folder icons, now kept with each
+**Version 0.5.3, a pre-release**: system and custom glyphs and opt-in folder icons, now kept with each
 glyph in the Glyph Library, on top of
 0.1.0's add, turn off, change, remove, preview, refresh and reset. The live checks P-1, T034, P-2
 and P-3 passed on macOS 27.2.1 (26B131); see the [004 research](specs/004-icon-groups/research.md).
-0.5.2 is for everyday use before 1.0.0: gaps found in use are added to the [ROADMAP](ROADMAP.md),
+0.5.3 is for everyday use before 1.0.0: gaps found in use are added to the [ROADMAP](ROADMAP.md),
 and before 1.0.0 any release may change how the app stores its data. Changes are in
 [CHANGELOG.md](CHANGELOG.md).
 
@@ -36,7 +36,7 @@ and before 1.0.0 any release may change how the app stores its data. Changes are
 | [001 Sidebar icon spike](specs/001-sidebar-icon-spike/spec.md) | Done; chose Path B (Launch Services override), no extension, app not sandboxed. Retired |
 | [002 Mapping manager v1](specs/002-mapping-manager-v1/spec.md) | Done, verified on 26B131; follow-ups in [tasks](specs/002-mapping-manager-v1/tasks.md) |
 | [004 Icon groups](specs/004-icon-groups/spec.md) | Done, released as 0.3.0, 0.3.1 and 0.4.0; P-1, T034, P-2 and P-3 verified on 26B131 ([tasks](specs/004-icon-groups/tasks.md)) |
-| [005 Glyph folder icon](specs/005-glyph-folder-icon/spec.md) | Done, released as 0.5.0, 0.5.1 and 0.5.2; checks 1–7 and 9 verified live on Xcode 27.2 ([quickstart](specs/005-glyph-folder-icon/quickstart.md)) |
+| [005 Glyph folder icon](specs/005-glyph-folder-icon/spec.md) | Done, released as 0.5.0 to 0.5.3; checks 1–7 and 9 verified live on Xcode 27.2 ([quickstart](specs/005-glyph-folder-icon/quickstart.md)) |
 
 ## Design principles
 
