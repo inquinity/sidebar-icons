@@ -44,6 +44,11 @@ struct StylePickerView: View {
     @State private var symbolName: String
     @State private var picked: PickedImage?
     @State private var selectedGlyph: UUID?
+    @State private var wizard: GlyphWizardRequest?
+    @State private var xcodeProblem: String?
+    /// A glyph the wizard just created, used once its sheet has closed: closing the picker in
+    /// the same update as the wizard can leave a sheet stuck (review finding 3).
+    @State private var createdGlyph: UUID?
 
     init(request: StyleRequest, model: AppModel, apply: @escaping (StyleChoice) -> Void, cancel: @escaping () -> Void) {
         self.request = request
@@ -66,7 +71,8 @@ struct StylePickerView: View {
             _tab = State(initialValue: .custom)
             _symbolName = State(initialValue: "")
         case nil:
-            _tab = State(initialValue: .system)
+            // Custom glyph is the first tab and the default.
+            _tab = State(initialValue: .custom)
             _symbolName = State(initialValue: "")
         }
         _picked = State(initialValue: nil)
@@ -88,8 +94,8 @@ struct StylePickerView: View {
         VStack(alignment: .leading, spacing: 16) {
             Text("Sidebar icon for \(request.folderName)").font(.headline)
             Picker("Style", selection: $tab) {
-                Text("System glyph").tag(Tab.system)
                 Text("Custom glyph").tag(Tab.custom)
+                Text("System glyph").tag(Tab.system)
                 Text("Full colour").tag(Tab.fullColour)
             }
             .pickerStyle(.segmented)
@@ -100,19 +106,27 @@ struct StylePickerView: View {
                 case .system:
                     SymbolSearchView(name: $symbolName, folderName: request.folderName)
                 case .custom:
-                    CustomGlyphTab(model: model, folderName: request.folderName, selection: $selectedGlyph,
-                                   created: { id in
-                                       // The wizard's last step applies the new glyph (contracts/ui.md).
-                                       selectedGlyph = id
-                                       apply(.customGlyph(id))
-                                   })
+                    CustomGlyphTab(model: model, folderName: request.folderName, selection: $selectedGlyph)
                 case .fullColour:
                     fullColourTab
                 }
             }
-            .frame(minHeight: 260, alignment: .top)
+            .frame(minHeight: 320, alignment: .top)
 
             HStack {
+                if tab == .custom {
+                    Button("New Custom Glyph…") {
+                        model.clearLastError()
+                        Task {
+                            if let problem = await model.glyphToolProblem() {
+                                xcodeProblem = problem
+                            } else {
+                                wizard = GlyphWizardRequest(updating: nil)
+                            }
+                        }
+                    }
+                    .disabled(!model.canChange)
+                }
                 Spacer()
                 Button("Cancel", role: .cancel, action: cancel)
                     .keyboardShortcut(.cancelAction)
@@ -124,6 +138,26 @@ struct StylePickerView: View {
         }
         .padding(20)
         .frame(width: 452)
+        .sheet(item: $wizard, onDismiss: {
+            if let id = createdGlyph {
+                createdGlyph = nil
+                // The wizard's last step applies the new glyph (contracts/ui.md).
+                selectedGlyph = id
+                apply(.customGlyph(id))
+            }
+        }) { _ in
+            GlyphWizard(model: model, folderName: request.folderName, updating: nil,
+                        finished: { id in
+                            selectedGlyph = id
+                            createdGlyph = id
+                            wizard = nil
+                        },
+                        cancel: {
+                            wizard = nil
+                            model.clearLastError()
+                        })
+        }
+        .xcodeNeededAlert($xcodeProblem)
     }
 
     @ViewBuilder private var fullColourTab: some View {

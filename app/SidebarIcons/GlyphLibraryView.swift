@@ -120,7 +120,7 @@ struct GlyphLibraryView: View {
             .disabled(!model.canChange)
             .padding(12)
         }
-        .frame(minWidth: 480, minHeight: 360)
+        .frame(minWidth: 620, minHeight: 360)
         .sheet(item: $wizard) { request in
             GlyphWizard(model: model, folderName: nil, updating: request.updating,
                         finished: { id in

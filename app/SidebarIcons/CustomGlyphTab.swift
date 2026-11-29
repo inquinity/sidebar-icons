@@ -4,21 +4,13 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 /// The Custom glyph tab of the style picker (contracts/ui.md): choose a glyph from the Glyph
-/// Library for this folder, or make one with New Custom Glyph… (the wizard, with this folder's
-/// art step); the new glyph is applied when the wizard finishes. The library window imports,
-/// redraws and deletes glyphs.
+/// Library for this folder. New Custom Glyph… (the wizard, with this folder's art step) sits in the
+/// picker's button row, next to Cancel and Apply; the new glyph is applied when the wizard
+/// finishes. The library window imports, redraws and deletes glyphs.
 struct CustomGlyphTab: View {
     let model: AppModel
     let folderName: String
     @Binding var selection: UUID?
-    /// The wizard built a new glyph: use it for the folder.
-    let created: (UUID) -> Void
-
-    @State private var wizard: GlyphWizardRequest?
-    @State private var xcodeProblem: String?
-    /// A glyph the wizard just created, used once its sheet has closed: closing the picker in
-    /// the same update as the wizard can leave a sheet stuck (review finding 3).
-    @State private var createdGlyph: UUID?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -53,36 +45,7 @@ struct CustomGlyphTab: View {
                     }
                 }
             }
-            Button("New Custom Glyph…") {
-                model.clearLastError()
-                Task {
-                    if let problem = await model.glyphToolProblem() {
-                        xcodeProblem = problem
-                    } else {
-                        wizard = GlyphWizardRequest(updating: nil)
-                    }
-                }
-            }
-            .disabled(!model.canChange)
         }
-        .sheet(item: $wizard, onDismiss: {
-            if let id = createdGlyph {
-                createdGlyph = nil
-                created(id)
-            }
-        }) { _ in
-            GlyphWizard(model: model, folderName: folderName, updating: nil,
-                        finished: { id in
-                            selection = id
-                            createdGlyph = id
-                            wizard = nil
-                        },
-                        cancel: {
-                            wizard = nil
-                            model.clearLastError()
-                        })
-        }
-        .xcodeNeededAlert($xcodeProblem)
         // Choosing a glyph that has folder art ticks the option for it (0.5.2), with the explanation
         // beside it; another glyph never inherits the tick, and a glyph without art clears it.
         .onChange(of: selection) { _, _ in
