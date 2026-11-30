@@ -1,0 +1,636 @@
+{
+  "v2" : {
+    "entries" : [
+      {
+        "file" : "app/SidebarIcons/FolderArtOptInView.swift",
+        "id" : "s:12SidebarIcons16FolderArtRequestV10folderNameSSvp",
+        "kind" : "var.instance",
+        "name" : "folderName"
+      },
+      {
+        "file" : "app/SidebarIcons/AppModel.swift",
+        "id" : "s:12SidebarIcons8AppModelC3add6folder5imagey10Foundation3URLV_AItF",
+        "kind" : "function.method.instance",
+        "name" : "add(folder:image:)"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Providers/FolderIconProvider.swift",
+        "id" : "s:15SidebarIconCore06FolderB5ErrorO",
+        "kind" : "enum",
+        "name" : "FolderIconError"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Providers/FolderIconProvider.swift",
+        "id" : "s:15SidebarIconCore06FolderB8ProviderV",
+        "kind" : "struct",
+        "name" : "FolderIconProvider"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Providers/FolderIconProvider.swift",
+        "id" : "s:15SidebarIconCore06FolderB8ProviderV11isUnchangedySbAA13OutsideChangeVF",
+        "kind" : "function.method.instance",
+        "name" : "isUnchanged(_:)"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Providers/FolderIconProvider.swift",
+        "id" : "s:15SidebarIconCore06FolderB8ProviderV17needsConfirmation10folderPathSbSS_tKF",
+        "kind" : "function.method.instance",
+        "name" : "needsConfirmation(folderPath:)"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Providers/FolderIconProvider.swift",
+        "id" : "s:15SidebarIconCore06FolderB8ProviderV18currentFingerprint2ofSSSgSS_tF",
+        "kind" : "function.method.instance",
+        "name" : "currentFingerprint(of:)"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Providers/FolderIconProvider.swift",
+        "id" : "s:15SidebarIconCore06FolderB8ProviderV3set_2on14confirmReplaceAA13OutsideChangeV10Foundation3URLV_SSSbtKF",
+        "kind" : "function.method.instance",
+        "name" : "set(_:on:confirmReplace:)"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Providers/FolderIconProvider.swift",
+        "id" : "s:15SidebarIconCore06FolderB8ProviderV4undoyAA0dB4UndoOAA13OutsideChangeVKF",
+        "kind" : "function.method.instance",
+        "name" : "undo(_:)"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Providers/FolderIconProvider.swift",
+        "id" : "s:15SidebarIconCore06FolderB8ProviderV5entry3forAA13OutsideChangeVSgSS_tKF",
+        "kind" : "function.method.instance",
+        "name" : "entry(for:)"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Providers/FolderIconProvider.swift",
+        "id" : "s:15SidebarIconCore06FolderB8ProviderV6follow_2toSbSS_SStKF",
+        "kind" : "function.method.instance",
+        "name" : "follow(_:to:)"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Providers/FolderIconProvider.swift",
+        "id" : "s:15SidebarIconCore06FolderB8ProviderV6forgetyyAA13OutsideChangeVKF",
+        "kind" : "function.method.instance",
+        "name" : "forget(_:)"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Providers/FolderIconProvider.swift",
+        "id" : "s:15SidebarIconCore06FolderB8ProviderV6writer6ledger16backupsDirectoryAcA0dB7Writing_p_AA11LedgerStoreV10Foundation3URLVtcfc",
+        "kind" : "function.constructor",
+        "name" : "init(writer:ledger:backupsDirectory:)"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Providers/FolderIconProvider.swift",
+        "id" : "s:15SidebarIconCore06FolderB8ProviderV7entriesSayAA13OutsideChangeVGyKF",
+        "kind" : "function.method.instance",
+        "name" : "entries()"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Providers/FolderIconProvider.swift",
+        "id" : "s:15SidebarIconCore06FolderB8ProviderV8unfollow_4backySS_SStKF",
+        "kind" : "function.method.instance",
+        "name" : "unfollow(_:back:)"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Model/SidebarMapping.swift",
+        "id" : "s:15SidebarIconCore0A7MappingV2id10folderPath11iconAssetID6osType7enabledAC10Foundation4UUIDV_SSAKSSSbtcfc",
+        "kind" : "function.constructor",
+        "name" : "init(id:folderPath:iconAssetID:osType:enabled:)"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Icons/IconRegistryBundle.swift",
+        "id" : "s:15SidebarIconCore0B14RegistryBundleO",
+        "kind" : "enum",
+        "name" : "IconRegistryBundle"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Icons/IconRegistryBundle.swift",
+        "id" : "s:15SidebarIconCore0B14RegistryBundleO10EntryStyleO",
+        "kind" : "enum",
+        "name" : "EntryStyle"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Icons/IconRegistryBundle.swift",
+        "id" : "s:15SidebarIconCore0B14RegistryBundleO10bundleName7forHashS2S_tFZ",
+        "kind" : "function.method.static",
+        "name" : "bundleName(forHash:)"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Icons/IconRegistryBundle.swift",
+        "id" : "s:15SidebarIconCore0B14RegistryBundleO11contentHash7entries9assetsCarSSSayAC5EntryVG_10Foundation4DataVSgtFZ",
+        "kind" : "function.method.static",
+        "name" : "contentHash(entries:assetsCar:)"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Icons/IconRegistryBundle.swift",
+        "id" : "s:15SidebarIconCore0B14RegistryBundleO14typeIdentifier3for8styleKeyS2S_SStFZ",
+        "kind" : "function.method.static",
+        "name" : "typeIdentifier(for:styleKey:)"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Icons/IconRegistryBundle.swift",
+        "id" : "s:15SidebarIconCore0B14RegistryBundleO16bundleIdentifier7forHashS2S_tFZ",
+        "kind" : "function.method.static",
+        "name" : "bundleIdentifier(forHash:)"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Icons/IconRegistryBundle.swift",
+        "id" : "s:15SidebarIconCore0B14RegistryBundleO16bundleIdentifierSSvpZ",
+        "kind" : "var.static",
+        "name" : "bundleIdentifier"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Icons/IconRegistryBundle.swift",
+        "id" : "s:15SidebarIconCore0B14RegistryBundleO17missingSymbolNameSSvpZ",
+        "kind" : "var.static",
+        "name" : "missingSymbolName"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Icons/IconRegistryBundle.swift",
+        "id" : "s:15SidebarIconCore0B14RegistryBundleO5EntryV",
+        "kind" : "struct",
+        "name" : "Entry"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Icons/IconRegistryBundle.swift",
+        "id" : "s:15SidebarIconCore0B14RegistryBundleO5EntryV12icnsFileNameSSSgvp",
+        "kind" : "var.instance",
+        "name" : "icnsFileName"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Icons/IconRegistryBundle.swift",
+        "id" : "s:15SidebarIconCore0B14RegistryBundleO5EntryV5styleAC0F5StyleOvp",
+        "kind" : "var.instance",
+        "name" : "style"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Icons/IconRegistryBundle.swift",
+        "id" : "s:15SidebarIconCore0B14RegistryBundleO5EntryV6osType5styleAESS_AC0F5StyleOtcfc",
+        "kind" : "function.constructor",
+        "name" : "init(osType:style:)"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Icons/IconRegistryBundle.swift",
+        "id" : "s:15SidebarIconCore0B14RegistryBundleO5EntryV6osType7assetID10icnsSourceAESS_10Foundation4UUIDVAI3URLVtcfc",
+        "kind" : "function.constructor",
+        "name" : "init(osType:assetID:icnsSource:)"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Icons/IconRegistryBundle.swift",
+        "id" : "s:15SidebarIconCore0B14RegistryBundleO5EntryV6osTypeSSvp",
+        "kind" : "var.instance",
+        "name" : "osType"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Icons/IconRegistryBundle.swift",
+        "id" : "s:15SidebarIconCore0B14RegistryBundleO5EntryV8styleKeySSvp",
+        "kind" : "var.instance",
+        "name" : "styleKey"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Icons/IconRegistryBundle.swift",
+        "id" : "s:15SidebarIconCore0B14RegistryBundleO5write_13assetsCarData4hash2toySayAC5EntryVG_10Foundation0I0VSgSSAK3URLVtKFZ",
+        "kind" : "function.method.static",
+        "name" : "write(_:assetsCarData:hash:to:)"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Icons/IconRegistryBundle.swift",
+        "id" : "s:15SidebarIconCore0B14RegistryBundleO5write_9assetsCar4hash2toySayAC5EntryVG_10Foundation3URLVSgSSAMtKFZ",
+        "kind" : "function.method.static",
+        "name" : "write(_:assetsCar:hash:to:)"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Icons/IconRegistryBundle.swift",
+        "id" : "s:15SidebarIconCore0B14RegistryBundleO8isIntact_13assetsCarData4hash2atSbSayAC5EntryVG_10Foundation0J0VSgSSAK3URLVtFZ",
+        "kind" : "function.method.static",
+        "name" : "isIntact(_:assetsCarData:hash:at:)"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Icons/IconRegistryBundle.swift",
+        "id" : "s:15SidebarIconCore0B14RegistryBundleO9infoPlist3for4hash10Foundation4DataVSayAC5EntryVG_SStKFZ",
+        "kind" : "function.method.static",
+        "name" : "infoPlist(for:hash:)"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Providers/SidebarIconProvider.swift",
+        "id" : "s:15SidebarIconCore0aB8ProviderP",
+        "kind" : "protocol",
+        "name" : "SidebarIconProvider"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Providers/SidebarIconProvider.swift",
+        "id" : "s:15SidebarIconCore0aB8ProviderP5apply_6assetsAA11ApplyReportVSayAA0A7MappingVG_SayAA0B5AssetVGtYaKF",
+        "kind" : "function.method.instance",
+        "name" : "apply(_:assets:)"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Providers/SidebarIconProvider.swift",
+        "id" : "s:15SidebarIconCore0aB8ProviderP5resetAA11ResetReportVyYaKF",
+        "kind" : "function.method.instance",
+        "name" : "reset()"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Providers/SidebarIconProvider.swift",
+        "id" : "s:15SidebarIconCore0aB8ProviderP6status3forSayAA13MappingStatusVGSayAA0aG0VG_tYaKF",
+        "kind" : "function.method.instance",
+        "name" : "status(for:)"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Providers/SidebarIconProvider.swift",
+        "id" : "s:15SidebarIconCore0aB8ProviderP9mechanismSSvp",
+        "kind" : "var.instance",
+        "name" : "mechanism"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Manager/MappingManager.swift",
+        "id" : "s:15SidebarIconCore10MappingRowV6osTypeSSvp",
+        "kind" : "var.instance",
+        "name" : "osType"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Icons/OSTypeAllocator.swift",
+        "id" : "s:15SidebarIconCore10OSTypeCodeO",
+        "kind" : "enum",
+        "name" : "OSTypeCode"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Icons/OSTypeAllocator.swift",
+        "id" : "s:15SidebarIconCore10OSTypeCodeO7isValidySbSSFZ",
+        "kind" : "function.method.static",
+        "name" : "isValid(_:)"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Config/ConfigStore.swift",
+        "id" : "s:15SidebarIconCore11ConfigStoreV",
+        "kind" : "struct",
+        "name" : "ConfigStore"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Config/ConfigStore.swift",
+        "id" : "s:15SidebarIconCore11ConfigStoreV11deleteFiles2ofyAA0B5AssetV_tF",
+        "kind" : "function.method.instance",
+        "name" : "deleteFiles(of:)"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Config/ConfigStore.swift",
+        "id" : "s:15SidebarIconCore11ConfigStoreV16deleteGlyphFilesyySaySSGF",
+        "kind" : "function.method.instance",
+        "name" : "deleteGlyphFiles(_:)"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Config/ConfigStore.swift",
+        "id" : "s:15SidebarIconCore11ConfigStoreV3url10Foundation3URLVvp",
+        "kind" : "var.instance",
+        "name" : "url"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Config/ConfigStore.swift",
+        "id" : "s:15SidebarIconCore11ConfigStoreV4loadAA16AppConfigurationVyKF",
+        "kind" : "function.method.instance",
+        "name" : "load()"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Config/ConfigStore.swift",
+        "id" : "s:15SidebarIconCore11ConfigStoreV4saveyAA16AppConfigurationVAFKF",
+        "kind" : "function.method.instance",
+        "name" : "save(_:)"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Config/ConfigStore.swift",
+        "id" : "s:15SidebarIconCore11ConfigStoreV6removeyyKF",
+        "kind" : "function.method.instance",
+        "name" : "remove()"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Config/ConfigStore.swift",
+        "id" : "s:15SidebarIconCore11ConfigStoreV9containerAA16ContainerLocatorVvp",
+        "kind" : "var.instance",
+        "name" : "container"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Config/ConfigStore.swift",
+        "id" : "s:15SidebarIconCore11ConfigStoreV9containerAcA16ContainerLocatorV_tcfc",
+        "kind" : "function.constructor",
+        "name" : "init(container:)"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Glyphs/GlyphWeight.swift",
+        "id" : "s:15SidebarIconCore11GlyphWeightO7MeasureV7typicalSdvp",
+        "kind" : "var.instance",
+        "name" : "typical"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Ledger/LedgerStore.swift",
+        "id" : "s:15SidebarIconCore11LedgerStoreV4File33_F98BA191B601679F7AB3F1ED3E30C393LLV13schemaVersionSivp",
+        "kind" : "var.instance",
+        "name" : "schemaVersion"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Providers/SidebarIconProvider.swift",
+        "id" : "s:15SidebarIconCore11ResetReportV7FailureV6changeAA13OutsideChangeVvp",
+        "kind" : "var.instance",
+        "name" : "change"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Providers/LaunchServicesOverrideProvider.swift",
+        "id" : "s:15SidebarIconCore12FavoriteItemV11displayNameSSvp",
+        "kind" : "var.instance",
+        "name" : "displayName"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Icons/AssetImporter.swift",
+        "id" : "s:15SidebarIconCore13AssetImporterO",
+        "kind" : "enum",
+        "name" : "AssetImporter"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Icons/AssetImporter.swift",
+        "id" : "s:15SidebarIconCore13AssetImporterO10importFile2at4into2idAA0bD0V10Foundation3URLV_AlJ4UUIDVtKFZ",
+        "kind" : "function.method.static",
+        "name" : "importFile(at:into:id:)"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Icons/AssetImporter.swift",
+        "id" : "s:15SidebarIconCore13AssetImporterO12detectFormat2ofAA0bD0V06SourceG0O10Foundation3URLV_tKFZ",
+        "kind" : "function.method.static",
+        "name" : "detectFormat(of:)"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Icons/ICNSConverter.swift",
+        "id" : "s:15SidebarIconCore13ICNSConverterO",
+        "kind" : "enum",
+        "name" : "ICNSConverter"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Icons/ICNSConverter.swift",
+        "id" : "s:15SidebarIconCore13ICNSConverterO10pixelSizesSaySiGvpZ",
+        "kind" : "var.static",
+        "name" : "pixelSizes"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Icons/ICNSConverter.swift",
+        "id" : "s:15SidebarIconCore13ICNSConverterO12isUsableICNS2atSb10Foundation3URLV_tFZ",
+        "kind" : "function.method.static",
+        "name" : "isUsableICNS(at:)"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Icons/ICNSConverter.swift",
+        "id" : "s:15SidebarIconCore13ICNSConverterO5write_2toySo7NSImageC_10Foundation3URLVtKFZ",
+        "kind" : "function.method.static",
+        "name" : "write(_:to:)"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Icons/ICNSConverter.swift",
+        "id" : "s:15SidebarIconCore13ICNSConverterO7convert_2toy10Foundation3URLV_AHtKFZ",
+        "kind" : "function.method.static",
+        "name" : "convert(_:to:)"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Providers/SidebarIconProvider.swift",
+        "id" : "s:15SidebarIconCore13MappingStatusV10folderPathSSvp",
+        "kind" : "var.instance",
+        "name" : "folderPath"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Providers/SidebarIconProvider.swift",
+        "id" : "s:15SidebarIconCore13MappingStatusV4noteSSSgvp",
+        "kind" : "var.instance",
+        "name" : "note"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Model/OutsideChange.swift",
+        "id" : "s:15SidebarIconCore13OutsideChangeV10macOSBuildSSvp",
+        "kind" : "var.instance",
+        "name" : "macOSBuild"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Model/OutsideChange.swift",
+        "id" : "s:15SidebarIconCore13OutsideChangeV9appliedAt10Foundation4DateVvp",
+        "kind" : "var.instance",
+        "name" : "appliedAt"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Ledger/ContainerLocator.swift",
+        "id" : "s:15SidebarIconCore14ContainerErrorO",
+        "kind" : "enum",
+        "name" : "ContainerError"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Manager/MappingManager.swift",
+        "id" : "s:15SidebarIconCore14MappingManagerC11createGlyph4name3svg9folderArtAA12ActionResultVSS_10Foundation3URLVALSgtYaKF",
+        "kind" : "function.method.instance",
+        "name" : "createGlyph(name:svg:folderArt:)"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Manager/MappingManager.swift",
+        "id" : "s:15SidebarIconCore14MappingManagerC11drawingData33_C65BDBFE1769DCD29870E8A72250BDDCLLy10Foundation0G0VAF3URLVKFZ",
+        "kind" : "function.method.static",
+        "name" : "drawingData(_:)"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Manager/MappingManager.swift",
+        "id" : "s:15SidebarIconCore14MappingManagerC11updateGlyph_3svgAA12ActionResultV10Foundation4UUIDV_AH3URLVtYaKF",
+        "kind" : "function.method.instance",
+        "name" : "updateGlyph(_:svg:)"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Glyphs/SVGShapeReader.swift",
+        "id" : "s:15SidebarIconCore14SVGShapeReaderO4read10contentsOfAA9SVGShapesV10Foundation3URLV_tKFZ",
+        "kind" : "function.method.static",
+        "name" : "read(contentsOf:)"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Finder/FinderRestarter.swift",
+        "id" : "s:15SidebarIconCore15FinderRestarterO",
+        "kind" : "enum",
+        "name" : "FinderRestarter"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Finder/FinderRestarter.swift",
+        "id" : "s:15SidebarIconCore15FinderRestarterO14finderBundleIDSSvpZ",
+        "kind" : "var.static",
+        "name" : "finderBundleID"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Finder/FinderRestarter.swift",
+        "id" : "s:15SidebarIconCore15FinderRestarterO7restart11exitTimeout08relaunchH0s8DurationVAH_AHtYaKFZ",
+        "kind" : "function.method.static",
+        "name" : "restart(exitTimeout:relaunchTimeout:)"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Icons/OSTypeAllocator.swift",
+        "id" : "s:15SidebarIconCore15OSTypeAllocatorO",
+        "kind" : "enum",
+        "name" : "OSTypeAllocator"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Icons/OSTypeAllocator.swift",
+        "id" : "s:15SidebarIconCore15OSTypeAllocatorO8allocate_9excluding9isClaimedSaySSGSi_ShySSGSbSSKXEtKFZ",
+        "kind" : "function.method.static",
+        "name" : "allocate(_:excluding:isClaimed:)"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Config/AppConfiguration.swift",
+        "id" : "s:15SidebarIconCore16AppConfigurationV13schemaVersionSivp",
+        "kind" : "var.instance",
+        "name" : "schemaVersion"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Icons/AssetImporter.swift",
+        "id" : "s:15SidebarIconCore16AssetImportErrorO",
+        "kind" : "enum",
+        "name" : "AssetImportError"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Ledger/ContainerLocator.swift",
+        "id" : "s:15SidebarIconCore16ContainerLocatorV7prepareyyKF",
+        "kind" : "function.method.instance",
+        "name" : "prepare()"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Glyphs/AssetCatalogWriter.swift",
+        "id" : "s:15SidebarIconCore18AssetCatalogWriterO",
+        "kind" : "enum",
+        "name" : "AssetCatalogWriter"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Glyphs/AssetCatalogWriter.swift",
+        "id" : "s:15SidebarIconCore18AssetCatalogWriterO4ItemV",
+        "kind" : "struct",
+        "name" : "Item"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Glyphs/AssetCatalogWriter.swift",
+        "id" : "s:15SidebarIconCore18AssetCatalogWriterO4ItemV10symbolName8templateAESS_10Foundation3URLVtcfc",
+        "kind" : "function.constructor",
+        "name" : "init(symbolName:template:)"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Glyphs/AssetCatalogWriter.swift",
+        "id" : "s:15SidebarIconCore18AssetCatalogWriterO4ItemV10symbolNameSSvp",
+        "kind" : "var.instance",
+        "name" : "symbolName"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Glyphs/AssetCatalogWriter.swift",
+        "id" : "s:15SidebarIconCore18AssetCatalogWriterO4ItemV8template10Foundation3URLVvp",
+        "kind" : "var.instance",
+        "name" : "template"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Glyphs/AssetCatalogWriter.swift",
+        "id" : "s:15SidebarIconCore18AssetCatalogWriterO5write_2toySayAC4ItemVG_10Foundation3URLVtKFZ",
+        "kind" : "function.method.static",
+        "name" : "write(_:to:)"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Finder/FinderRestarter.swift",
+        "id" : "s:15SidebarIconCore18FinderRestartErrorO",
+        "kind" : "enum",
+        "name" : "FinderRestartError"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Providers/FinderSyncProvider.swift",
+        "id" : "s:15SidebarIconCore18FinderSyncProviderV",
+        "kind" : "struct",
+        "name" : "FinderSyncProvider"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Icons/ICNSConverter.swift",
+        "id" : "s:15SidebarIconCore19ICNSConversionErrorO",
+        "kind" : "enum",
+        "name" : "ICNSConversionError"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Glyphs/SymbolTemplateWriter.swift",
+        "id" : "s:15SidebarIconCore20SymbolTemplateWriterO8glyphIDsSaySSGvpZ",
+        "kind" : "var.static",
+        "name" : "glyphIDs"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Icons/OSTypeAllocator.swift",
+        "id" : "s:15SidebarIconCore21OSTypeAllocationErrorO",
+        "kind" : "enum",
+        "name" : "OSTypeAllocationError"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Providers/LaunchServicesOverrideProvider.swift",
+        "id" : "s:15SidebarIconCore30LaunchServicesOverrideProviderV",
+        "kind" : "struct",
+        "name" : "LaunchServicesOverrideProvider"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Providers/LaunchServicesOverrideProvider.swift",
+        "id" : "s:15SidebarIconCore30LaunchServicesOverrideProviderV13ledgerEntriesSayAA13OutsideChangeVGyKF",
+        "kind" : "function.method.instance",
+        "name" : "ledgerEntries()"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Providers/LaunchServicesOverrideProvider.swift",
+        "id" : "s:15SidebarIconCore30LaunchServicesOverrideProviderV13listFavoritesSayAA12FavoriteItemVGyKF",
+        "kind" : "function.method.instance",
+        "name" : "listFavorites()"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Providers/LaunchServicesOverrideProvider.swift",
+        "id" : "s:15SidebarIconCore30LaunchServicesOverrideProviderV21codesClaimedElsewhere5amongShySSGAF_tKF",
+        "kind" : "function.method.instance",
+        "name" : "codesClaimedElsewhere(among:)"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Providers/LaunchServicesOverrideProvider.swift",
+        "id" : "s:15SidebarIconCore30LaunchServicesOverrideProviderV23registrationStillListedSbyKF",
+        "kind" : "function.method.instance",
+        "name" : "registrationStillListed()"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Providers/LaunchServicesOverrideProvider.swift",
+        "id" : "s:15SidebarIconCore30LaunchServicesOverrideProviderV29removeUnrecordedRegistryFilesSaySSGyF",
+        "kind" : "function.method.instance",
+        "name" : "removeUnrecordedRegistryFiles()"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Providers/LaunchServicesOverrideProvider.swift",
+        "id" : "s:15SidebarIconCore30LaunchServicesOverrideProviderV5apply_6assets6glyphs0I3CarAA11ApplyReportVSayAA0A7MappingVG_SayAA0B5AssetVGSayAA11CustomGlyphVG10Foundation3URLVSgtYaKF",
+        "kind" : "function.method.instance",
+        "name" : "apply(_:assets:glyphs:assetsCar:)"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Providers/LaunchServicesOverrideProvider.swift",
+        "id" : "s:15SidebarIconCore30LaunchServicesOverrideProviderV5apply_6assetsAA11ApplyReportVSayAA0A7MappingVG_SayAA0B5AssetVGtYaKF",
+        "kind" : "function.method.instance",
+        "name" : "apply(_:assets:)"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Providers/LaunchServicesOverrideProvider.swift",
+        "id" : "s:15SidebarIconCore30LaunchServicesOverrideProviderV5resetAA11ResetReportVyYaKF",
+        "kind" : "function.method.instance",
+        "name" : "reset()"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Providers/LaunchServicesOverrideProvider.swift",
+        "id" : "s:15SidebarIconCore30LaunchServicesOverrideProviderV6status3forSayAA13MappingStatusVGSayAA0aJ0VG_tYaKF",
+        "kind" : "function.method.instance",
+        "name" : "status(for:)"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Providers/LaunchServicesOverrideProvider.swift",
+        "id" : "s:15SidebarIconCore30LaunchServicesOverrideProviderV9container6systemAcA16ContainerLocatorV_AA0dE6System_ptcfc",
+        "kind" : "function.constructor",
+        "name" : "init(container:system:)"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Providers/LaunchServicesOverrideProvider.swift",
+        "id" : "s:15SidebarIconCore30LaunchServicesOverrideProviderV9mechanismSSvp",
+        "kind" : "var.instance",
+        "name" : "mechanism"
+      },
+      {
+        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Glyphs/SVGShapeReader.swift",
+        "id" : "s:15SidebarIconCore9SVGShapesV12commandCountSivp",
+        "kind" : "var.instance",
+        "name" : "commandCount"
+      }
+    ]
+  }
+}

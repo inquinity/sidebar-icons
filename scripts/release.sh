@@ -246,6 +246,7 @@ stage_check() {
     gate "docs/release-notes/${version}.md exists" release_notes_exist
     gate "just lint passes (shellcheck, and the shared files are current)" lint_passes
     gate "swift test passes" tests_pass
+    gate "just dead-code finds nothing new" dead_code_is_clean
     gate "a Developer ID Application signing identity is available" signing_identity_usable
     gate "the notary profile can sign in to Apple's notary service" notary_profile_usable
     if "$dry_run" && ((unmet_gates > 0)); then

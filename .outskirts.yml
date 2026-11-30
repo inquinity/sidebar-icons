@@ -1,0 +1,6 @@
+# Unused-code scan, run by scripts/outskirts.sh.
+retain_objc_accessible: true
+retain_swift_ui_previews: true
+report_exclude:
+  - "build.noindex/**"
+  - "spike/**"

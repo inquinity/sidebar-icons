@@ -31,13 +31,17 @@ lint:
     shellcheck scripts/*.sh scripts/app-icon/*.sh scripts/ver scripts/build-num scripts/build-id scripts/conventions-check
     scripts/conventions-check
 
+# Unused-code scan with outskirts (brew install tiny-earth-moon/tap/outskirts); new findings fail. See docs/dead-code-notes.md.
+dead-code:
+    scripts/outskirts.sh
+
 # Print "<version> build <build number>".
 version:
     @printf '%s build %s\n' "$(scripts/ver)" "$(scripts/build-num)"
 
 # Remove build output; keeps dist/ and the files of a release in progress.
 clean:
-    rm -rf build.noindex/DerivedData build.noindex/DerivedData-dry-run build.noindex/package
+    rm -rf build.noindex/DerivedData build.noindex/DerivedData-dry-run build.noindex/DerivedData-scan build.noindex/package
 
 # Preview the release notes `just release` would compose.
 notes:

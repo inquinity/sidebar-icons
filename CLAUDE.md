@@ -20,7 +20,7 @@ This project uses Spec Kit (`.specify/`, `/speckit-*` skills). Work from the wri
 - **No network access and no telemetry** in the app. The release build checks the executable links
   only system libraries.
 - **Build with `just`**, not ad hoc `xcodebuild`: `just build` stamps the build id, and output goes to
-  `build.noindex/`. Run `just test` and `just lint` before a commit that touches code or scripts.
+  `build.noindex/`. Run `just test` and `just lint` before a commit that touches code or scripts, and `just dead-code` when you add or remove code (new findings fail; see `docs/dead-code-notes.md`).
 - Never build a release, notarize, or publish without an explicit go-ahead; the `--go` stages of
   `scripts/release.sh` change things outside this Mac.
 - Release notes: add a bullet to `docs/release-notes/UNRELEASED.md` in the same commit as any
