@@ -1,0 +1,4 @@
+// Single source of truth for the version and build number (see docs/RELEASING.md).
+// MARKETING_VERSION is the target: the version the next release will have.
+MARKETING_VERSION = 0.5.4
+CURRENT_PROJECT_VERSION = 9

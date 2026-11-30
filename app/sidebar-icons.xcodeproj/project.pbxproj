@@ -11,6 +11,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		5A1D00000000000000000050 /* Version.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Version.xcconfig; path = ../Version.xcconfig; sourceTree = "<group>"; };
 		5A1D00000000000000000004 /* sidebar-icons.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "sidebar-icons.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -37,6 +38,7 @@
 		5A1D00000000000000000002 = {
 			isa = PBXGroup;
 			children = (
+				5A1D00000000000000000050 /* Version.xcconfig */,
 				5A1D00000000000000000006 /* SidebarIcons */,
 				5A1D00000000000000000003 /* Products */,
 			);
@@ -136,6 +138,7 @@
 /* Begin XCBuildConfiguration section */
 		5A1D00000000000000000041 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 5A1D00000000000000000050 /* Version.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ENABLE_MODULES = YES;
@@ -163,6 +166,7 @@
 		};
 		5A1D00000000000000000042 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 5A1D00000000000000000050 /* Version.xcconfig */;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				CLANG_ENABLE_MODULES = YES;
@@ -188,7 +192,6 @@
 				CODE_SIGN_ENTITLEMENTS = SidebarIcons/SidebarIcons.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 45GJWJVQN2;
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -199,7 +202,6 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 0.5.3;
 				PRODUCT_BUNDLE_IDENTIFIER = com.altmansoftwaredesign.sidebaricons;
 				PRODUCT_MODULE_NAME = SidebarIcons;
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -216,7 +218,6 @@
 				CODE_SIGN_INJECT_BASE_ENTITLEMENTS = NO;
 				CODE_SIGN_STYLE = Manual;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = 45GJWJVQN2;
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -227,7 +228,6 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 0.5.3;
 				OTHER_CODE_SIGN_FLAGS = "--timestamp";
 				PRODUCT_BUNDLE_IDENTIFIER = com.altmansoftwaredesign.sidebaricons;
 				PRODUCT_MODULE_NAME = SidebarIcons;
