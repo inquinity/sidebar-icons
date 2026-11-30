@@ -27,6 +27,8 @@
 	<string>$(MARKETING_VERSION)</string>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>SidebarIconsBuildCommit</key>
+	<string>$(SI_BUILD_COMMIT)</string>
 	<key>LSHasLocalizedDisplayName</key>
 	<true/>
 	<key>LSApplicationCategoryType</key>
