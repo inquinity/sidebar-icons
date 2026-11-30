@@ -69,11 +69,8 @@ The full rules are in the [constitution](.specify/memory/constitution.md). In sh
 ## Building and running
 
 ```bash
-cd Packages/SidebarIconCore && swift test
-```
-
-```bash
-xcodebuild -project app/sidebar-icons.xcodeproj -scheme sidebar-icons -configuration Debug build
+just test    # the SidebarIconCore package tests
+just build   # a Debug build, stamped with its build number and commit
 ```
 
 Or open `app/sidebar-icons.xcodeproj` in Xcode and run the **sidebar-icons** scheme. The built app
@@ -123,14 +120,16 @@ elsewhere. To make one (needs the Developer ID Application certificate and a not
 keychain profile named in a git-ignored `Secrets.xcconfig` as `NOTARY_PROFILE = <profile>`):
 
 ```bash
-scripts/release.sh all
+just release            # new build number, release notes, signed tag
+just publish build      # then notarize, verify (each a stage of scripts/release.sh)
 ```
 
-It runs `check`, `build`, `notarize` and `verify`, and leaves
-`build.noindex/release/<version>/sidebar-icons-<version>.zip`. Copy that zip to the other Mac and
-double-click it: it unpacks to a folder with **sidebar-icons.app**, `LICENSE` and `PRIVATE_API.md`.
-Move **sidebar-icons.app** to `/Applications`, and open it. On a macOS build other
-than the verified one, the window shows a non-blocking warning banner.
+The stages `check`, `build`, `notarize` and `verify` leave `dist/sidebar-icons-<version>.zip`. Copy that
+zip to the other Mac and double-click it: it unpacks to a folder with **sidebar-icons.app**,
+`LICENSE` and `PRIVATE_API.md`. Move **sidebar-icons.app** to `/Applications`, and open it. On a
+macOS build other than the verified one, the window shows a non-blocking warning banner. The stages
+that publish (`push`, `draft`, `publish`, `cask`) need `--go`; [docs/RELEASING.md](docs/RELEASING.md)
+has the whole procedure.
 
 Anyone without the Developer ID certificate can still build and run the Debug configuration from
 Xcode.
