@@ -221,6 +221,12 @@ head_is_release_commit() { [[ "$(git log -1 --format=%s)" == "$release_subject" 
 
 release_notes_exist() { [[ -s "$notes_file" ]]; }
 
+dead_code_is_clean() {
+    if just dead-code >"${temporary_directory}/dead-code.log" 2>&1; then return 0; fi
+    tail -n 20 "${temporary_directory}/dead-code.log" >&2
+    return 1
+}
+
 # Every script passes the linter, and the shared files are current.
 lint_passes() {
     if just lint >"${temporary_directory}/lint.log" 2>&1; then return 0; fi
