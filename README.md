@@ -24,7 +24,7 @@ glyph in the Glyph Library, on top of
 and P-3 passed on macOS 27.2.1 (26B131); see the [004 research](specs/004-icon-groups/research.md).
 0.5.3 is for everyday use before 1.0.0: gaps found in use are added to the [ROADMAP](ROADMAP.md),
 and before 1.0.0 any release may change how the app stores its data. Changes are in
-[CHANGELOG.md](CHANGELOG.md).
+the [release notes](docs/release-notes/).
 
 > [!NOTE]
 > **Upgrading from 0.2.0**: later versions don't convert 0.2.0's mappings. The app shows that the
