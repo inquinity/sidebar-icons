@@ -17,11 +17,11 @@
 #
 # Usage: scripts/release.sh <stage> [--dry-run] [--go] [--tap DIR] [--help]
 
+# shellcheck disable=SC2034  # the palette is shared by every script; not every colour is used
 set -euo pipefail
 set +x
 
 # Define color codes for terminal output
-# shellcheck disable=SC2034  # the palette is shared by every script; not every colour is used
 COLOR_GREEN="\e[32m"         # Used for success messages and instructions
 COLOR_RED="\e[31m"           # Used for error messages and warnings
 COLOR_YELLOW="\e[33m"        # Used for help text, lists, and informational content
@@ -456,7 +456,7 @@ render_release_notes() {
     [[ -s "$notes_file" ]] || die "docs/release-notes/${version}.md is missing: run just release first"
     {
         sed '1{/^# /d;}' "$notes_file" | sed '/./,$!d'
-        printf '\nSHA-256 of %s: `%s`\n' "$zip_name" "$(recorded_sha256)"
+        printf "\nSHA-256 of %s: \`%s\`\n" "$zip_name" "$(recorded_sha256)"
     } >"$notes"
     printf "%s" "$notes"
 }
