@@ -21,12 +21,12 @@ set -euo pipefail
 set +x
 
 # Define color codes for terminal output
+# shellcheck disable=SC2034  # the palette is shared by every script; not every colour is used
 COLOR_GREEN="\e[32m"         # Used for success messages and instructions
 COLOR_RED="\e[31m"           # Used for error messages and warnings
 COLOR_YELLOW="\e[33m"        # Used for help text, lists, and informational content
 COLOR_MAGENTA="\e[35m"       # Available for general use
 COLOR_CYAN="\e[36m"          # Available for general use
-# shellcheck disable=SC2034  # the palette is shared by every script; not every colour is used
 COLOR_BLUE="\e[34m"          # Available for general use; does not show on screen well
 COLOR_BRIGHTYELLOW="\e[93m"  # Used for highlighting important actions and status
 COLOR_RESET="\e[0m"          # Used to reset color formatting
@@ -509,6 +509,7 @@ stage_cask() {
     published_sha="$(shasum -a 256 "${downloaded}/${zip_name}" | awk '{print $1}')"
     [[ "$published_sha" == "$(recorded_sha256)" ]] || die "the published ${zip_name} does not match the recorded SHA-256"
     local cask="${tap_directory}/Casks/${cask_name}.rb"
+    # shellcheck disable=SC2016  # the perl program is meant to be unexpanded
     VERSION="$version" SHA="$published_sha" perl -0pi -e 's/^(\s*version )"[^"]*"/$1"$ENV{VERSION}"/m; s/^(\s*sha256 )"[^"]*"/$1"$ENV{SHA}"/m' "$cask"
     if ! { grep -q "version \"${version}\"" "$cask" && grep -q "sha256 \"${published_sha}\"" "$cask"; }; then
         git -C "$tap_directory" checkout -- "Casks/${cask_name}.rb"
