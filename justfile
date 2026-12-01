@@ -11,7 +11,7 @@ name := "Sidebar Icons"
 default:
     @just --list
 
-# Debug build, stamped with the build id (`<release build>.<n>`) and the commit it was built from.
+# Debug build, counted on the build-number odometer and stamped with the commit it was built from.
 build:
     #!/usr/bin/env bash
     set -euo pipefail
@@ -51,7 +51,7 @@ notes:
 bump segment:
     scripts/bump-version.sh {{ segment }}
 
-# Prepare a release: new build number, composed notes, commit "Release <v> build <n>", signed tag. Pushes nothing.
+# Prepare a release: the odometer's next build number, composed notes, commit "Release <v> build <n>", signed tag. Pushes nothing.
 release: _require-clean _require-notes
     #!/usr/bin/env bash
     set -euo pipefail
