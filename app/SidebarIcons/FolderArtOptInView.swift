@@ -8,7 +8,6 @@ import UniformTypeIdentifiers
 struct FolderArtRequest: Identifiable {
     let id = UUID()
     let rowID: UUID
-    let folderName: String
     let folderPath: String
     /// The folder icon is on now, so the sheet offers Turn Off.
     let isOn: Bool

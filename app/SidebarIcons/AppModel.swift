@@ -74,10 +74,6 @@ final class AppModel {
         await reloadRows(from: manager)
     }
 
-    func add(folder: URL, image: URL) {
-        run { try await $0.add(folder: folder, image: image) }
-    }
-
     func applyNow() {
         run { try await $0.applyNow() }
     }
@@ -153,7 +149,7 @@ final class AppModel {
 
     func openFolderIcon(for row: MappingRow) {
         lastError = nil
-        folderArtRequest = FolderArtRequest(rowID: row.id, folderName: row.displayName, folderPath: row.folderPath,
+        folderArtRequest = FolderArtRequest(rowID: row.id, folderPath: row.folderPath,
                                             isOn: row.folderIconOptedIn)
     }
 
@@ -177,7 +173,7 @@ final class AppModel {
         guard let row = rows.first(where: { $0.folderPath == folderPath }) else { return }
         Task {
             if await folderNeedsConfirmation(folderPath) {
-                var request = FolderArtRequest(rowID: row.id, folderName: row.displayName, folderPath: row.folderPath,
+                var request = FolderArtRequest(rowID: row.id, folderPath: row.folderPath,
                                                isOn: row.folderIconOptedIn)
                 request.master = master
                 folderArtRequest = request

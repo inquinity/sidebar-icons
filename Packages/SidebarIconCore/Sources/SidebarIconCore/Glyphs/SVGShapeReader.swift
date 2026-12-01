@@ -16,8 +16,6 @@ public struct SVGShapes: Sendable, Equatable {
 
     public var shapes: [Shape]
     public var viewBox: ViewBox
-    /// The number of path commands, a rough measure of detail.
-    public var commandCount: Int
     /// Things that won't stop a build but may look poor in the sidebar.
     public var warnings: [String]
 
@@ -55,6 +53,7 @@ public enum SVGShapeReader {
     public static let maximumFileSize = 1_000_000
     static let detailWarningCommands = 400
 
+    // outskirts:ignore - used by the make-symbol-template tool, which the scan does not cover
     public static func read(contentsOf url: URL) throws -> SVGShapes {
         try read(try boundedData(contentsOf: url))
     }
@@ -111,7 +110,7 @@ public enum SVGShapeReader {
         guard !collector.shapes.isEmpty else { throw SVGReadError.emptySVG }
 
         let commands = collector.shapes.reduce(0) { $0 + commandCount($1.d) }
-        var result = SVGShapes(shapes: collector.shapes, viewBox: viewBox, commandCount: commands, warnings: [])
+        var result = SVGShapes(shapes: collector.shapes, viewBox: viewBox, warnings: [])
         if result.widthRatio > SymbolTemplateWriter.maximumWidthRatio {
             result.warnings.append("The drawing is much wider than tall, so it's scaled down to fit the sidebar and will look small.")
         } else if result.widthRatio < 0.8 {

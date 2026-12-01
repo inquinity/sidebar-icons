@@ -110,11 +110,6 @@ public struct FolderIconProvider: Sendable {
         try ledger.entries().first { $0.kind == .folderIcon && $0.target == folderPath }
     }
 
-    /// Every recorded folder icon.
-    public func entries() throws -> [OutsideChange] {
-        try ledger.entries().filter { $0.kind == .folderIcon }
-    }
-
     /// True when the folder shows the icon recorded in `entry` (nothing changed it since).
     public func isUnchanged(_ entry: OutsideChange) -> Bool {
         guard let recorded = entry.fingerprint else { return false }
