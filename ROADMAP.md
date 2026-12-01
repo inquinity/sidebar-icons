@@ -2,7 +2,7 @@
 
 Where Sidebar Icons is going, and what each step needs. This file is for planning: move items
 between sections, add dates and owners, and strike what you drop. Shipped changes are in
-[CHANGELOG.md](CHANGELOG.md); the detailed work lives in `specs/NNN-feature/`.
+the [release notes](docs/release-notes/); the detailed work lives in `specs/NNN-feature/`.
 
 ## Where we are
 
@@ -59,7 +59,7 @@ data format is one the app will keep reading. The gate comes from
 - [x] The 0.2.0-format message is retired (0.4.0): schema 1 is refused like any older schema.
 - [x] Verify on every macOS build you intend to support: 26B131 is the one build supported, and it is in `verifiedBuilds`.
 - [x] A full Reset All leftover audit on a Developer ID build: done on the notarized 0.4.0 (see specs/003-release-build/plan.md).
-- [x] README, PRIVATE_API.md and CHANGELOG reviewed against the shipped behavior (0.4.0, with an independent review).
+- [x] README, PRIVATE_API.md and the release notes reviewed against the shipped behavior (0.4.0, with an independent review).
 
 ## Candidates after 1.0.0
 
@@ -97,4 +97,4 @@ Out of bounds under the constitution, so they would need an amendment first:
 
 1. Pick the next milestone and move its items to a dated section here.
 2. Run `/speckit-specify` for each feature that needs a spec; link it from the item.
-3. When a release ships, move its items to the CHANGELOG and tick them here.
+3. When a release ships, its notes are already in `docs/release-notes/UNRELEASED.md`; tick the items here.

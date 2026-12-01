@@ -9,7 +9,10 @@ struct AboutView: View {
         let info = Bundle.main.infoDictionary
         let short = info?["CFBundleShortVersionString"] as? String ?? "?"
         let build = info?["CFBundleVersion"] as? String ?? "?"
-        return "Version \(short) (\(build))"
+        // "a.b.c build d"; a development build adds the commit it was built from (docs/RELEASING.md).
+        let commit = info?["SidebarIconsBuildCommit"] as? String ?? ""
+        let base = "Version \(short) build \(build)"
+        return commit.isEmpty ? base : "\(base) · \(commit)"
     }
 
     var body: some View {
