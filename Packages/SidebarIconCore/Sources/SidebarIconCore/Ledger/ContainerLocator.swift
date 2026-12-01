@@ -102,6 +102,7 @@ public struct ContainerLocator: Sendable {
     }
 
     /// Creates the root and `Icons/` if they are missing.
+    // outskirts:ignore - used by the spike app, which the scan does not cover (and by the tests)
     public func prepare() throws {
         try FileManager.default.createDirectory(at: iconsDirectory, withIntermediateDirectories: true)
     }

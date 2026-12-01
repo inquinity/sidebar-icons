@@ -28,7 +28,7 @@ import Testing
     @Test func scalesTheViewBoxHeightToTheBox() throws {
         // viewBox 10 20 50 200: scale 0.75; the top edge (y 20) lands 120 above the baseline.
         let drawing = SVGShapes(shapes: [.init(d: "M10 20H60V220Z", fillRule: "nonzero")],
-                                viewBox: .init(x: 10, y: 20, width: 50, height: 200), commandCount: 4, warnings: [])
+                                viewBox: .init(x: 10, y: 20, width: 50, height: 200), warnings: [])
         let template = SymbolTemplateWriter.template(for: drawing)
         #expect(template.contains(#"transform="matrix(0.750000 0 0 0.750000 -7.5000 -135.0000)""#))
         // Top: 20 × 0.75 − 135 = −120; bottom: 220 × 0.75 − 135 = 30.
@@ -42,7 +42,7 @@ import Testing
         // A 3:1 drawing spilled over the folder name in Finder (T034). viewBox 0 0 300 100:
         // height-scaling would give 1.5 (450 wide); the cap gives 187.5 / 300 = 0.625.
         let drawing = SVGShapes(shapes: [.init(d: "M0 20H300V80H0Z", fillRule: "nonzero")],
-                                viewBox: .init(x: 0, y: 0, width: 300, height: 100), commandCount: 5, warnings: [])
+                                viewBox: .init(x: 0, y: 0, width: 300, height: 100), warnings: [])
         let template = SymbolTemplateWriter.template(for: drawing)
         // Height 62.5 centred in the 150 box: top at −120 + 43.75 = −76.25.
         #expect(template.contains(#"transform="matrix(0.625000 0 0 0.625000 0.0000 -76.2500)""#))
@@ -54,7 +54,7 @@ import Testing
 
     @Test func escapesPathData() {
         let drawing = SVGShapes(shapes: [.init(d: #"M0 0 "&<"#, fillRule: "nonzero")],
-                                viewBox: .init(x: 0, y: 0, width: 1, height: 1), commandCount: 1, warnings: [])
+                                viewBox: .init(x: 0, y: 0, width: 1, height: 1), warnings: [])
         #expect(SymbolTemplateWriter.template(for: drawing).contains(#"d="M0 0 &quot;&amp;&lt;""#))
     }
 }

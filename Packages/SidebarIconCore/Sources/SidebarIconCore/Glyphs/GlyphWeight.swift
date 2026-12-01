@@ -15,8 +15,6 @@ public enum GlyphWeight {
         /// The width of the thin end of the strokes (the 10th percentile, weighted by length), as a
         /// percentage of the glyph's height.
         public var thinEnd: Double
-        /// The typical stroke width (the median), the same way.
-        public var typical: Double
 
         public var isHeavy: Bool { thinEnd > GlyphWeight.heavyThreshold }
     }
@@ -96,7 +94,7 @@ public enum GlyphWeight {
             }
             return 0
         }
-        return Measure(thinEnd: percentile(0.1), typical: percentile(0.5))
+        return Measure(thinEnd: percentile(0.1))
     }
 
     private static func format(_ value: Double) -> String {

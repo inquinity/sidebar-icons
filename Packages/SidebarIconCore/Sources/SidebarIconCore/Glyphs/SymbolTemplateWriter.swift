@@ -12,9 +12,6 @@ public enum SymbolTemplateWriter {
     public static let boxHeight = 150.0
     public static let boxTop = -120.0
 
-    /// The glyph IDs written; `actool` requires `Regular-M`.
-    public static let glyphIDs = weightLefts.map { "\($0.weight)-M" }
-
     /// The widest glyph, as a multiple of the box height. Finder draws a symbol at its own width,
     /// so a wider drawing would spill out of the sidebar's icon slot over the folder's name (T034:
     /// a 3:1 drawing did). Wider drawings are scaled down to this width and centred vertically;

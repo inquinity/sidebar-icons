@@ -2,18 +2,6 @@
   "v2" : {
     "entries" : [
       {
-        "file" : "app/SidebarIcons/FolderArtOptInView.swift",
-        "id" : "s:12SidebarIcons16FolderArtRequestV10folderNameSSvp",
-        "kind" : "var.instance",
-        "name" : "folderName"
-      },
-      {
-        "file" : "app/SidebarIcons/AppModel.swift",
-        "id" : "s:12SidebarIcons8AppModelC3add6folder5imagey10Foundation3URLV_AItF",
-        "kind" : "function.method.instance",
-        "name" : "add(folder:image:)"
-      },
-      {
         "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Providers/FolderIconProvider.swift",
         "id" : "s:15SidebarIconCore06FolderB5ErrorO",
         "kind" : "enum",
@@ -78,12 +66,6 @@
         "id" : "s:15SidebarIconCore06FolderB8ProviderV6writer6ledger16backupsDirectoryAcA0dB7Writing_p_AA11LedgerStoreV10Foundation3URLVtcfc",
         "kind" : "function.constructor",
         "name" : "init(writer:ledger:backupsDirectory:)"
-      },
-      {
-        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Providers/FolderIconProvider.swift",
-        "id" : "s:15SidebarIconCore06FolderB8ProviderV7entriesSayAA13OutsideChangeVGyKF",
-        "kind" : "function.method.instance",
-        "name" : "entries()"
       },
       {
         "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Providers/FolderIconProvider.swift",
@@ -314,12 +296,6 @@
         "name" : "init(container:)"
       },
       {
-        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Glyphs/GlyphWeight.swift",
-        "id" : "s:15SidebarIconCore11GlyphWeightO7MeasureV7typicalSdvp",
-        "kind" : "var.instance",
-        "name" : "typical"
-      },
-      {
         "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Ledger/LedgerStore.swift",
         "id" : "s:15SidebarIconCore11LedgerStoreV4File33_F98BA191B601679F7AB3F1ED3E30C393LLV13schemaVersionSivp",
         "kind" : "var.instance",
@@ -330,12 +306,6 @@
         "id" : "s:15SidebarIconCore11ResetReportV7FailureV6changeAA13OutsideChangeVvp",
         "kind" : "var.instance",
         "name" : "change"
-      },
-      {
-        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Providers/LaunchServicesOverrideProvider.swift",
-        "id" : "s:15SidebarIconCore12FavoriteItemV11displayNameSSvp",
-        "kind" : "var.instance",
-        "name" : "displayName"
       },
       {
         "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Icons/AssetImporter.swift",
@@ -386,18 +356,6 @@
         "name" : "convert(_:to:)"
       },
       {
-        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Providers/SidebarIconProvider.swift",
-        "id" : "s:15SidebarIconCore13MappingStatusV10folderPathSSvp",
-        "kind" : "var.instance",
-        "name" : "folderPath"
-      },
-      {
-        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Providers/SidebarIconProvider.swift",
-        "id" : "s:15SidebarIconCore13MappingStatusV4noteSSSgvp",
-        "kind" : "var.instance",
-        "name" : "note"
-      },
-      {
         "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Model/OutsideChange.swift",
         "id" : "s:15SidebarIconCore13OutsideChangeV10macOSBuildSSvp",
         "kind" : "var.instance",
@@ -432,12 +390,6 @@
         "id" : "s:15SidebarIconCore14MappingManagerC11updateGlyph_3svgAA12ActionResultV10Foundation4UUIDV_AH3URLVtYaKF",
         "kind" : "function.method.instance",
         "name" : "updateGlyph(_:svg:)"
-      },
-      {
-        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Glyphs/SVGShapeReader.swift",
-        "id" : "s:15SidebarIconCore14SVGShapeReaderO4read10contentsOfAA9SVGShapesV10Foundation3URLV_tKFZ",
-        "kind" : "function.method.static",
-        "name" : "read(contentsOf:)"
       },
       {
         "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Finder/FinderRestarter.swift",
@@ -482,12 +434,6 @@
         "name" : "AssetImportError"
       },
       {
-        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Ledger/ContainerLocator.swift",
-        "id" : "s:15SidebarIconCore16ContainerLocatorV7prepareyyKF",
-        "kind" : "function.method.instance",
-        "name" : "prepare()"
-      },
-      {
         "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Glyphs/AssetCatalogWriter.swift",
         "id" : "s:15SidebarIconCore18AssetCatalogWriterO",
         "kind" : "enum",
@@ -530,22 +476,10 @@
         "name" : "FinderRestartError"
       },
       {
-        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Providers/FinderSyncProvider.swift",
-        "id" : "s:15SidebarIconCore18FinderSyncProviderV",
-        "kind" : "struct",
-        "name" : "FinderSyncProvider"
-      },
-      {
         "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Icons/ICNSConverter.swift",
         "id" : "s:15SidebarIconCore19ICNSConversionErrorO",
         "kind" : "enum",
         "name" : "ICNSConversionError"
-      },
-      {
-        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Glyphs/SymbolTemplateWriter.swift",
-        "id" : "s:15SidebarIconCore20SymbolTemplateWriterO8glyphIDsSaySSGvpZ",
-        "kind" : "var.static",
-        "name" : "glyphIDs"
       },
       {
         "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Icons/OSTypeAllocator.swift",
@@ -597,12 +531,6 @@
       },
       {
         "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Providers/LaunchServicesOverrideProvider.swift",
-        "id" : "s:15SidebarIconCore30LaunchServicesOverrideProviderV5apply_6assetsAA11ApplyReportVSayAA0A7MappingVG_SayAA0B5AssetVGtYaKF",
-        "kind" : "function.method.instance",
-        "name" : "apply(_:assets:)"
-      },
-      {
-        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Providers/LaunchServicesOverrideProvider.swift",
         "id" : "s:15SidebarIconCore30LaunchServicesOverrideProviderV5resetAA11ResetReportVyYaKF",
         "kind" : "function.method.instance",
         "name" : "reset()"
@@ -624,12 +552,6 @@
         "id" : "s:15SidebarIconCore30LaunchServicesOverrideProviderV9mechanismSSvp",
         "kind" : "var.instance",
         "name" : "mechanism"
-      },
-      {
-        "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Glyphs/SVGShapeReader.swift",
-        "id" : "s:15SidebarIconCore9SVGShapesV12commandCountSivp",
-        "kind" : "var.instance",
-        "name" : "commandCount"
       }
     ]
   }
