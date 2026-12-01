@@ -20,6 +20,7 @@ public protocol SidebarIconProvider: Sendable {
 
 public struct MappingStatus: Sendable, Equatable {
     public var mappingID: UUID
+    // outskirts:ignore - read by the spike app's status report, which the scan does not cover
     public var folderPath: String
     public var folderExists: Bool
     /// How many Favorites resolve to `folderPath`: 0 means not in Favorites, more than 1 is a
@@ -27,6 +28,7 @@ public struct MappingStatus: Sendable, Equatable {
     public var favoriteCount: Int?
     /// The type code currently set on the Favorite, if the mechanism can read it.
     public var activeOverride: String?
+    // outskirts:ignore - read by the spike app's status report, which the scan does not cover
     public var note: String?
 
     public init(

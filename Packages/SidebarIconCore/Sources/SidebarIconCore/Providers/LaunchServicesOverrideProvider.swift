@@ -19,6 +19,7 @@ import Synchronization
 
 /// One Finder sidebar Favorite as read through `LSSharedFileList` (experiment B1).
 public struct FavoriteItem: Sendable, Equatable {
+    // outskirts:ignore - read by the spike app's favorites listing, which the scan does not cover
     public var displayName: String
     /// Standardized path of the resolved URL; nil for items that are not files (AirDrop, Recents).
     public var path: String?
@@ -98,6 +99,7 @@ public struct LaunchServicesOverrideProvider: SidebarIconProvider {
         }
     }
 
+    // outskirts:ignore - protocol witness the spike app calls, which the scan does not cover
     public func apply(_ mappings: [SidebarMapping], assets: [IconAsset]) async throws -> ApplyReport {
         try await apply(mappings, assets: assets, glyphs: [], assetsCar: nil)
     }

@@ -6,6 +6,7 @@ import Foundation
 /// The Finder Sync extension watches the mapped folders (`directoryURLs`), but the SDK has no
 /// per-folder sidebar-icon API, so `apply` and `reset` change nothing and say so. Experiment A1
 /// records what Finder shows while the extension is enabled.
+// outskirts:ignore - used by the spike app (spike/SidebarIconSpike), which the scan does not cover
 public struct FinderSyncProvider: SidebarIconProvider {
     public let mechanism = "finder-sync"
 
