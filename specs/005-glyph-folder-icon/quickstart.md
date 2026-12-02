@@ -11,7 +11,7 @@ Expected: all tests pass, including `GlyphFolderIconTests`.
 
 ## Manual checks
 
-Use the sample pairs in [`folder-icon/`](../../folder-icon/README.md).
+Use the sample pair in [`folder-icon/`](../../folder-icon/README.md).
 
 1. **Glyph with its icon**: Glyph Library → New Glyph…, name `dev.folder`, drawing
    `folder-icon/dev/glyph.svg`, art `folder-icon/dev/icon.png`. The row shows "Folder icon".
