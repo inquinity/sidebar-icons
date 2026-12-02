@@ -13,7 +13,7 @@ redrawing and is removed with the glyph. The existing Add Folder art step stays 
 art onto the glyph. No configuration schema bump."
 
 Background: [spec 004](../004-icon-groups/spec.md) (FR-010 to FR-015 govern the folder icon and
-are unchanged) and [`folder-icon/`](../../folder-icon/README.md), three sample glyph and icon pairs.
+are unchanged) and [`folder-icon/`](../../folder-icon/README.md), a sample glyph and icon pair (the set was three until 2026-12-02).
 
 **Owner decision (2026-11-28), amends 004 FR-017**: the Glyph Library and the applied folders are
 separate. Reset All undoes what the app *applied* (sidebar icons, mappings, folder icons, copied
@@ -186,12 +186,12 @@ library and can be applied again.
 
 ### Measurable Outcomes
 
-- **SC-001**: Each of the three sample pairs in `folder-icon/` can be set up (glyph and icon) in
+- **SC-001**: The sample pair in `folder-icon/` (originally three) can be set up (glyph and icon) in
   one pass through New Drawing…, with no later step needed to attach the icon.
 - **SC-002**: Mapping a folder to a glyph that has an icon takes no more steps than 0.4.0 plus
   one optional tick.
 - **SC-003**: With the option left unticked, no folder's contents, icon or modification date
-  changes (checked on the three samples).
+  changes (checked on the sample).
 - **SC-004**: A 0.4.0 configuration with glyphs opens in 0.5.0 with every glyph intact and no
   prompts.
 - **SC-005**: Deleting a glyph leaves no stored glyph icon behind, and after Reset All every
