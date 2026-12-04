@@ -530,6 +530,10 @@ stage_cask() {
     local_tap="$(brew --repository "$temporary_tap")"
     mkdir -p "${local_tap}/Casks"
     cp "$cask" "${local_tap}/Casks/${cask_name}.rb"
+    # The tap's audit exceptions (for example the pre-release allowlist) apply to the throwaway tap too.
+    if [[ -d "${tap_directory}/audit_exceptions" ]]; then
+        cp -R "${tap_directory}/audit_exceptions" "${local_tap}/audit_exceptions"
+    fi
     local audit_status=0
     brew audit --cask --strict --online "${temporary_tap}/${cask_name}" || audit_status=$?
     brew untap --force "$temporary_tap" >/dev/null 2>&1 || true
