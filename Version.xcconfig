@@ -4,4 +4,4 @@
 // one, it never goes down, and it has no tie to the version. `just release` commits the next reading here;
 // development builds count outside this file (scripts/build-id).
 MARKETING_VERSION = 0.5.4
-CURRENT_PROJECT_VERSION = 9
+CURRENT_PROJECT_VERSION = 13
