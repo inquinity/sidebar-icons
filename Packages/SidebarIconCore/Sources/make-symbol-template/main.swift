@@ -2,7 +2,8 @@ import Foundation
 import SidebarIconCore
 
 /// The manual process's helper (004 research D4b, contracts/glyph-builder.md): turns a plain SVG
-/// drawn with filled shapes into an SF Symbols custom-symbol template for Import Glyph….
+/// drawn with filled shapes into an SF Symbols custom-symbol template for
+/// New Glyph ▸ From Symbol Template….
 ///
 /// Exit codes: 0 written; 64 usage error; 65 the drawing was refused; 73 the output can't be written.
 
@@ -16,7 +17,7 @@ let usage = """
 
     Reads a drawing made of filled shapes (path, rect, circle, ellipse, polygon) and writes a
     symbol template with Ultralight-M, Regular-M and Black-M glyphs, sized like the system
-    glyphs. Then use Import Glyph… in Sidebar Icons.
+    glyphs. Then use New Glyph ▸ From Symbol Template… in Sidebar Icons.
     """
 
 let arguments = Array(CommandLine.arguments.dropFirst())

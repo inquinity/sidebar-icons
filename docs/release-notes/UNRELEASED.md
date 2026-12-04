@@ -7,4 +7,6 @@ scripts/compose-release-notes.sh builds <version>.md from this file; this commen
 are dropped.
 -->
 
-_(nothing yet)_
+- The Glyph Library's two create buttons are now one **New Glyph** menu. **From SVG Drawing…** is the
+  usual choice and opens the wizard; **From Symbol Template…** (formerly Import Glyph…) is marked as
+  the advanced route. **New Drawing…** is now **Replace Drawing…**, which says what it does.

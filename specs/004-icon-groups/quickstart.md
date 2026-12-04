@@ -41,12 +41,12 @@ scripts/release.sh build --dry-run
 **Story 2, manual process**
 3. Follow icon-specification.md "Manual process": `swift run make-symbol-template` turns the filled
    SVG into a template; the stroked SVG is refused with the Outline Stroke guidance.
-4. Import Glyph… with a name and the template: the glyph shows outline blue at system size within
+4. New Glyph ▸ From Symbol Template… with a name and the template: the glyph shows outline blue at system size within
    30 s (SC-002, SC-004); the whole procedure takes under 5 minutes (SC-006).
 5. Import a new version under the same name: it replaces the old glyph without a Finder restart.
 
 **Story 3, wizard**
-6. Without Xcode selected (or simulate `toolUnavailable`): New Glyph… shows the "Custom Glyphs Use
+6. Without Xcode selected (or simulate `toolUnavailable`): New Glyph ▸ From SVG Drawing… shows the "Custom Glyphs Use
    Xcode" message with Close, and the wizard does not open.
 7. A plain filled SVG builds through the wizard; previews show the warnings; 20 other custom
    mappings keep their glyphs when one changes.

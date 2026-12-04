@@ -36,10 +36,11 @@ Opened with **View › Glyph Library** (⌘2) or the **Glyph Library** button in
 
 - A list of custom glyphs: tinted 20 pt preview, name, and how many folders use it. The selected
   glyph is previewed at 16 and 20 pt on light and dark sidebar swatches.
-- **New Glyph…** opens the wizard (no folder, so no folder-art step); the new glyph is selected.
-- **Import Glyph…** (sheet): name, **Choose Template…** / **Change Template…**, Import. An existing
+- **New Glyph** (menu): **From SVG Drawing…** opens the wizard (no folder, so no folder-art step);
+  the new glyph is selected. **From Symbol Template…** is the advanced route.
+- **From Symbol Template…** (sheet titled Import Symbol Template): name, **Choose Template…** / **Change Template…**, Import. An existing
   name gets a new version.
-- **New Drawing…** (also in the row's context menu): the wizard for a new version of the selected
+- **Replace Drawing…** (also in the row's context menu): the wizard for a new version of the selected
   glyph.
 - **Delete…**: confirmation; a glyph in use says how many folders use it, and they get the
   standard folder glyph.
@@ -61,7 +62,7 @@ with a **Close** button, and nothing opens.
 | 4 Preview | Tinted glyph at 16/20 pt, light and dark, next to a system glyph for size comparison; below that, "At sidebar size, enlarged": the drawing and the system folder at 32 px, enlarged without smoothing |
 | 5 Build | Progress; the glyph is saved once the build succeeds. From the style picker it is applied to the folder |
 
-New Drawing… shows only Drawing, Preview and Build.
+Replace Drawing… shows only Drawing, Preview and Build.
 
 ## Folder icon opt-in (sheet)
 
