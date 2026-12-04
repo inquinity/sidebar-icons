@@ -13,11 +13,11 @@ Expected: all tests pass, including `GlyphFolderIconTests`.
 
 Use the sample pair in [`folder-icon/`](../../folder-icon/README.md).
 
-1. **Glyph with its icon**: Glyph Library → New Glyph…, name `dev.folder`, drawing
+1. **Glyph with its icon**: Glyph Library → New Glyph ▸ From SVG Drawing…, name `dev.folder`, drawing
    `folder-icon/dev/glyph.svg`, art `folder-icon/dev/icon.png`. The row shows "Folder icon".
 2. **Replace and remove**: select the row → Folder Icon… → choose another PNG; then Remove. The
    row's badge follows; the glyph's drawing does not change.
-3. **Redraw keeps it**: add the icon again, then New Drawing… with the same SVG. The badge stays.
+3. **Redraw keeps it**: add the icon again, then Replace Drawing… with the same SVG. The badge stays.
 4. **Offered, ticked (0.5.2; unticked before)**: Add Folder for `~/dev`, Custom Glyph tab, choose `dev.folder`. The tick
    "Also use dev.folder's folder icon" is ticked. Untick it and Apply: the folder is
    unchanged (no `Icon\r`, modification date the same).
@@ -40,7 +40,7 @@ Checks 1–7 and 9 passed in the running app; check 8 was not run (it would over
 config; `ConfigStoreTests`/`GlyphFolderIconTests` cover it).
 
 - 1–3: New Glyph with art shows "Folder icon"; Folder Icon… replaces, removes and re-adds it
-  without touching the drawing; New Drawing… with the same SVG keeps the badge.
+  without touching the drawing; Replace Drawing… with the same SVG keeps the badge.
 - 4: Add Folder offers "Also use <glyph>'s folder icon", unticked; applying unticked left `~/dev`
   alone (no `Icon\r`, same modification date). No tick is offered for a glyph with no icon.
 - 5: Ticked, `~/dev` got `Icon\r`; Turn Off removed it and the Finder metadata.

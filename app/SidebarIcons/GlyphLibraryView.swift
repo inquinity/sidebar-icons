@@ -33,8 +33,9 @@ extension View {
 }
 
 /// The Glyph Library window (contracts/ui.md): every custom glyph, with sidebar previews and how
-/// many folders use it. New Glyph… opens the wizard, Import Glyph… takes a symbol template,
-/// New Drawing… gives the selected glyph a new version, and Delete… removes it.
+/// many folders use it. The New Glyph menu offers From SVG Drawing… (the wizard) and From Symbol
+/// Template… (an advanced import), Replace Drawing… gives the selected glyph a new version, and
+/// Delete… removes it.
 struct GlyphLibraryView: View {
     @Bindable var model: AppModel
 
@@ -65,7 +66,7 @@ struct GlyphLibraryView: View {
                 ContentUnavailableView {
                     Label("No glyphs yet", systemImage: "square.stack")
                 } description: {
-                    Text("New Glyph… turns an SVG drawing into a glyph that any folder can use.")
+                    Text("New Glyph ▸ From SVG Drawing… turns a drawing into a glyph that any folder can use.")
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
@@ -81,7 +82,7 @@ struct GlyphLibraryView: View {
                     .tag(glyph.id)
                     .contextMenu {
                         Group {
-                            Button("New Drawing…") { openWizard(updating: glyph) }
+                            Button("Replace Drawing…") { openWizard(updating: glyph) }
                             Button(glyph.folderArtFileName == nil ? "Add Folder Icon…" : "Replace Folder Icon…") {
                                 chooseFolderIcon(for: glyph)
                             }
@@ -99,11 +100,15 @@ struct GlyphLibraryView: View {
             }
             Divider()
             HStack {
-                Button("New Glyph…", systemImage: "plus") { openWizard(updating: nil) }
-                Button("Import Glyph…") { openImport() }
+                Menu("New Glyph", systemImage: "plus") {
+                    Button("From SVG Drawing…") { openWizard(updating: nil) }
+                    Button("From Symbol Template… (advanced)") { openImport() }
+                }
+                .fixedSize()
+                .help("From SVG Drawing… is the usual way. From Symbol Template… is for advanced users.")
                 Spacer()
                 if model.busy { ProgressView().controlSize(.small) }
-                Button("New Drawing…") { if let selected { openWizard(updating: selected) } }
+                Button("Replace Drawing…") { if let selected { openWizard(updating: selected) } }
                     .disabled(selected == nil)
                 Menu("Folder Icon…") {
                     Button(selected?.folderArtFileName == nil ? "Choose Art…" : "Replace Art…") {
@@ -218,7 +223,7 @@ struct GlyphLibraryView: View {
     }
 }
 
-/// Import Glyph…: a name and a symbol template from make-symbol-template or the SF Symbols app
+/// New Glyph ▸ From Symbol Template…: a name and a symbol template from make-symbol-template or the SF Symbols app
 /// (icon-specification.md, Manual process).
 private struct ImportGlyphSheet: View {
     let model: AppModel
@@ -232,8 +237,8 @@ private struct ImportGlyphSheet: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Import Glyph").font(.headline)
-            Text("A symbol template from make-symbol-template or the SF Symbols app, with a Regular-M glyph.")
+            Text("Import Symbol Template").font(.headline)
+            Text("Advanced: a symbol template from make-symbol-template or the SF Symbols app, with a Regular-M glyph. To make a glyph from a plain SVG drawing, use New Glyph ▸ From SVG Drawing… instead.")
                 .font(.callout).foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             TextField("Glyph name, for example git-repo", text: $name)

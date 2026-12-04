@@ -90,7 +90,7 @@ struct GlyphWizard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
-            Text(updating.map { "New Drawing for \($0.name)" } ?? "New Glyph").font(.headline)
+            Text(updating.map { "Replace Drawing for \($0.name)" } ?? "New Glyph").font(.headline)
             stepIndicator
             Group {
                 switch step {

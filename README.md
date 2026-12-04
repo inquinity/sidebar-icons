@@ -90,11 +90,11 @@ Using it:
    **Remove…** and **Re-point…**.
 
 **Custom glyphs.** The **Glyph Library** window (View › Glyph Library, or the button in the main
-window) holds the glyphs you make. **New Glyph…** opens a wizard that asks for a name and an
-outline drawing (an SVG of filled shapes), previews it at sidebar size and builds it; **Import
-Glyph…** takes a symbol template you made yourself; **New Drawing…** and **Delete…** manage
-existing glyphs. A glyph can also keep a **folder icon** (full-colour art for the folder itself in
-Finder windows): choose it as an optional step of **New Glyph…**, or add, replace or remove it
+window) holds the glyphs you make. **New Glyph ▸ From SVG Drawing…** opens a wizard that asks for
+a name and an outline drawing (an SVG of filled shapes), previews it at sidebar size and builds
+it; **New Glyph ▸ From Symbol Template…** is the advanced route for a symbol template you made
+yourself; **Replace Drawing…** and **Delete…** manage existing glyphs. A glyph can also keep a **folder icon** (full-colour art for the folder itself in
+Finder windows): choose it as an optional step of **From SVG Drawing…**, or add, replace or remove it
 later with **Folder Icon…** on the glyph's row. It is never applied without the option: on a
 folder's **Custom glyph** tab, a glyph that has one shows "Also use … folder icon" with its
 explanation, ticked when you choose the glyph; untick it to leave the folder alone. On

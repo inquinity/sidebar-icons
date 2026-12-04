@@ -35,5 +35,5 @@
   markers were needed.
 - The "no schema bump" requirement (FR-009) names a stored-data property because the owner set it
   as a user-visible constraint: 0.4.0 users must not be asked to Reset All.
-- Where this spec says "Glyph Library", "New Drawing…" and "Add Folder" it uses the app's own
+- Where this spec says "Glyph Library", "New Drawing…" (now Replace Drawing…) and "Add Folder" it uses the app's own
   screen names, not implementation terms.

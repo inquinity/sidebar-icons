@@ -124,7 +124,7 @@ public enum SidebarIconError: Error, Sendable, Equatable {
         case .overrideNotCleared(let path, let code):
             "The sidebar override \(code) on \(path) could not be removed; it is still recorded."
         case .glyphUnavailable(let path):
-            "Build the glyph for \(path) with New Drawing… or Import Glyph… in the Glyph Library (Xcode's asset tool)."
+            "Build the glyph for \(path) with Replace Drawing… or New Glyph ▸ From SVG Drawing… in the Glyph Library (Xcode's asset tool)."
         case .assetConversionFailed(let id):
             "The image for asset \(id) could not be converted to an icon."
         case .ledgerIOFailed(let detail):
