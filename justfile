@@ -28,7 +28,7 @@ test *args:
 
 # shellcheck every script, and check the shared files are current.
 lint:
-    shellcheck scripts/*.sh scripts/app-icon/*.sh scripts/ver scripts/build-num scripts/build-id scripts/conventions-check
+    shellcheck scripts/*.sh scripts/app-icon/*.sh scripts/ver scripts/build-num scripts/build-id scripts/conventions-check scripts/local-secret
     scripts/conventions-check
 
 # Unused-code scan with outskirts (brew install tiny-earth-moon/tap/outskirts); new findings fail. See docs/dead-code-notes.md.
