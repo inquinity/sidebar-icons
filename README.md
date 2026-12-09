@@ -117,7 +117,8 @@ The [004 quickstart](specs/004-icon-groups/quickstart.md) has the manual checkli
 Release builds are signed with Developer ID and notarized, so they open on any Mac running macOS 27.
 The first time, macOS still asks for the usual confirmation for an app downloaded or copied from
 elsewhere. To make one (needs the Developer ID Application certificate and a notarytool
-keychain profile named in a git-ignored `Secrets.xcconfig` as `NOTARY_PROFILE = <profile>`):
+keychain profile named in a git-ignored `Secrets.xcconfig` as `NOTARY_PROFILE = <profile>`, as
+`Secrets.xcconfig.example` shows):
 
 ```bash
 just release            # new build number, release notes, signed tag

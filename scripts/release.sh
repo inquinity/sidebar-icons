@@ -9,11 +9,11 @@
 # app with LICENSE and PRIVATE_API.md, ready to copy to another Mac. The stages after it change something
 # outside this Mac and do nothing without --go. The version and build number are in Version.xcconfig.
 #
-# The notary profile (a `xcrun notarytool store-credentials` keychain profile) comes from
-# SIDEBARICONS_NOTARY_PROFILE or NOTARY_PROFILE in the local, git-ignored Secrets.xcconfig. The signing
-# identity comes from SIDEBARICONS_SIGNING_IDENTITY, SIGNING_IDENTITY in Secrets.xcconfig, or the keychain's
-# only "Developer ID Application" identity. The script never prints or logs either (a failed build's log
-# excerpt has signing lines removed); it refuses to run with xtrace, which would show them.
+# The notary profile (a `xcrun notarytool store-credentials` keychain profile) is NOTARY_PROFILE and the signing
+# identity is SIGNING_IDENTITY, each read by scripts/local-secret from the environment, else from the local,
+# git-ignored Secrets.xcconfig (see Secrets.xcconfig.example); the identity can also be the keychain's
+# only "Developer ID Application" identity. There is no default. The script never prints or logs either (a failed
+# build's log excerpt has signing lines removed); it refuses to run with xtrace, which would show them.
 #
 # Usage: scripts/release.sh <stage> [--dry-run] [--go] [--tap DIR] [--help]
 
@@ -73,8 +73,8 @@ usage() {
     print_colored "$COLOR_YELLOW" "  cask      (--go --tap DIR) bump the cask in the tap clone from the published asset, audit it, commit it (not pushed)"
     print_colored "$COLOR_YELLOW" "  record    commit the next revision as the new target version"
     print_colored "$COLOR_YELLOW" "  --dry-run with check: list every unmet gate; with build: sign ad hoc, contact nothing"
-    print_colored "$COLOR_YELLOW" "Credentials: SIDEBARICONS_NOTARY_PROFILE / NOTARY_PROFILE and optionally SIDEBARICONS_SIGNING_IDENTITY /"
-    print_colored "$COLOR_YELLOW" "SIGNING_IDENTITY, from the environment or the git-ignored Secrets.xcconfig. Never printed."
+    print_colored "$COLOR_YELLOW" "Credentials: NOTARY_PROFILE and, optionally, SIGNING_IDENTITY, from the environment or the git-ignored"
+    print_colored "$COLOR_YELLOW" "Secrets.xcconfig (see Secrets.xcconfig.example). No default. Never printed."
 }
 
 die() {
@@ -164,41 +164,30 @@ recorded_sha256() { awk '{print $1}' "${zip_path}.sha256"; }
 
 # --- Credentials (never printed) ---------------------------------------------------------------------
 
-# A value from the local, git-ignored Secrets.xcconfig, or nothing.
-local_secret() {
-    local secrets="${repository_root}/Secrets.xcconfig"
-    [[ -f "$secrets" ]] || return 0
-    awk -F' *= *' -v key="$1" '$1 == key { print $2; exit }' "$secrets"
-}
-
+# SIGNING_IDENTITY and NOTARY_PROFILE come from scripts/local-secret: the environment, else the git-ignored
+# Secrets.xcconfig, and for the identity alone the keychain's only "Developer ID Application" identity. No default.
 resolve_signing_identity() {
-    [[ -n "${SIDEBARICONS_SIGNING_IDENTITY:-}" ]] && return 0
-    SIDEBARICONS_SIGNING_IDENTITY="$(local_secret SIGNING_IDENTITY)"
-    if [[ -z "$SIDEBARICONS_SIGNING_IDENTITY" ]]; then
-        local identities
-        identities="$(security find-identity -v -p codesigning 2>/dev/null \
-            | sed -n 's/.*"\(Developer ID Application: .*\)"$/\1/p' | sort -u)"
-        [[ "$(grep -c . <<<"$identities")" == "1" ]] && SIDEBARICONS_SIGNING_IDENTITY="$identities"
-    fi
+    [[ -n "${SIGNING_IDENTITY:-}" ]] && return 0
+    SIGNING_IDENTITY="$("${repository_root}/scripts/local-secret" --signing-identity 2>/dev/null)" || SIGNING_IDENTITY=""
     return 0
 }
 
 resolve_notary_profile() {
-    [[ -n "${SIDEBARICONS_NOTARY_PROFILE:-}" ]] && return 0
-    SIDEBARICONS_NOTARY_PROFILE="$(local_secret NOTARY_PROFILE)"
+    [[ -n "${NOTARY_PROFILE:-}" ]] && return 0
+    NOTARY_PROFILE="$("${repository_root}/scripts/local-secret" NOTARY_PROFILE 2>/dev/null)" || NOTARY_PROFILE=""
     return 0
 }
 
 signing_identity_usable() {
     resolve_signing_identity
-    [[ -n "${SIDEBARICONS_SIGNING_IDENTITY:-}" ]] || return 1
-    security find-identity -v -p codesigning 2>/dev/null | grep -qF "\"${SIDEBARICONS_SIGNING_IDENTITY}\""
+    [[ -n "${SIGNING_IDENTITY:-}" ]] || return 1
+    security find-identity -v -p codesigning 2>/dev/null | grep -qF "\"${SIGNING_IDENTITY}\""
 }
 
 notary_profile_usable() {
     resolve_notary_profile
-    [[ -n "${SIDEBARICONS_NOTARY_PROFILE:-}" ]] || return 1
-    xcrun notarytool history --keychain-profile "$SIDEBARICONS_NOTARY_PROFILE" >/dev/null 2>&1
+    [[ -n "${NOTARY_PROFILE:-}" ]] || return 1
+    xcrun notarytool history --keychain-profile "$NOTARY_PROFILE" >/dev/null 2>&1
 }
 
 # --- Gates -----------------------------------------------------------------------------------------
@@ -274,8 +263,8 @@ stage_build() {
     else
         tree_is_clean || die "the working tree is not clean: commit first, then run check again"
         tag_is_signed_on_head || die "${tag} is not a signed tag on HEAD: run the check stage"
-        signing_identity_usable || die "no usable Developer ID Application identity: set SIGNING_IDENTITY in Secrets.xcconfig"
-        signing_overrides=(CODE_SIGN_IDENTITY="$SIDEBARICONS_SIGNING_IDENTITY")
+        signing_identity_usable || die "no usable Developer ID Application identity: set SIGNING_IDENTITY in the environment or in Secrets.xcconfig"
+        signing_overrides=(CODE_SIGN_IDENTITY="$SIGNING_IDENTITY")
     fi
 
     print_colored "$COLOR_BRIGHTYELLOW" "Building Sidebar Icons ${version} (Release)..."
@@ -361,7 +350,7 @@ make_zip() {
 
 stage_notarize() {
     require_file "$zip_path" build
-    notary_profile_usable || die "no usable notary profile: set NOTARY_PROFILE in Secrets.xcconfig to a notarytool keychain profile"
+    notary_profile_usable || die "no usable notary profile: set NOTARY_PROFILE in the environment or in Secrets.xcconfig to a notarytool keychain profile"
     local details
     details="$(codesign -dvv "${payload}/${app_name}" 2>&1)"
     if ! { grep -q "Authority=Developer ID Application" <<<"$details" && grep -qx "TeamIdentifier=${team_identifier}" <<<"$details"; }; then
@@ -369,14 +358,14 @@ stage_notarize() {
     fi
     print_colored "$COLOR_BRIGHTYELLOW" "Submitting ${zip_name} to Apple's notary service (waiting up to 30 minutes)..."
     local result="${artifact_directory}/notarization.json"
-    xcrun notarytool submit "$zip_path" --keychain-profile "$SIDEBARICONS_NOTARY_PROFILE" --wait --timeout 30m \
+    xcrun notarytool submit "$zip_path" --keychain-profile "$NOTARY_PROFILE" --wait --timeout 30m \
         --output-format json >"$result" || true
     local status submission
     status="$(plutil -extract status raw -o - "$result" 2>/dev/null || printf 'unknown')"
     submission="$(plutil -extract id raw -o - "$result" 2>/dev/null || printf 'unknown')"
     if [[ "$status" != "Accepted" ]]; then
         if [[ "$submission" != "unknown" ]]; then
-            xcrun notarytool log "$submission" --keychain-profile "$SIDEBARICONS_NOTARY_PROFILE" || true
+            xcrun notarytool log "$submission" --keychain-profile "$NOTARY_PROFILE" || true
         fi
         die "notarization ended with status \"${status}\" (submission ${submission})"
     fi
