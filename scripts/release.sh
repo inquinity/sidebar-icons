@@ -518,7 +518,9 @@ stage_cask() {
     if brew help trust >/dev/null 2>&1; then brew trust --tap "$temporary_tap" >/dev/null; fi
     local_tap="$(brew --repository "$temporary_tap")"
     mkdir -p "${local_tap}/Casks"
-    cp "$cask" "${local_tap}/Casks/${cask_name}.rb"
+    # Every cask of the tap goes in, not only this one: brew fails a tap whose pre-release allowlist names a
+    # cask it does not have (belvedere@dev, for one). Only this cask is audited.
+    cp "${tap_directory}"/Casks/*.rb "${local_tap}/Casks/"
     # The tap's audit exceptions (for example the pre-release allowlist) apply to the throwaway tap too.
     if [[ -d "${tap_directory}/audit_exceptions" ]]; then
         cp -R "${tap_directory}/audit_exceptions" "${local_tap}/audit_exceptions"
