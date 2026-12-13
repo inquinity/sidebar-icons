@@ -219,7 +219,7 @@ resolve_notary_profile() {
 signing_identity_usable() {
     resolve_signing_identity
     [[ -n "${SIGNING_IDENTITY:-}" ]] || return 1
-    security find-identity -v -p codesigning 2>/dev/null | grep -qF "\"${SIGNING_IDENTITY}\""
+    grep -qF "\"${SIGNING_IDENTITY}\"" <<<"$(security find-identity -v -p codesigning 2>/dev/null)"
 }
 
 notary_profile_usable() {
@@ -348,7 +348,7 @@ stage_build() {
     # Only system libraries, and none for networking or private frameworks (Constitution I).
     local libraries
     libraries="$(otool -L "$executable" | tail -n +2 | awk '{print $1}')"
-    if grep -vE '^(/usr/lib/|/System/Library/Frameworks/)' <<<"$libraries" | grep -q .; then
+    if [[ -n "$(grep -vE '^(/usr/lib/|/System/Library/Frameworks/)' <<<"$libraries" || true)" ]]; then
         die "the app links a library outside /usr/lib and /System/Library/Frameworks"
     fi
     if grep -qE 'Network\.framework|CFNetwork|WebKit|NetworkExtension|libcurl|PrivateFrameworks' <<<"$libraries"; then
