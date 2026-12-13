@@ -132,6 +132,20 @@ macOS build other than the verified one, the window shows a non-blocking warning
 that publish (`push`, `draft`, `publish`, `cask`) need `--go`; [docs/RELEASING.md](docs/RELEASING.md)
 has the whole procedure.
 
+**Dev builds.** To try changes before they are released, install the `sidebar-icons@dev` cask in
+place of `sidebar-icons`: it follows whichever is newer, the latest release or the latest dev build.
+Dev builds are signed and notarized like releases, appear as pre-releases on the Releases page, and
+show their commit in About (`0.5.5 build 21 · 1a2b3c4`). Both casks install the same app, so only one
+can be installed at a time, and your configuration carries across a switch:
+
+```bash
+brew uninstall --cask sidebar-icons
+brew install --cask inquinity/tap/sidebar-icons@dev
+```
+
+To publish one, `just release --dev` makes only the signed tag `dev-<version>-<n>`; then each stage
+runs with `--dev` (`just publish build --dev`, and so on).
+
 Anyone without the Developer ID certificate can still build and run the Debug configuration from
 Xcode.
 

@@ -15,7 +15,13 @@
 # only "Developer ID Application" identity. There is no default. The script never prints or logs either (a failed
 # build's log excerpt has signing lines removed); it refuses to run with xtrace, which would show them.
 #
-# Usage: scripts/release.sh <stage> [--dry-run] [--go] [--tap DIR] [--help]
+# --dev runs the same stages for a published dev build (docs/RELEASING.md, "Dev track"): named by the signed
+# tag dev-<version>-<n> that `just release --dev` put on HEAD, built and notarized like a release but stamped
+# with its build number and commit, published as a GitHub pre-release that is never Latest, pushed as the tag
+# alone, and written only into the sidebar-icons@dev cask. A release's `cask` stage writes sidebar-icons@dev
+# too, so dev-track Macs move on to the release. `record` is not used for a dev build.
+#
+# Usage: scripts/release.sh <stage> [--dev] [--dry-run] [--go] [--tap DIR] [--help]
 
 # shellcheck disable=SC2034  # the palette is shared by every script; not every colour is used
 set -euo pipefail
@@ -49,11 +55,13 @@ team_identifier="45GJWJVQN2"
 app_group="${team_identifier}.${bundle_identifier}"
 release_repository="inquinity/sidebar-icons"
 cask_name="sidebar-icons"
+dev_cask_name="sidebar-icons@dev"
 stages="check build notarize verify push draft publish cask record"
 local_stages="check build notarize verify"
 
 stage=""
 dry_run=false
+dev=false
 go=false
 tap_directory=""
 dry_run_note=""
@@ -61,7 +69,7 @@ temporary_directory=""
 unmet_gates=0
 
 usage() {
-    print_colored "$COLOR_YELLOW" "Usage: scripts/release.sh <stage> [--dry-run] [--go] [--tap DIR] [--help]"
+    print_colored "$COLOR_YELLOW" "Usage: scripts/release.sh <stage> [--dev] [--dry-run] [--go] [--tap DIR] [--help]"
     print_colored "$COLOR_YELLOW" "Stages, in order (or \"all\" for ${local_stages}): ${stages}"
     print_colored "$COLOR_YELLOW" "  check     clean tree, signed tag on HEAD, release commit, notes, tests, lint, conventions, identity, notary profile"
     print_colored "$COLOR_YELLOW" "  build     Release build signed with Developer ID; signature, entitlement and linkage checks; zip and SHA-256"
@@ -70,8 +78,10 @@ usage() {
     print_colored "$COLOR_YELLOW" "  push      (--go) push main and the tag to origin; refuses a tag that fails git tag -v"
     print_colored "$COLOR_YELLOW" "  draft     (--go) create the GitHub Release as a draft with the zip and its SHA-256 attached"
     print_colored "$COLOR_YELLOW" "  publish   (--go) check the draft's download against the recorded SHA-256, then make it public"
-    print_colored "$COLOR_YELLOW" "  cask      (--go --tap DIR) bump the cask in the tap clone from the published asset, audit it, commit it (not pushed)"
+    print_colored "$COLOR_YELLOW" "  cask      (--go --tap DIR) bump ${cask_name} and ${dev_cask_name} (only ${dev_cask_name} with --dev) from the published asset, audit, commit (not pushed)"
     print_colored "$COLOR_YELLOW" "  record    commit the next revision as the new target version"
+    print_colored "$COLOR_YELLOW" "  --dev     a published dev build, named by the signed tag dev-<version>-<n> on HEAD (just release --dev):"
+    print_colored "$COLOR_YELLOW" "            pre-release, tag-only push, only ${dev_cask_name}; no record"
     print_colored "$COLOR_YELLOW" "  --dry-run with check: list every unmet gate; with build: sign ad hoc, contact nothing"
     print_colored "$COLOR_YELLOW" "Credentials: NOTARY_PROFILE and, optionally, SIGNING_IDENTITY, from the environment or the git-ignored"
     print_colored "$COLOR_YELLOW" "Secrets.xcconfig (see Secrets.xcconfig.example). No default. Never printed."
@@ -82,7 +92,20 @@ die() {
     exit 1
 }
 
+# The cask stage lists the tap files it has changed and the throwaway tap it made, and clears both lists once
+# its commit lands; on any other way out, die or a failed command, the tap clone is put back as it was.
+tap_files_to_restore=()
+temporary_tap_to_remove=""
 cleanup() {
+    local file
+    for file in ${tap_files_to_restore[@]+"${tap_files_to_restore[@]}"}; do
+        git -C "$tap_directory" reset -q -- "$file" 2>/dev/null || true
+        git -C "$tap_directory" checkout -q -- "$file" 2>/dev/null || true
+    done
+    if [[ -n "$temporary_tap_to_remove" ]]; then
+        brew untap --force "$temporary_tap_to_remove" >/dev/null 2>&1 || true
+        if brew help trust >/dev/null 2>&1; then brew untrust --tap "$temporary_tap_to_remove" >/dev/null 2>&1 || true; fi
+    fi
     if [[ -n "$temporary_directory" && -d "$temporary_directory" ]]; then
         rm -rf "$temporary_directory"
     fi
@@ -96,6 +119,7 @@ while (($# > 0)); do
         --help|-h) usage; exit 0 ;;
         --dry-run|-n) dry_run=true; dry_run_note=" (dry run)"; shift ;;
         --go) go=true; shift ;;
+        --dev) dev=true; shift ;;
         --tap) tap_directory="${2:?--tap needs the folder of the local tap clone}"; shift 2 ;;
         -*) usage; die "unknown option: $1" ;;
         *)
@@ -122,13 +146,27 @@ build_number="$(git show HEAD:Version.xcconfig | awk -F' *= *' '$1 == "CURRENT_P
 [[ "$build_number" =~ ^[0-9]+$ ]] || die "no build number in Version.xcconfig at HEAD"
 release_subject="Release ${version} build ${build_number}"
 notes_file="${repository_root}/docs/release-notes/${version}.md"
+release_title="Sidebar Icons ${version}"
+artifact_label="$version"
+# A published dev build is named by the one signed tag dev-<version>-<n> on HEAD; <n> is its build number.
+if "$dev"; then
+    [[ "$stage" != "record" ]] || die "record is not used for a dev build: the target version does not move"
+    dev_tags="$(git tag --points-at HEAD --list "dev-${version}-*")"
+    [[ "$(grep -c . <<<"$dev_tags" || true)" == 1 ]] \
+        || die "a --dev stage needs exactly one tag dev-${version}-<n> on HEAD: run just release --dev first"
+    [[ "$dev_tags" =~ ^dev-[0-9]+\.[0-9]+\.[0-9]+-([0-9]+)$ ]] || die "${dev_tags} is not a dev-<version>-<n> tag"
+    tag="$dev_tags"
+    build_number="${BASH_REMATCH[1]}"
+    release_title="Sidebar Icons ${version} build ${build_number} (dev build)"
+    artifact_label="${version}-${build_number}"
+fi
 # Working files stay in build.noindex; verify copies the finished zip to dist/.
-artifact_directory="${repository_root}/build.noindex/release/${version}"
+artifact_directory="${repository_root}/build.noindex/release/${artifact_label}"
 "$dry_run" && artifact_directory="${artifact_directory}-dry-run"
 payload="${artifact_directory}/payload"
 derived_data="${repository_root}/build.noindex/DerivedData"
 "$dry_run" && derived_data="${derived_data}-dry-run"
-zip_name="sidebar-icons-${version}.zip"
+zip_name="sidebar-icons-${artifact_label}.zip"
 zip_path="${artifact_directory}/${zip_name}"
 procedure_log="${artifact_directory}/release.log"
 mkdir -p "$artifact_directory"
@@ -210,6 +248,8 @@ head_is_release_commit() { [[ "$(git log -1 --format=%s)" == "$release_subject" 
 
 release_notes_exist() { [[ -s "$notes_file" ]]; }
 
+notes_compose() { scripts/compose-release-notes.sh --check >/dev/null; }
+
 dead_code_is_clean() {
     if just dead-code >"${temporary_directory}/dead-code.log" 2>&1; then return 0; fi
     tail -n 20 "${temporary_directory}/dead-code.log" >&2
@@ -237,8 +277,14 @@ stage_check() {
     require_command xcodebuild
     gate "no uncommitted changes, and no untracked files in app/ or Packages/" tree_is_clean
     gate "${tag} is a signed tag on HEAD, and it verifies" tag_is_signed_on_head
-    gate "HEAD is the release commit \"${release_subject}\"" head_is_release_commit
-    gate "docs/release-notes/${version}.md exists" release_notes_exist
+    if "$dev"; then
+        # A dev build may come from any commit; pushing its tag publishes that commit.
+        log_result "dev build from $(git rev-parse --abbrev-ref HEAD) at $(git rev-parse --short=7 HEAD)"
+        gate "the notes compose from docs/release-notes/UNRELEASED.md" notes_compose
+    else
+        gate "HEAD is the release commit \"${release_subject}\"" head_is_release_commit
+        gate "docs/release-notes/${version}.md exists" release_notes_exist
+    fi
     gate "just lint passes (shellcheck, and the shared files are current)" lint_passes
     gate "swift test passes" tests_pass
     gate "just dead-code finds nothing new" dead_code_is_clean
@@ -267,9 +313,16 @@ stage_build() {
         signing_overrides=(CODE_SIGN_IDENTITY="$SIGNING_IDENTITY")
     fi
 
-    print_colored "$COLOR_BRIGHTYELLOW" "Building Sidebar Icons ${version} (Release)..."
+    # A dev build carries its own build number and the commit it was built from, as any dev build does.
+    local stamp_overrides=() expected_commit=""
+    if "$dev"; then
+        expected_commit="$(scripts/build-id --commit)"
+        stamp_overrides=(CURRENT_PROJECT_VERSION="$build_number" SI_BUILD_COMMIT="$expected_commit")
+    fi
+
+    print_colored "$COLOR_BRIGHTYELLOW" "Building Sidebar Icons ${version} build ${build_number} (Release)..."
     xcodebuild -project "$project" -scheme "$scheme" -configuration Release -derivedDataPath "$derived_data" \
-        "${signing_overrides[@]}" clean build >"${temporary_directory}/build.log" 2>&1 \
+        "${signing_overrides[@]}" ${stamp_overrides[@]+"${stamp_overrides[@]}"} clean build >"${temporary_directory}/build.log" 2>&1 \
         || { grep -vE 'Signing Identity|codesign .*--sign|CODE_SIGN_IDENTITY' "${temporary_directory}/build.log" | tail -n 30 >&2
              die "the Release build failed"; }
     local built="${derived_data}/Build/Products/Release/${app_name}"
@@ -286,8 +339,8 @@ stage_build() {
         || die "the app's Info.plist does not carry version ${version}"
     [[ "$(plutil -extract CFBundleVersion raw -o - "${app}/Contents/Info.plist")" == "$build_number" ]] \
         || die "the app's Info.plist does not carry build ${build_number}"
-    [[ -z "$(plutil -extract SidebarIconsBuildCommit raw -o - "${app}/Contents/Info.plist" 2>/dev/null)" ]] \
-        || die "the app carries a development build commit"
+    [[ "$(plutil -extract SidebarIconsBuildCommit raw -o - "${app}/Contents/Info.plist" 2>/dev/null)" == "$expected_commit" ]] \
+        || die "the app's build commit is not \"${expected_commit}\" (empty for a release, HEAD for a dev build)"
     [[ "$(plutil -extract CFBundleIdentifier raw -o - "${app}/Contents/Info.plist")" == "$bundle_identifier" ]] \
         || die "the app's bundle identifier is not ${bundle_identifier}"
     log_result "built ${app_name} ${version} for $(lipo -archs "$executable")"
@@ -447,17 +500,43 @@ release_is_draft() {
 }
 
 # The notes file without its title (GitHub shows the release title), plus the checksum.
+# A dev build's notes are composed from UNRELEASED.md, which stays where it is, under a line that says what
+# the build is and how to install it.
 render_release_notes() {
-    local notes="${artifact_directory}/release-notes.md"
-    [[ -s "$notes_file" ]] || die "docs/release-notes/${version}.md is missing: run just release first"
+    local notes="${artifact_directory}/release-notes.md" source="$notes_file"
+    if "$dev"; then
+        # Runs inside $(...), where -e is off in bash 3.2: every step's failure is returned by hand.
+        source="${artifact_directory}/composed-notes.md"
+        scripts/compose-release-notes.sh --version "$version" --name "Sidebar Icons" >"$source" || return 1
+    else
+        [[ -s "$notes_file" ]] || die "docs/release-notes/${version}.md is missing: run just release first"
+    fi
     {
-        sed '1{/^# /d;}' "$notes_file" | sed '/./,$!d'
+        if "$dev"; then
+            printf 'A dev build for testing, ahead of the %s release: %s build %s, commit %s.\n' \
+                "$version" "$version" "$build_number" "$(git rev-parse --short=7 HEAD)"
+            # shellcheck disable=SC2016  # the backticks are Markdown, not a command
+            printf 'Install it with `brew install --cask inquinity/tap/%s`; it replaces the release-track cask.\n\n' \
+                "$dev_cask_name"
+        fi
+        sed '1{/^# /d;}' "$source" | sed '/./,$!d'
         printf "\nSHA-256 of %s: \`%s\`\n" "$zip_name" "$(recorded_sha256)"
-    } >"$notes"
+    } >"$notes" || return 1
     printf "%s" "$notes"
 }
 
+release_is_prerelease() {
+    gh release view "$tag" --repo "$release_repository" --json isPrerelease -q .isPrerelease 2>/dev/null
+}
+
 stage_push() {
+    if "$dev"; then
+        require_go "push the tag ${tag} to origin (not main)"
+        tag_is_signed_on_head || die "${tag} is not a signed tag on HEAD that verifies: run just release --dev first"
+        git push origin "refs/tags/${tag}"
+        log_result "pushed ${tag} to origin"
+        return
+    fi
     require_go "push main and the tag ${tag} to origin"
     tag_is_signed_on_head || die "${tag} is not a signed tag on HEAD that verifies: run just release first"
     [[ "$(git rev-parse --abbrev-ref HEAD)" == "main" ]] || die "not on main"
@@ -471,11 +550,17 @@ stage_draft() {
     require_command gh
     require_verified_zip
     tag_is_signed_on_head || die "${tag} is not a signed tag on HEAD that verifies"
-    # Pre-releases until 1.0.0: the cask's livecheck skips them, and the README says so.
-    local flags=()
-    [[ "${version%%.*}" == "0" ]] && flags=(--prerelease)
+    # Pre-releases until 1.0.0: the cask's livecheck skips them, and the README says so. A dev build is always
+    # a pre-release and never Latest.
+    local flags=() notes_path
+    if "$dev"; then
+        flags=(--prerelease --latest=false)
+    elif [[ "${version%%.*}" == "0" ]]; then
+        flags=(--prerelease)
+    fi
+    notes_path="$(render_release_notes)" || die "the release notes could not be composed; nothing was created"
     gh release create "$tag" "$zip_path" "${zip_path}.sha256" --repo "$release_repository" --draft --verify-tag \
-        --title "Sidebar Icons ${version}" --notes-file "$(render_release_notes)" ${flags[@]+"${flags[@]}"}
+        --title "$release_title" --notes-file "$notes_path" ${flags[@]+"${flags[@]}"}
     log_result "draft release ${tag} created"
 }
 
@@ -487,56 +572,129 @@ stage_publish() {
     gh release download "$tag" --repo "$release_repository" --pattern "$zip_name" --dir "$downloaded"
     [[ "$(shasum -a 256 "${downloaded}/${zip_name}" | awk '{print $1}')" == "$(recorded_sha256)" ]] \
         || die "the draft's ${zip_name} does not match the recorded SHA-256"
+    if "$dev"; then
+        # Still a pre-release and never Latest: the release track must not see it.
+        gh release edit "$tag" --repo "$release_repository" --draft=false --prerelease --latest=false --verify-tag
+        [[ "$(release_is_prerelease)" == "true" ]] || die "${tag} was published but is not a pre-release: fix it on GitHub now"
+        log_result "dev build ${tag} published as a pre-release"
+        return
+    fi
     gh release edit "$tag" --repo "$release_repository" --draft=false --verify-tag
     log_result "release ${tag} published"
 }
 
-# Bump version and sha256 in the existing cask, taking the checksum from the published asset downloaded
-# back from the release (re-notarizing changes the file, so the local copy is not a safe source).
+# The hash must describe what people actually download: it is taken from the asset downloaded back from the
+# release (re-notarizing changes the file, so the local copy is not a safe source). The casks are changed and
+# committed in the tap clone; pushing the tap is a separate, explicit step.
+#
+# Two casks (docs/RELEASING.md, "Dev track"): a release writes sidebar-icons (version <v>) and moves
+# sidebar-icons@dev to the release too (version <v>,<n>); a dev build writes sidebar-icons@dev alone. @dev's
+# version carries the build number so that a dev build of <v> and the release of <v> differ and `brew upgrade`
+# moves between them; its url line is swapped between the two forms below, both interpolated, as Homebrew's
+# audit requires.
+release_cask_url="url \"https://github.com/${release_repository}/releases/download/v#{version}/sidebar-icons-#{version}.zip\""
+dev_cask_release_url="url \"https://github.com/${release_repository}/releases/download/v#{version.csv.first}/sidebar-icons-#{version.csv.first}.zip\""
+dev_cask_dev_url="url \"https://github.com/${release_repository}/releases/download/dev-#{version.csv.first}-#{version.csv.second}/sidebar-icons-#{version.csv.first}-#{version.csv.second}.zip\""
+
+# set_cask_fields <cask file> <version> <sha256> [<url line>]: rewrite those stanzas in place, then check they took.
+set_cask_fields() {
+    local cask=$1 cask_version=$2 sha=$3 url_line=${4:-}
+    # shellcheck disable=SC2016  # the perl program is meant to be unexpanded
+    VERSION="$cask_version" SHA="$sha" URL_LINE="$url_line" perl -0pi -e '
+        s/^([ \t]*version )"[^"]*"/$1"$ENV{VERSION}"/m;
+        s/^([ \t]*sha256 )"[^"]*"/$1"$ENV{SHA}"/m;
+        s/^([ \t]*)url "[^"]*"/$1$ENV{URL_LINE}/m if length $ENV{URL_LINE};
+    ' "$cask"
+    grep -qF "version \"${cask_version}\"" "$cask" && grep -qF "sha256 \"${sha}\"" "$cask" \
+        && { [[ -z "$url_line" ]] || grep -qF "$url_line" "$cask"; }
+}
+
+# The build number in a @dev cask's version (<v>,<n>), or nothing.
+dev_cask_build() {
+    sed -n 's/^[[:space:]]*version "[^",]*,\([0-9][0-9]*\)".*/\1/p' "$1" | head -n 1
+}
+
 stage_cask() {
-    require_go "write Casks/${cask_name}.rb in the tap clone given with --tap and commit it there (nothing is pushed)"
+    if "$dev"; then
+        require_go "write Casks/${dev_cask_name}.rb (only) in the tap clone given with --tap and commit it there (nothing is pushed)"
+    else
+        require_go "write Casks/${cask_name}.rb and Casks/${dev_cask_name}.rb in the tap clone given with --tap and commit them there (nothing is pushed)"
+    fi
     require_command gh
     require_command brew
-    [[ -n "$tap_directory" && -f "${tap_directory}/Casks/${cask_name}.rb" ]] || die "--tap must name the local clone of the tap (it has Casks/${cask_name}.rb)"
+    local release_cask="${tap_directory}/Casks/${cask_name}.rb" dev_cask="${tap_directory}/Casks/${dev_cask_name}.rb"
+    [[ -n "$tap_directory" && -f "$release_cask" ]] || die "--tap must name the local clone of the tap (it has Casks/${cask_name}.rb)"
+    [[ -f "$dev_cask" ]] || die "the tap has no Casks/${dev_cask_name}.rb: add the dev-track cask first"
     [[ -z "$(git -C "$tap_directory" status --porcelain)" ]] || die "the tap clone has uncommitted changes: commit or stash them first"
     [[ "$(release_is_draft)" == "false" ]] || die "${tag} is not published: the cask must point at a public download"
+    if "$dev"; then
+        [[ "$(release_is_prerelease)" == "true" ]] || die "${tag} is not a pre-release: a dev build must not look like a release"
+    fi
     local downloaded="${temporary_directory}/cask-download" published_sha
     gh release download "$tag" --repo "$release_repository" --pattern "$zip_name" --dir "$downloaded"
     published_sha="$(shasum -a 256 "${downloaded}/${zip_name}" | awk '{print $1}')"
     [[ "$published_sha" == "$(recorded_sha256)" ]] || die "the published ${zip_name} does not match the recorded SHA-256"
-    local cask="${tap_directory}/Casks/${cask_name}.rb"
-    # shellcheck disable=SC2016  # the perl program is meant to be unexpanded
-    VERSION="$version" SHA="$published_sha" perl -0pi -e 's/^(\s*version )"[^"]*"/$1"$ENV{VERSION}"/m; s/^(\s*sha256 )"[^"]*"/$1"$ENV{SHA}"/m' "$cask"
-    if ! { grep -q "version \"${version}\"" "$cask" && grep -q "sha256 \"${published_sha}\"" "$cask"; }; then
-        git -C "$tap_directory" checkout -- "Casks/${cask_name}.rb"
-        die "the cask was not updated as expected; the tap clone is unchanged"
+
+    # The build number @dev would get: a dev build's own, or the one the release commit recorded.
+    local new_build current_build subject
+    new_build="$build_number"
+    current_build="$(dev_cask_build "$dev_cask")"
+
+    if ! "$dev"; then
+        # The release cask must already download from this repository's releases, or the bump would point every install at a 404.
+        grep -qF "$release_cask_url" "$release_cask" \
+            || die "Casks/${cask_name}.rb does not download from ${release_repository} releases (want ${release_cask_url})"
+        tap_files_to_restore+=("Casks/${cask_name}.rb")
+        set_cask_fields "$release_cask" "$version" "$published_sha" \
+            || die "Casks/${cask_name}.rb was not updated as expected; the tap clone is put back"
+        log_result "Casks/${cask_name}.rb: ${version}"
     fi
-    # Audit a copy in a throwaway tap before anything is committed.
-    local temporary_tap="inquinity-local/sidebar-icons-test" local_tap
+    # @dev never moves to a lower build number: a newer dev build stays until a newer release replaces it.
+    if [[ -n "$current_build" ]] && ((10#$current_build > 10#$new_build)); then
+        "$dev" && die "Casks/${dev_cask_name}.rb already holds build ${current_build}, newer than ${new_build}"
+        print_colored "$COLOR_YELLOW" "Casks/${dev_cask_name}.rb holds build ${current_build}, newer than this release's ${new_build}: left as it is"
+    else
+        local url_line="$dev_cask_release_url"
+        "$dev" && url_line="$dev_cask_dev_url"
+        tap_files_to_restore+=("Casks/${dev_cask_name}.rb")
+        set_cask_fields "$dev_cask" "${version},${new_build}" "$published_sha" "$url_line" \
+            || die "Casks/${dev_cask_name}.rb was not updated as expected; the tap clone is put back"
+        log_result "Casks/${dev_cask_name}.rb: ${version},${new_build}"
+    fi
+
+    # Audit copies in a throwaway tap before anything is committed. Every cask of the tap goes in, with the
+    # pre-release allowlist: brew fails a tap whose allowlist names a cask it does not have, and each of our two
+    # casks names the other in conflicts_with. Only the casks written are audited.
+    local temporary_tap="inquinity-local/sidebar-icons-test" local_tap audit_status=0 file tokens=()
     brew untap --force "$temporary_tap" >/dev/null 2>&1 || true
+    temporary_tap_to_remove="$temporary_tap"
     brew tap-new --no-git "$temporary_tap" >/dev/null
     if brew help trust >/dev/null 2>&1; then brew trust --tap "$temporary_tap" >/dev/null; fi
     local_tap="$(brew --repository "$temporary_tap")"
     mkdir -p "${local_tap}/Casks"
-    # Every cask of the tap goes in, not only this one: brew fails a tap whose pre-release allowlist names a
-    # cask it does not have (belvedere@dev, for one). Only this cask is audited.
     cp "${tap_directory}"/Casks/*.rb "${local_tap}/Casks/"
-    # The tap's audit exceptions (for example the pre-release allowlist) apply to the throwaway tap too.
     if [[ -d "${tap_directory}/audit_exceptions" ]]; then
         cp -R "${tap_directory}/audit_exceptions" "${local_tap}/audit_exceptions"
     fi
-    local audit_status=0
-    brew audit --cask --strict --online "${temporary_tap}/${cask_name}" || audit_status=$?
+    for file in "${tap_files_to_restore[@]}"; do tokens+=("${temporary_tap}/$(basename "$file" .rb)"); done
+    brew audit --cask --strict --online "${tokens[@]}" || audit_status=$?
     brew untap --force "$temporary_tap" >/dev/null 2>&1 || true
     if brew help trust >/dev/null 2>&1; then brew untrust --tap "$temporary_tap" >/dev/null 2>&1 || true; fi
-    if ((audit_status != 0)); then
-        git -C "$tap_directory" checkout -- "Casks/${cask_name}.rb"
-        die "brew audit failed; the tap clone is unchanged"
-    fi
+    temporary_tap_to_remove=""
+    ((audit_status == 0)) || die "brew audit failed; the tap clone is put back"
     log_result "brew audit --cask --strict --online passed"
-    git -C "$tap_directory" add "Casks/${cask_name}.rb"
-    git -C "$tap_directory" commit -q -m "${cask_name} ${version}"
-    log_result "committed ${cask_name} ${version} in the tap clone (not pushed)"
+
+    git -C "$tap_directory" add "${tap_files_to_restore[@]}"
+    if git -C "$tap_directory" diff --cached --quiet; then
+        tap_files_to_restore=()
+        log_result "the tap clone already has these casks; nothing to commit"
+        return
+    fi
+    subject="${cask_name} ${version}"
+    "$dev" && subject="${dev_cask_name} ${version},${new_build}"
+    git -C "$tap_directory" commit -q -m "$subject"
+    tap_files_to_restore=()
+    log_result "committed \"${subject}\" in the tap clone (not pushed)"
     print_colored "$COLOR_GREEN" "Review it, then push the tap yourself (a separate approval): git -C '${tap_directory}' push"
 }
 
