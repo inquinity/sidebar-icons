@@ -546,7 +546,7 @@ stage_push() {
 }
 
 stage_draft() {
-    require_go "create a DRAFT release ${tag} on ${release_repository} with ${zip_name} and its .sha256 (not public)"
+    require_go "create a DRAFT release ${tag} on ${release_repository} with ${zip_name} and its .sha256 (not public)$("$dev" && printf ', marked as a pre-release, never Latest')"
     require_command gh
     require_verified_zip
     tag_is_signed_on_head || die "${tag} is not a signed tag on HEAD that verifies"
@@ -565,7 +565,7 @@ stage_draft() {
 }
 
 stage_publish() {
-    require_go "check the draft ${tag}'s download against the recorded SHA-256, then make the release PUBLIC"
+    require_go "check the draft ${tag}'s download against the recorded SHA-256, then make the release PUBLIC$("$dev" && printf ' as a pre-release, never Latest')"
     require_command gh
     [[ "$(release_is_draft)" == "true" ]] || die "there is no draft release ${tag} (not created, or already published): run draft first"
     local downloaded="${temporary_directory}/downloaded"
