@@ -72,7 +72,7 @@ struct MainView: View {
                 if model.busy {
                     ProgressView().controlSize(.small)
                 }
-                Button("Refresh Finder…") { confirmingRefresh = true }
+                Button("Re-apply & Restart Finder…") { confirmingRefresh = true }
                     .disabled(!model.canReset)
                 Button("Reset All…", role: .destructive) { confirmingReset = true }
                     .disabled(!model.canReset)
@@ -88,11 +88,11 @@ struct MainView: View {
                 .textSelection(.enabled)
         }
         .frame(minWidth: 520, minHeight: 300)
-        .confirmationDialog("Restart Finder?", isPresented: $confirmingRefresh) {
-            Button("Restart Finder") { model.refreshFinder() }
+        .confirmationDialog("Re-apply icons and restart Finder?", isPresented: $confirmingRefresh) {
+            Button("Re-apply & Restart Finder") { model.refreshFinder() }
             Button("Cancel", role: .cancel) {}
         } message: {
-            Text("Finder windows close and reopen; a copy in progress may be interrupted.")
+            Text("Sets the sidebar icon again for every folder that is turned on, then restarts Finder. Use it when icons are missing, for example after a macOS update. Finder windows close and reopen; a copy in progress may be interrupted.")
         }
         .confirmationDialog("Reset All?", isPresented: $confirmingReset) {
             Button("Reset All", role: .destructive) { model.resetAll() }
@@ -139,7 +139,7 @@ struct BannerView: View {
                        symbol: "exclamationmark.triangle.fill", tint: .orange)
             }
             if model.unverifiedBuild {
-                banner("Sidebar Icons is verified on macOS \(SidebarIconCoreInfo.verifiedBuilds.sorted().joined(separator: ", ")); this Mac runs \(SystemInfo.macOSBuild). Check that icons appear after Apply; Reset All undoes every change.",
+                banner("Sidebar Icons is tested on macOS \(SidebarIconCoreInfo.verifiedBuilds.map(\.description).formatted(.list(type: .and))); this Mac runs \(SystemInfo.macOSDescription). If sidebar icons are missing, click Re-apply & Restart Finder. Reset All undoes every change.",
                        symbol: "info.circle.fill", tint: .yellow)
             }
         }

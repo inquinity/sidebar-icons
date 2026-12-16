@@ -13,7 +13,7 @@ Every entry below is **in use** by the **Sidebar Icons** app (feature 002) and b
 spike, through the same adapter:
 `Packages/SidebarIconCore/Sources/SidebarIconCore/Providers/LaunchServicesOverrideProvider.swift`.
 No other file calls them. Each call runs only on an explicit action in the app window (Add, Apply
-Now, turn On/Off, Change Icon, Remove, Re-point, Refresh Finder, Reset All); opening the app only
+Now, turn On/Off, Change Icon, Remove, Re-point, Re-apply & Restart Finder, Reset All); opening the app only
 reads the Favorites list and runs a read-only `lsregister -dump`.
 
 - **Spike verification**: macOS 27.2.1 (26B131), 2026-11-20, experiments B1–B6
@@ -25,6 +25,11 @@ reads the Favorites list and runs a read-only `lsregister -dump`.
   gains the symbol name and a compiled `Assets.car`). Verified with a Developer ID build of the
   app on 27.2.1 (26B131), 2026-11-23: proof P-1 and the batched check T034
   ([004 research](specs/004-icon-groups/research.md)).
+- **macOS 27.3 (26C62)**, 2026-12-16, by the owner with the 0.5.4 release (build 13): the update
+  from 27.2.x left every Favorite without its custom icon (the overrides were gone, the mappings
+  intact). Refresh Finder re-applied them and every icon showed again, so all five entries work
+  on this build. A macOS update can clear the overrides; the app shows those rows as "Not
+  applied". (Refresh Finder is labelled Re-apply & Restart Finder from 0.5.5.)
 
 ## What this utility never does
 
@@ -50,11 +55,11 @@ These are prohibited by the constitution and are not in this register because th
 
 | ID | What | Kind | Status |
 |----|------|------|--------|
-| [PA-01](#pa-01-sidebar-favorites-list-access) | Sidebar Favorites list access (`LSSharedFileList` list calls) | Deprecated API | in use (26B131) |
-| [PA-02](#pa-02-sidebar-item-property-read-and-write) | Sidebar item property read and write | Deprecated API | in use (26B131) |
-| [PA-03](#pa-03-overrideiconostype-property-key) | `com.apple.LSSharedFileList.OverrideIcon.OSType` property key | Undocumented key | in use (26B131) |
-| [PA-04](#pa-04-finder-icon-lookup-through-a-registered-type-code) | Finder icon lookup through a registered type code | Undocumented behavior | in use (26B131) |
-| [PA-05](#pa-05-lsregister-command-line-tool) | `lsregister` command-line tool | Undocumented tool | in use (26B131) |
+| [PA-01](#pa-01-sidebar-favorites-list-access) | Sidebar Favorites list access (`LSSharedFileList` list calls) | Deprecated API | in use (26B131, 26C62) |
+| [PA-02](#pa-02-sidebar-item-property-read-and-write) | Sidebar item property read and write | Deprecated API | in use (26B131, 26C62) |
+| [PA-03](#pa-03-overrideiconostype-property-key) | `com.apple.LSSharedFileList.OverrideIcon.OSType` property key | Undocumented key | in use (26B131, 26C62) |
+| [PA-04](#pa-04-finder-icon-lookup-through-a-registered-type-code) | Finder icon lookup through a registered type code | Undocumented behavior | in use (26B131, 26C62) |
+| [PA-05](#pa-05-lsregister-command-line-tool) | `lsregister` command-line tool | Undocumented tool | in use (26B131, 26C62) |
 
 All entries belong to "Path B" (the Launch Services override route), which the spike chose
 because no public route works (001 research Findings). If a public route appears in a later macOS,

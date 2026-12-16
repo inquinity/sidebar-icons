@@ -85,7 +85,9 @@ Using it:
    - **Custom glyph**: pick a glyph you made (below).
    - **Full colour**: pick a PDF, PNG or SVG image.
 
-   Click **Apply**. The icon appears in a few seconds; if it doesn't, click **Refresh Finder…**.
+   Click **Apply**. The icon appears in a few seconds; if it doesn't, click **Re-apply & Restart Finder…**.
+   A macOS update can remove the custom icons (the rows then say "Not applied"); the same button
+   puts them all back.
 3. Each row has an On/Off switch; right-click a row for **Change Icon…**, **Folder Icon…**,
    **Remove…** and **Re-point…**.
 
@@ -128,7 +130,8 @@ just publish build      # then notarize, verify (each a stage of scripts/release
 The stages `check`, `build`, `notarize` and `verify` leave `dist/sidebar-icons-<version>.zip`. Copy that
 zip to the other Mac and double-click it: it unpacks to a folder with **sidebar-icons.app**,
 `LICENSE` and `PRIVATE_API.md`. Move **sidebar-icons.app** to `/Applications`, and open it. On a
-macOS build other than the verified one, the window shows a non-blocking warning banner. The stages
+macOS build other than the verified ones (listed in [PRIVATE_API.md](PRIVATE_API.md)), the window shows a
+non-blocking warning banner. The stages
 that publish (`push`, `draft`, `publish`, `cask`) need `--go`; [docs/RELEASING.md](docs/RELEASING.md)
 has the whole procedure.
 

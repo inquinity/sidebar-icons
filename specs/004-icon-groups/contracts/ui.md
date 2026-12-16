@@ -95,8 +95,9 @@ mentions earlier versions or what the app doesn't do (owner, 2026-11-24).
   it." (an older schema is refused like any other unreadable file; 0.4.0 retired the 0.2.0-specific text) The main window says "config.json can't be
   read, so Sidebar Icons is read-only. Reset All undoes every recorded change and deletes the
   mappings and copied images."
-- Unverified macOS build (banner): "Sidebar Icons is verified on macOS <builds>; this Mac runs
-  <build>. Check that icons appear after Apply; Reset All undoes every change."
+- Unverified macOS build (banner, worded so from 0.5.5): "Sidebar Icons is tested on macOS
+  <version (build) list>; this Mac runs macOS <version (build)>. If sidebar icons are missing, click
+  Re-apply & Restart Finder. Reset All undoes every change."
 
 - Access denied: "macOS didn't allow changing this folder. Allow Sidebar Icons in System Settings ›
   Privacy & Security › Files and Folders, then try again. The sidebar glyph stays as it is."

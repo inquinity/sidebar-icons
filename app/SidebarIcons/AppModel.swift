@@ -345,7 +345,7 @@ final class AppModel {
     static func summary(of result: ActionResult) -> String {
         var parts = result.messages
         if result.needsRefresh {
-            parts.append("If the icon hasn't changed, click Refresh Finder.")
+            parts.append("If the icon hasn't changed, click Re-apply & Restart Finder.")
         }
         return parts.isEmpty ? "Done." : parts.joined(separator: " ")
     }

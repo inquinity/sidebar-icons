@@ -47,7 +47,7 @@ public struct ActionResult: Sendable, Equatable {
     public var rows: [MappingRow]
     /// Plain-language notes for the status line.
     public var messages: [String]
-    /// True when the owner may need to click Refresh Finder to see the change.
+    /// True when the owner may need to click Refresh Finder (Re-apply & Restart Finder) to see the change.
     public var needsRefresh: Bool
 
     public init(rows: [MappingRow], messages: [String] = [], needsRefresh: Bool = false) {

@@ -12,7 +12,7 @@ plus the standard About window.
 │ │ [☀︎icon][☾icon]  dev        ~/dev          ● Applied       │
 │ │ [☀︎icon][☾icon]  DevDocs    ~/DevDocs      ○ Not in sidebar│
 │ └──────────────────────────────────────────────────────────┘
-│ [+ Add Folder…]                [Refresh Finder…] [Reset All…]│
+│ [+ Add Folder…]     [Re-apply & Restart Finder…] [Reset All…]│
 │ status line: last action result                              │
 └────────────────────────────────────────────────────────────┘
 ```
@@ -33,7 +33,7 @@ plus the standard About window.
 | Add Folder… | Open panel (folders only), then open panel (PDF, PNG, SVG) titled "Choose an icon for <folder>", then the **preview sheet** (Story 3). Apply → `add`; Cancel saves nothing. On error, an alert with the message; nothing saved. | none (the action itself is explicit) |
 | Change Icon… (Story 2) | Open panel for the image, then the preview sheet; Apply → `changeIcon` | none |
 | Apply Now | `applyNow` | none |
-| Refresh Finder… | `refreshFinder` | "Restart Finder? Finder windows close and reopen; a copy in progress may be interrupted." |
+| Re-apply & Restart Finder… (Refresh Finder; labelled so from 0.5.5) | `refreshFinder` | "Re-apply icons and restart Finder? Sets the sidebar icon again for every folder that is turned on, then restarts Finder. Use it when icons are missing, for example after a macOS update. Finder windows close and reopen; a copy in progress may be interrupted." |
 | Reset All… | `resetAll` | "Remove all custom sidebar icons and delete this app's mappings and copied images? Your folders are not changed." (destructive style) |
 | Remove… (Story 2) | `remove` | "Remove the mapping for <folder>? The folder itself is not changed." |
 
@@ -46,7 +46,7 @@ read-only mode it only restarts Finder.
 - Duplicate: "~/dev is already mapped. Change its icon instead."
 - Not in sidebar after Add: "Saved. ~/dev isn't in Finder's sidebar Favorites yet; drag it there,
   then click Apply Now."
-- Needs refresh: "If the icon hasn't changed, click Refresh Finder."
+- Needs refresh: "If the icon hasn't changed, click Re-apply & Restart Finder."
 - Adapter errors use `SidebarIconError.message`.
 
 ## About window
