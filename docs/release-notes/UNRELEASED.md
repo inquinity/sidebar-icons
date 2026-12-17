@@ -12,6 +12,7 @@ are dropped.
   released. It replaces the `sidebar-icons` cask rather than sitting beside it; see the README.
 - **Re-apply after a macOS update.** Refresh Finder is now **Re-apply & Restart Finder**, and its
   dialog says what it does: it sets every folder's sidebar icon again, then restarts Finder. Use it
-  when a macOS update has removed the icons.
+  when a macOS update has removed the icons. The window's minimum width grows a little so the
+  whole label fits.
 - **Verified on macOS 27.3 (26C62).** The warning banner no longer shows there, and on other
   builds it names macOS versions, not only build codes, and says how to bring missing icons back.

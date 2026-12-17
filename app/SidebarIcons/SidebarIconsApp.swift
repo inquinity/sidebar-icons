@@ -87,7 +87,7 @@ struct MainView: View {
                 .padding([.horizontal, .bottom], 12)
                 .textSelection(.enabled)
         }
-        .frame(minWidth: 520, minHeight: 300)
+        .frame(minWidth: 580, minHeight: 300)
         .confirmationDialog("Re-apply icons and restart Finder?", isPresented: $confirmingRefresh) {
             Button("Re-apply & Restart Finder") { model.refreshFinder() }
             Button("Cancel", role: .cancel) {}
