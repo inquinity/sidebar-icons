@@ -27,7 +27,7 @@ used solely by `spike/SidebarIconSpike`, the `make-symbol-template` tool or the 
   `ResetReport.Failure.change` (`SidebarIconProvider.swift`); both are asserted in `ImportGlyphTests`,
   `SystemGlyphTests` and `ResetTests`.
 - **The `SidebarIconProvider` protocol** (`SidebarIconProvider.swift`: `mechanism`, `status(for:)`, `apply(_:assets:)`,
-  `reset()`) and its `LaunchServicesOverrideProvider` witnesses (`mechanism`, `status(for:)`, `apply(_:assets:glyphs:assetsCar:)`,
+  `reset()`) and its `LaunchServicesOverrideProvider` witnesses (`mechanism`, `status(for:)`, `apply(_:assets:glyphs:assetsCar:only:)`,
   `reset()`): the protocol is the seam Constitution Principle II requires, and the spike calls it through the
   providers. Unchanged from the first note.
 - **Used only by the package tests**: `MappingManager.createGlyph(name:svg:folderArt:)` and `updateGlyph(_:svg:)` (with

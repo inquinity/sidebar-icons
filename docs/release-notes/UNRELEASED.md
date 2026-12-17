@@ -7,4 +7,8 @@ scripts/compose-release-notes.sh builds <version>.md from this file; this commen
 are dropped.
 -->
 
-_(nothing yet)_
+- **Apply Now applies its own row.** The Apply Now button on a row now sets that folder's sidebar
+  icon only. Before, it applied every folder, which could change rows you didn't click.
+- **Apply All.** A new button at the bottom of the window sets the sidebar icon of every folder
+  that is turned on, without restarting Finder, for example after a macOS update removed them.
+  The window's minimum width grows to fit it.

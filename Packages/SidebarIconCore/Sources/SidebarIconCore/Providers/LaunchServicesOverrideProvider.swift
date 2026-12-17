@@ -106,9 +106,20 @@ public struct LaunchServicesOverrideProvider: SidebarIconProvider {
 
     /// Applies every mapping's style (004 research D2, D3). `glyphs` and `assetsCar` (the combined
     /// car holding every glyph's symbol) are needed only for custom-glyph mappings.
+    ///
+    /// `mappings` is always the whole configuration. With `only`, just that mapping's Favorite is
+    /// changed (a row's Apply Now): the registry bundle is still built from every mapping and every
+    /// override the ledger records, so it is the bundle the current ledger needs (normally the one
+    /// the last full apply left, which is reused), but no other Favorite's override is set or
+    /// cleared, and skips are reported for that mapping alone. Notes about retiring registrations
+    /// stay global.
     public func apply(_ mappings: [SidebarMapping], assets: [IconAsset], glyphs: [CustomGlyph],
-                      assetsCar: URL?) async throws -> ApplyReport {
+                      assetsCar: URL?, only: UUID? = nil) async throws -> ApplyReport {
         var report = ApplyReport()
+        let targetCode = only.flatMap { id in mappings.first { $0.id == id }?.osType }
+        /// Whether a change to this mapping, or to an override recorded under this code, is in scope.
+        func inScope(_ id: UUID) -> Bool { only == nil || only == id }
+        func inScope(code: String?) -> Bool { only == nil || (code != nil && code == targetCode) }
         if let problem = SidebarMapping.validate(mappings).first {
             throw SidebarIconError.invalidMapping(String(describing: problem))
         }
@@ -152,7 +163,9 @@ public struct LaunchServicesOverrideProvider: SidebarIconProvider {
         var eligible: [(mapping: SidebarMapping, entry: IconRegistryBundle.Entry)] = []
         for mapping in mappings where mapping.enabled {
             let skip = { (reason: SidebarIconError) in
-                report.skipped.append(.init(mappingID: mapping.id, reason: reason))
+                if inScope(mapping.id) {
+                    report.skipped.append(.init(mappingID: mapping.id, reason: reason))
+                }
             }
             guard FileManager.default.fileExists(atPath: mapping.folderPath) else {
                 skip(.folderMissing(mapping.folderPath)); continue
@@ -181,7 +194,7 @@ public struct LaunchServicesOverrideProvider: SidebarIconProvider {
         // override that no ledger entry records. A failure keeps that ledger entry, is noted, and
         // does not stop the other entries or lose the report.
         let enabledPaths = Set(mappings.filter(\.enabled).map(\.folderPath))
-        for entry in try ownOverrides() where !enabledPaths.contains(entry.target) {
+        for entry in try ownOverrides() where !enabledPaths.contains(entry.target) && inScope(code: entry.osType) {
             do {
                 try ledger.undo(entry) {
                     guard let code = entry.osType else { return }
@@ -220,6 +233,7 @@ public struct LaunchServicesOverrideProvider: SidebarIconProvider {
             if !claimed.isEmpty {
                 eligible.removeAll { item in
                     guard let owners = claimed[item.mapping.osType] else { return false }
+                    guard inScope(item.mapping.id) else { return true }
                     report.skipped.append(.init(
                         mappingID: item.mapping.id, reason: .codeClaimedElsewhere(code: item.mapping.osType, owners: owners)
                     ))
@@ -234,7 +248,7 @@ public struct LaunchServicesOverrideProvider: SidebarIconProvider {
             // older versions are retired in step 4b: clear it now, so the Favorite shows its
             // normal folder glyph rather than a generic document.
             let declared = Set(bundleEntries.map(\.osType))
-            for entry in try ownOverrides() {
+            for entry in try ownOverrides() where inScope(code: entry.osType) {
                 guard let code = entry.osType, !declared.contains(code) else { continue }
                 do {
                     try ledger.undo(entry) { _ = try system.clearOverrideIcon(code) }
@@ -287,7 +301,7 @@ public struct LaunchServicesOverrideProvider: SidebarIconProvider {
         }
 
         // 4. Point each Favorite at its code (research R3 part 2).
-        for (mapping, _) in eligible {
+        for (mapping, _) in eligible where inScope(mapping.id) {
             let change = OutsideChange(kind: .sidebarOverride, target: mapping.folderPath, osType: mapping.osType)
             do {
                 try ledger.record(change) {

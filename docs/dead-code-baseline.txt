@@ -525,9 +525,9 @@
       },
       {
         "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Providers/LaunchServicesOverrideProvider.swift",
-        "id" : "s:15SidebarIconCore30LaunchServicesOverrideProviderV5apply_6assets6glyphs0I3CarAA11ApplyReportVSayAA0A7MappingVG_SayAA0B5AssetVGSayAA11CustomGlyphVG10Foundation3URLVSgtYaKF",
+        "id" : "s:15SidebarIconCore30LaunchServicesOverrideProviderV5apply_6assets6glyphs0I3Car4onlyAA11ApplyReportVSayAA0A7MappingVG_SayAA0B5AssetVGSayAA11CustomGlyphVG10Foundation3URLVSgAT4UUIDVSgtYaKF",
         "kind" : "function.method.instance",
-        "name" : "apply(_:assets:glyphs:assetsCar:)"
+        "name" : "apply(_:assets:glyphs:assetsCar:only:)"
       },
       {
         "file" : "Packages/SidebarIconCore/Sources/SidebarIconCore/Providers/LaunchServicesOverrideProvider.swift",

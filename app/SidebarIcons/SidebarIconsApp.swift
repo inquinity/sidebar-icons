@@ -72,6 +72,9 @@ struct MainView: View {
                 if model.busy {
                     ProgressView().controlSize(.small)
                 }
+                Button("Apply All", action: model.applyAll)
+                    .disabled(!model.canChange || model.rows.isEmpty)
+                    .help("Set the sidebar icon of every folder that is turned on. Finder is not restarted.")
                 Button("Re-apply & Restart Finder…") { confirmingRefresh = true }
                     .disabled(!model.canReset)
                 Button("Reset All…", role: .destructive) { confirmingReset = true }
@@ -87,7 +90,7 @@ struct MainView: View {
                 .padding([.horizontal, .bottom], 12)
                 .textSelection(.enabled)
         }
-        .frame(minWidth: 580, minHeight: 300)
+        .frame(minWidth: 680, minHeight: 300)
         .confirmationDialog("Re-apply icons and restart Finder?", isPresented: $confirmingRefresh) {
             Button("Re-apply & Restart Finder") { model.refreshFinder() }
             Button("Cancel", role: .cancel) {}

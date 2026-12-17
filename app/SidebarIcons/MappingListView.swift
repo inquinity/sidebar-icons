@@ -84,7 +84,7 @@ struct MappingRowView: View {
                 Button("Re-point…") { model.repoint(row) }
                     .disabled(!model.canChange)
             } else if row.state.offersApplyNow {
-                Button("Apply Now", action: model.applyNow)
+                Button("Apply Now") { model.applyNow(row) }
                     .disabled(!model.canChange)
             }
             Toggle("On", isOn: Binding(get: { row.enabled }, set: { model.setEnabled($0, for: row) }))

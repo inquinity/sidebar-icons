@@ -288,11 +288,21 @@ public actor MappingManager {
         return result
     }
 
-    /// Applies every enabled mapping again (Apply Now).
+    /// Applies every enabled mapping again (Apply All).
     public func applyNow() async throws -> ActionResult {
         try await exclusive {
             try await self.requireWritable()
             return try await self.applyAll()
+        }
+    }
+
+    /// Applies one mapping again (a row's Apply Now). Only that mapping's Favorite, failure and
+    /// messages change; the shared registry is kept as a full apply would leave it.
+    public func applyNow(for id: UUID) async throws -> ActionResult {
+        try await exclusive {
+            try await self.requireWritable()
+            guard self.config.mappings.contains(where: { $0.id == id }) else { throw ManagerError.unknownMapping }
+            return try await self.applyAll(only: id)
         }
     }
 
@@ -1400,14 +1410,17 @@ public actor MappingManager {
 
     /// `iconChangedFor` asks for the refresh hint when that mapping was applied even though its
     /// override didn't change (Change Icon keeps the code; the new art arrives through a new type).
-    private func applyAll(iconChangedFor changed: UUID? = nil) async throws -> ActionResult {
+    /// With `only`, the provider changes that mapping's Favorite alone, and only its failure and
+    /// refresh hint are updated here; every other row keeps its state.
+    private func applyAll(iconChangedFor changed: UUID? = nil, only: UUID? = nil) async throws -> ActionResult {
+        let inScope = { (mapping: SidebarMapping) in only == nil || mapping.id == only }
         var messages: [String] = []
         var needsRefresh = false
         // Which overrides are already in place, so the refresh hint only follows a real change.
         let before = (try? provider.listFavorites()) ?? []
         do {
             let report = try await provider.apply(config.mappings, assets: config.assets, glyphs: config.glyphs,
-                                                  assetsCar: currentAssetsCar())
+                                                  assetsCar: currentAssetsCar(), only: only)
             for id in report.applied {
                 lastFailures[id] = nil
             }
@@ -1422,14 +1435,14 @@ public actor MappingManager {
             }
             // A mapping turned off whose override is still recorded could not be cleared (#2).
             let recordedCodes = Set(try provider.ledgerEntries().filter { $0.kind == .sidebarOverride }.compactMap(\.osType))
-            for mapping in config.mappings where !mapping.enabled {
+            for mapping in config.mappings where !mapping.enabled && inScope(mapping) {
                 lastFailures[mapping.id] = recordedCodes.contains(mapping.osType) ? Self.notClearedMessage : nil
             }
             // The R7 note is a diagnostic for the spike's log, not for the owner.
             messages += report.notes.filter { !$0.hasPrefix("R7:") }
             let applied = Set(report.applied)
             needsRefresh = changed.map(applied.contains) == true || config.mappings.contains { mapping in
-                applied.contains(mapping.id)
+                inScope(mapping) && applied.contains(mapping.id)
                     && !before.contains { $0.path == mapping.folderPath && $0.overrideIcon == mapping.osType }
             }
         } catch {
@@ -1440,9 +1453,9 @@ public actor MappingManager {
             }
             let affected: [SidebarMapping]
             if case .codeClaimedElsewhere(let code, _) = error {
-                affected = config.mappings.filter { $0.osType == code }
+                affected = config.mappings.filter { $0.osType == code && inScope($0) }
             } else {
-                affected = config.mappings.filter(\.enabled)
+                affected = config.mappings.filter { $0.enabled && inScope($0) }
             }
             for mapping in affected {
                 lastFailures[mapping.id] = error.message

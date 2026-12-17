@@ -13,7 +13,7 @@ Every entry below is **in use** by the **Sidebar Icons** app (feature 002) and b
 spike, through the same adapter:
 `Packages/SidebarIconCore/Sources/SidebarIconCore/Providers/LaunchServicesOverrideProvider.swift`.
 No other file calls them. Each call runs only on an explicit action in the app window (Add, Apply
-Now, turn On/Off, Change Icon, Remove, Re-point, Re-apply & Restart Finder, Reset All); opening the app only
+Now (one row), Apply All, turn On/Off, Change Icon, Remove, Re-point, Re-apply & Restart Finder, Reset All); opening the app only
 reads the Favorites list and runs a read-only `lsregister -dump`.
 
 - **Spike verification**: macOS 27.2.1 (26B131), 2026-11-20, experiments B1–B6

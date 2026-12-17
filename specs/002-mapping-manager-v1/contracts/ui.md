@@ -12,14 +12,15 @@ plus the standard About window.
 │ │ [☀︎icon][☾icon]  dev        ~/dev          ● Applied       │
 │ │ [☀︎icon][☾icon]  DevDocs    ~/DevDocs      ○ Not in sidebar│
 │ └──────────────────────────────────────────────────────────┘
-│ [+ Add Folder…]     [Re-apply & Restart Finder…] [Reset All…]│
+│ [+ Add…] [Apply All] [Re-apply & Restart Finder…] [Reset…]   │
 │ status line: last action result                              │
 └────────────────────────────────────────────────────────────┘
 ```
 
 - **Row**: 20 pt preview on a light and a dark swatch (FR-007, research D9), folder name, path
   (abbreviated with `~`) and state (data-model `MappingState`).
-  - Rows in `notInSidebar`, `notApplied` or `error` show **Apply Now**.
+  - Rows in `notInSidebar`, `notApplied` or `error` show **Apply Now**. From 0.6.0 it applies that
+    row alone (`applyNow(for:)`); before, it applied every row.
   - Story 2 adds a row toggle (On/Off), a context menu with Change Icon… and Remove…, and
     Re-point… for `folderMissing`.
 - **Empty state**: "No mappings yet. Add a folder that is in Finder's sidebar Favorites."
@@ -32,7 +33,8 @@ plus the standard About window.
 |---------|------|--------------|
 | Add Folder… | Open panel (folders only), then open panel (PDF, PNG, SVG) titled "Choose an icon for <folder>", then the **preview sheet** (Story 3). Apply → `add`; Cancel saves nothing. On error, an alert with the message; nothing saved. | none (the action itself is explicit) |
 | Change Icon… (Story 2) | Open panel for the image, then the preview sheet; Apply → `changeIcon` | none |
-| Apply Now | `applyNow` | none |
+| Apply Now (row) | `applyNow(for:)` | none |
+| Apply All (0.6.0) | `applyNow` (every enabled mapping; Finder is not restarted). Disabled like the other changes, and when there is no mapping. It also retries a clear that failed for a mapping turned off. | none |
 | Re-apply & Restart Finder… (Refresh Finder; labelled so from 0.5.5) | `refreshFinder` | "Re-apply icons and restart Finder? Sets the sidebar icon again for every folder that is turned on, then restarts Finder. Use it when icons are missing, for example after a macOS update. Finder windows close and reopen; a copy in progress may be interrupted." |
 | Reset All… | `resetAll` | "Remove all custom sidebar icons and delete this app's mappings and copied images? Your folders are not changed." (destructive style) |
 | Remove… (Story 2) | `remove` | "Remove the mapping for <folder>? The folder itself is not changed." |

@@ -74,8 +74,14 @@ final class AppModel {
         await reloadRows(from: manager)
     }
 
-    func applyNow() {
+    /// Apply All: applies every enabled mapping; Finder is not restarted.
+    func applyAll() {
         run { try await $0.applyNow() }
+    }
+
+    /// A row's Apply Now: applies that mapping only.
+    func applyNow(_ row: MappingRow) {
+        run { try await $0.applyNow(for: row.id) }
     }
 
     func setEnabled(_ enabled: Bool, for row: MappingRow) {

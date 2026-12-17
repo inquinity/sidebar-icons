@@ -86,8 +86,9 @@ Using it:
    - **Full colour**: pick a PDF, PNG or SVG image.
 
    Click **Apply**. The icon appears in a few seconds; if it doesn't, click **Re-apply & Restart Finder…**.
-   A macOS update can remove the custom icons (the rows then say "Not applied"); the same button
-   puts them all back.
+   A macOS update can remove the custom icons (the rows then say "Not applied"): a row's **Apply Now**
+   puts back that folder's icon, **Apply All** puts back every one, and **Re-apply & Restart Finder…**
+   does the same and restarts Finder, for when an icon still doesn't show.
 3. Each row has an On/Off switch; right-click a row for **Change Icon…**, **Folder Icon…**,
    **Remove…** and **Re-point…**.
 
